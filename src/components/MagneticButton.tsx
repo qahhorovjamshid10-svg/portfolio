@@ -4,10 +4,18 @@ import React, { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { usePortfolio } from "./PortfolioProvider";
 
+export type MagneticButtonVariant =
+  | "primary"
+  | "secondary"
+  | "cellix"
+  | "sky"
+  | "coral"
+  | "ghost";
+
 interface MagneticButtonProps {
   href: string;
   children: React.ReactNode;
-  variant?: "primary" | "secondary" | "cellix" | "ghost";
+  variant?: MagneticButtonVariant;
   external?: boolean;
   className?: string;
   ariaLabel?: string;
@@ -41,8 +49,8 @@ export function MagneticButton({
     const rect = ref.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
-    const deltaX = (e.clientX - centerX) * 0.18;
-    const deltaY = (e.clientY - centerY) * 0.18;
+    const deltaX = (e.clientX - centerX) * 0.16;
+    const deltaY = (e.clientY - centerY) * 0.16;
     setOffset({ x: deltaX, y: deltaY });
   };
 
@@ -50,13 +58,17 @@ export function MagneticButton({
     setOffset({ x: 0, y: 0 });
   };
 
-  const variantClasses: Record<NonNullable<MagneticButtonProps["variant"]>, string> = {
+  const variantClasses: Record<MagneticButtonVariant, string> = {
     primary:
-      "bg-gold text-obsidian border border-gold hover:bg-gold-light font-medium shadow-[0_0_0_1px_rgba(212,175,114,0.2)]",
+      "bg-gold text-obsidian border border-gold hover:bg-gold-light font-semibold shadow-[0_10px_30px_rgba(222,192,138,0.18)]",
     secondary:
-      "bg-surface text-ivory border border-hairline hover:border-gold/60 hover:text-gold",
+      "bg-white/[0.04] backdrop-blur-md text-ivory border border-white/15 hover:border-gold/60 hover:text-gold",
     cellix:
-      "bg-obsidian text-ivory border border-cellix-red/60 hover:bg-cellix-red hover:text-obsidian hover:border-cellix-red font-medium",
+      "bg-cellix-red/15 backdrop-blur-md text-ivory border border-cellix-red/55 hover:bg-cellix-red hover:text-obsidian hover:border-cellix-red font-semibold",
+    sky:
+      "bg-sky-500/15 backdrop-blur-md text-ivory border border-sky-400/55 hover:bg-sky-400 hover:text-obsidian hover:border-sky-400 font-semibold",
+    coral:
+      "bg-rose-500/15 backdrop-blur-md text-ivory border border-rose-400/55 hover:bg-rose-400 hover:text-obsidian hover:border-rose-400 font-semibold",
     ghost:
       "bg-transparent text-muted border border-transparent hover:border-hairline hover:text-ivory",
   };
@@ -67,12 +79,24 @@ export function MagneticButton({
           transform: `translate3d(${offset.x.toFixed(1)}px, ${offset.y.toFixed(1)}px, 0)`,
           transition:
             offset.x === 0 && offset.y === 0
-              ? "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease"
-              : "transform 0.08s linear, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease",
+              ? "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease"
+              : "transform 0.08s linear, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease",
         }
       : undefined;
 
-  const combinedClassName = `inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-xs sm:text-sm font-mono uppercase tracking-[0.14em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian ${variantClasses[variant]} ${className}`;
+  const combinedClassName = `group relative overflow-hidden inline-flex items-center justify-center gap-2.5 rounded-full min-h-[44px] px-6 py-3 text-xs sm:text-[13px] font-sans uppercase tracking-[0.14em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian ${variantClasses[variant]} ${className}`;
+
+  const content = (
+    <>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+      />
+      <span className="relative z-10 inline-flex items-center gap-2.5">
+        {children}
+      </span>
+    </>
+  );
 
   if (external) {
     return (
@@ -88,7 +112,7 @@ export function MagneticButton({
         style={sharedStyles}
         className={combinedClassName}
       >
-        {children}
+        {content}
       </a>
     );
   }
@@ -104,7 +128,7 @@ export function MagneticButton({
       style={sharedStyles}
       className={combinedClassName}
     >
-      {children}
+      {content}
     </Link>
   );
 }

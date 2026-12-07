@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#0B0D14"/>
+
+  <!-- Header -->
+  <rect x="36" y="28" width="1128" height="68" rx="20" fill="#131722" stroke="#E16363" stroke-opacity="0.32"/>
+  <text x="68" y="56" fill="#E16363" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.8">MYPCSTORE · HARDWARE CATEGORIES &amp; FPS BENCHMARKS</text>
+  <text x="68" y="80" fill="#F8FAFC" font-family="sans-serif" font-size="19" font-weight="700">O‘yinlarda Amalda Sinovdan O‘tgan Tezlik va 27+ Mahsulot Katalogi</text>
+
+  <!-- Left: FPS Benchmarks Widget -->
+  <g transform="translate(36, 118)">
+    <rect width="630" height="596" rx="24" fill="#131722" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="32" y="46" fill="#E16363" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.6">03 · BENCHMARK STUDIO</text>
+    <text x="32" y="80" fill="#F8FAFC" font-family="sans-serif" font-size="24" font-weight="700">Real O‘yin va 3D Sinovlari</text>
+
+    <!-- Game Tabs -->
+    <rect x="32" y="106" width="142" height="36" rx="18" fill="#E16363"/>
+    <text x="103" y="128" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="700">Counter-Strike 2</text>
+    <rect x="184" y="106" width="110" height="36" rx="18" fill="#1D2230" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="239" y="128" text-anchor="middle" fill="#CBD5E1" font-family="sans-serif" font-size="12">VALORANT</text>
+    <rect x="304" y="106" width="136" height="36" rx="18" fill="#1D2230" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="372" y="128" text-anchor="middle" fill="#CBD5E1" font-family="sans-serif" font-size="12">Cyberpunk 2077</text>
+    <rect x="450" y="106" width="148" height="36" rx="18" fill="#1D2230" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="524" y="128" text-anchor="middle" fill="#CBD5E1" font-family="sans-serif" font-size="12">Blender Cycles 3D</text>
+
+    <!-- GPU Comparison Bars -->
+    <rect x="32" y="170" width="566" height="140" rx="18" fill="#0B0D14" stroke="#E16363" stroke-opacity="0.4"/>
+    <text x="56" y="206" fill="#F8FAFC" font-family="sans-serif" font-size="17" font-weight="700">APEX TITAN · RTX 5090 32GB</text>
+    <text x="56" y="232" fill="#94A3B8" font-family="monospace" font-size="12">1440p / 4K Competitive Benchmark</text>
+    <rect x="56" y="256" width="518" height="14" rx="7" fill="#1E293B"/>
+    <rect x="56" y="256" width="470" height="14" rx="7" fill="#E16363"/>
+    <text x="56" y="294" fill="#E16363" font-family="monospace" font-size="13" font-weight="700">ULTRA HIGH FPS PERFORMANCE</text>
+
+    <rect x="32" y="330" width="566" height="140" rx="18" fill="#0B0D14" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="56" y="366" fill="#F8FAFC" font-family="sans-serif" font-size="17" font-weight="700">NOVA PRO · RTX 5080 16GB</text>
+    <text x="56" y="392" fill="#94A3B8" font-family="monospace" font-size="12">1440p Competitive Esports Build</text>
+    <rect x="56" y="416" width="518" height="14" rx="7" fill="#1E293B"/>
+    <rect x="56" y="416" width="390" height="14" rx="7" fill="#94A3B8"/>
+    <text x="56" y="454" fill="#CBD5E1" font-family="monospace" font-size="13">HIGH REFRESH RATE READY</text>
+
+    <rect x="32" y="498" width="566" height="66" rx="16" fill="#1A1E2A" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="56" y="536" fill="#F8FAFC" font-family="sans-serif" font-size="14" font-weight="600">Kompyuter yig‘ishni boshlash (/pc-yigish)</text>
+    <text x="574" y="536" text-anchor="end" fill="#E16363" font-family="monospace" font-size="13">3D Studio →</text>
+  </g>
+
+  <!-- Right: 6 Hardware Categories & E-Commerce Stack -->
+  <g transform="translate(690, 118)">
+    <rect width="474" height="596" rx="24" fill="#131722" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="28" y="46" fill="#94A3B8" font-family="monospace" font-size="11" letter-spacing="1.6">02 · MAHSULOT BO‘LIMLARI</text>
+    <text x="28" y="80" fill="#F8FAFC" font-family="sans-serif" font-size="24" font-weight="700">E-Commerce Katalog Tizimi</text>
+
+    <g transform="translate(28, 108)">
+      <rect x="0" y="0" width="200" height="96" rx="16" fill="#0B0D14" stroke="#FFFFFF" stroke-opacity="0.08"/>
+      <text x="18" y="38" fill="#F8FAFC" font-family="sans-serif" font-size="15" font-weight="700">Klaviaturalar</text>
+      <text x="18" y="66" fill="#E16363" font-family="monospace" font-size="11">Mexanik &amp; Hall Effect</text>
+
+      <rect x="218" y="0" width="200" height="96" rx="16" fill="#0B0D14" stroke="#FFFFFF" stroke-opacity="0.08"/>
+      <text x="236" y="38" fill="#F8FAFC" font-family="sans-serif" font-size="15" font-weight="700">Monitorlar</text>
+      <text x="236" y="66" fill="#94A3B8" font-family="monospace" font-size="11">OLED &amp; 240Hz+</text>
+
+      <rect x="0" y="112" width="200" height="96" rx="16" fill="#0B0D14" stroke="#FFFFFF" stroke-opacity="0.08"/>
+      <text x="18" y="150" fill="#F8FAFC" font-family="sans-serif" font-size="15" font-weight="700">Audio va Quloqchin</text>
+      <text x="18" y="178" fill="#94A3B8" font-family="monospace" font-size="11">Studio &amp; Gaming Audio</text>
+
+      <rect x="218" y="112" width="200" height="96" rx="16" fill="#0B0D14" stroke="#FFFFFF" stroke-opacity="0.08"/>
+      <text x="236" y="150" fill="#F8FAFC" font-family="sans-serif" font-size="15" font-weight="700">Geyming Kreslolar</text>
+      <text x="236" y="178" fill="#94A3B8" font-family="monospace" font-size="11">Ergonomik modellar</text>
+
+      <rect x="0" y="224" width="200" height="96" rx="16" fill="#0B0D14" stroke="#FFFFFF" stroke-opacity="0.08"/>
+      <text x="18" y="262" fill="#F8FAFC" font-family="sans-serif" font-size="15" font-weight="700">Noutbuklar</text>
+      <text x="18" y="290" fill="#94A3B8" font-family="monospace" font-size="11">Workstation &amp; Gaming</text>
+
+      <rect x="218" y="224" width="200" height="96" rx="16" fill="#0B0D14" stroke="#E16363" stroke-opacity="0.45"/>
+      <text x="236" y="262" fill="#F8FAFC" font-family="sans-serif" font-size="15" font-weight="700">UPG Gaming PCs</text>
+      <text x="236" y="290" fill="#E16363" font-family="monospace" font-size="11">Custom RTX Builds</text>
+    </g>
+
+    <rect x="28" y="454" width="418" height="110" rx="18" fill="#0B0D14" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="48" y="488" fill="#E16363" font-family="monospace" font-size="11" font-weight="700">INTERAKTIV FUNKSIYALAR</text>
+    <text x="48" y="514" fill="#F8FAFC" font-family="sans-serif" font-size="13">Rang variantlari · Sevimlilar · Savatcha · Uzum Nasiya</text>
+    <text x="48" y="538" fill="#94A3B8" font-family="monospace" font-size="11">React 19 · Three.js · GSAP · Firebase · Gemini AI</text>
+  </g>
+</svg>

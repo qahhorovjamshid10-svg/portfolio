@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { MotionConfig } from "motion/react";
 import type { Locale } from "@/data/portfolio";
 
 interface PortfolioContextValue {
@@ -36,6 +37,10 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
 
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
   const setLocale = (nextLocale: Locale) => {
     setLocaleState(nextLocale);
     try {
@@ -46,9 +51,11 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <PortfolioContext.Provider value={{ locale, setLocale, reducedMotion }}>
-      {children}
-    </PortfolioContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <PortfolioContext.Provider value={{ locale, setLocale, reducedMotion }}>
+        {children}
+      </PortfolioContext.Provider>
+    </MotionConfig>
   );
 }
 

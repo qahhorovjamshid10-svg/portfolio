@@ -16,17 +16,22 @@ import {
 import { portfolioData } from "@/data/portfolio";
 import { usePortfolio } from "./PortfolioProvider";
 import { SectionHeader } from "./SectionHeader";
+import { SpotlightSurface } from "./SpotlightSurface";
 
 export function ContactSection() {
   const { locale, reducedMotion } = usePortfolio();
   const { personal } = portfolioData;
 
-  const [copiedField, setCopiedField] = useState<"email" | "phone" | null>(null);
+  const [copiedField, setCopiedField] = useState<"email" | "phone" | null>(
+    null
+  );
   const [senderName, setSenderName] = useState("");
   const [senderContact, setSenderContact] = useState("");
   const [messageBody, setMessageBody] = useState("");
   const [isSending, setIsSending] = useState(false);
-  const [formStatus, setFormStatus] = useState<"success" | "error" | null>(null);
+  const [formStatus, setFormStatus] = useState<"success" | "error" | null>(
+    null
+  );
   const [formFeedback, setFormFeedback] = useState<string | null>(null);
 
   const handleCopy = async (text: string, field: "email" | "phone") => {
@@ -97,160 +102,172 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="py-20 sm:py-28 bg-obsidian"
+      className="relative py-24 sm:py-32 bg-obsidian"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow={
-            locale === "en" ? "07 // CONTACT & INQUIRIES" : "07 // ALOQA"
-          }
-          title={locale === "en" ? "Contact" : "Bog‘lanish"}
+          eyebrow={locale === "en" ? "07 · CONTACT & INQUIRIES" : "07 · ALOQA"}
+          title={locale === "en" ? "Let’s Connect" : "Bog‘lanish"}
           subtitle={
             locale === "en"
               ? "Available for Front-End Developer roles, React & TypeScript application development, and collaborative web projects."
               : "Front-End Developer bo‘sh ish o‘rinlari, React va TypeScript loyihalari hamda hamkorlik uchun ochiqman."
           }
-          rightMeta="TASHKENT, UZBEKISTAN"
+          rightMeta={
+            locale === "en" ? "DIRECT DISPATCH" : "TO‘G‘RIDAN-TO‘G‘RI ALOQA"
+          }
         />
 
         <div
           id="contact-heading"
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10"
         >
-          {/* Left Column: Direct Verified Contact Cards */}
+          {/* Left Column: Direct Channels */}
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, y: 20 }}
             whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.55 }}
-            className="lg:col-span-6 space-y-4"
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-5 space-y-4"
           >
             {/* Email Card */}
-            <div className="p-5 sm:p-6 bg-card border border-hairline hover:border-gold/50 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-gold">
-                  <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>EMAIL</span>
+            <SpotlightSurface accent="gold" rounded="2xl" className="p-5 sm:p-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
+                    <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>EMAIL</span>
+                  </div>
+                  <a
+                    href={`mailto:${personal.email}`}
+                    className="block font-mono text-xs sm:text-sm text-ivory hover:text-gold transition-colors break-all"
+                  >
+                    {personal.email}
+                  </a>
                 </div>
-                <a
-                  href={`mailto:${personal.email}`}
-                  className="block font-mono text-sm sm:text-base text-ivory hover:text-gold transition-colors break-all"
-                >
-                  {personal.email}
-                </a>
-              </div>
 
-              <button
-                type="button"
-                onClick={() => handleCopy(personal.email, "email")}
-                className="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-2 bg-surface border border-hairline hover:border-gold text-xs font-mono uppercase tracking-wider text-ivory transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                aria-label="Copy email address"
-              >
-                {copiedField === "email" ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-gold" />
-                    <span className="text-gold">
-                      {locale === "en" ? "Copied" : "Nusxa olindi"}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5 text-muted" />
-                    <span>{locale === "en" ? "Copy" : "Nusxa"}</span>
-                  </>
-                )}
-              </button>
-            </div>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(personal.email, "email")}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-obsidian border border-hairline hover:border-gold text-[11px] font-mono uppercase tracking-wider text-muted hover:text-gold transition-colors shrink-0 self-start sm:self-center"
+                  aria-label="Copy email address"
+                >
+                  {copiedField === "email" ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
+                      <span className="text-gold">
+                        {locale === "en" ? "Copied" : "Nusxalandi"}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{locale === "en" ? "Copy" : "Nusxa"}</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </SpotlightSurface>
 
             {/* Phone Card */}
-            <div className="p-5 sm:p-6 bg-card border border-hairline hover:border-gold/50 transition-colors flex flex-row items-center justify-between gap-4">
-              <div className="space-y-1">
-                <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-gold">
-                  <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{locale === "en" ? "PHONE" : "TELEFON"}</span>
+            <SpotlightSurface accent="gold" rounded="2xl" className="p-5 sm:p-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
+                    <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{locale === "en" ? "PHONE" : "TELEFON"}</span>
+                  </div>
+                  <a
+                    href={personal.phoneHref}
+                    className="block font-mono text-sm text-ivory hover:text-gold transition-colors"
+                  >
+                    {personal.phone}
+                  </a>
                 </div>
-                <a
-                  href={personal.phoneHref}
-                  className="block font-mono text-sm sm:text-base text-ivory hover:text-gold transition-colors"
+
+                <button
+                  type="button"
+                  onClick={() => handleCopy(personal.phone, "phone")}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-obsidian border border-hairline hover:border-gold text-[11px] font-mono uppercase tracking-wider text-muted hover:text-gold transition-colors shrink-0 self-start sm:self-center"
+                  aria-label="Copy phone number"
                 >
-                  {personal.phone}
-                </a>
+                  {copiedField === "phone" ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
+                      <span className="text-gold">
+                        {locale === "en" ? "Copied" : "Nusxalandi"}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{locale === "en" ? "Copy" : "Nusxa"}</span>
+                    </>
+                  )}
+                </button>
               </div>
+            </SpotlightSurface>
 
-              <button
-                type="button"
-                onClick={() => handleCopy(personal.phone, "phone")}
-                className="inline-flex items-center gap-1.5 px-3 py-2 bg-surface border border-hairline hover:border-gold text-xs font-mono uppercase tracking-wider text-ivory transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                aria-label="Copy phone number"
-              >
-                {copiedField === "phone" ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-gold" />
-                    <span className="text-gold">
-                      {locale === "en" ? "Copied" : "Nusxa olindi"}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5 text-muted" />
-                    <span>{locale === "en" ? "Copy" : "Nusxa"}</span>
-                  </>
-                )}
-              </button>
-            </div>
-
-            {/* Telegram & GitHub Grid */}
+            {/* Telegram & GitHub */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <a
                 href={personal.telegramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-5 sm:p-6 bg-card border border-hairline hover:border-gold/60 transition-colors flex flex-col justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="group p-5 rounded-2xl bg-surface/85 border border-hairline hover:border-gold/50 transition-colors flex flex-col justify-between"
               >
                 <div className="flex items-center justify-between mb-3">
-                  <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-gold">
+                  <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
                     <Send className="w-3.5 h-3.5" aria-hidden="true" />
                     TELEGRAM
                   </span>
-                  <ArrowUpRight className="w-4 h-4 text-muted group-hover:text-gold transition-colors" />
+                  <ArrowUpRight
+                    className="w-4 h-4 text-muted group-hover:text-gold transition-colors"
+                    aria-hidden="true"
+                  />
                 </div>
-                <span className="font-mono text-sm sm:text-base text-ivory">
+                <span className="font-mono text-sm text-ivory">
                   {personal.telegramHandle}
                 </span>
-                <span className="text-xs text-muted mt-1">t.me/iflxczz</span>
+                <span className="text-xs text-subtle mt-1">
+                  t.me/iflxczz
+                </span>
               </a>
 
               <a
                 href={personal.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-5 sm:p-6 bg-card border border-hairline hover:border-gold/60 transition-colors flex flex-col justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="group p-5 rounded-2xl bg-surface/85 border border-hairline hover:border-gold/50 transition-colors flex flex-col justify-between"
               >
                 <div className="flex items-center justify-between mb-3">
-                  <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-gold">
+                  <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
                     <Github className="w-3.5 h-3.5" aria-hidden="true" />
                     GITHUB
                   </span>
-                  <ArrowUpRight className="w-4 h-4 text-muted group-hover:text-gold transition-colors" />
+                  <ArrowUpRight
+                    className="w-4 h-4 text-muted group-hover:text-gold transition-colors"
+                    aria-hidden="true"
+                  />
                 </div>
-                <span className="font-mono text-sm sm:text-base text-ivory truncate">
+                <span className="font-mono text-sm text-ivory truncate">
                   {personal.githubHandle}
                 </span>
-                <span className="text-xs text-muted mt-1">
+                <span className="text-xs text-subtle mt-1">
                   github.com/qahhorovjamshid10-svg
                 </span>
               </a>
             </div>
 
-            {/* Location & Original CV Card */}
-            <div className="p-5 sm:p-6 bg-surface border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            {/* Location & CV Download */}
+            <div className="p-5 sm:p-6 rounded-2xl bg-surface/85 border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <MapPin className="w-4 h-4 text-gold shrink-0" />
+                <MapPin className="w-4 h-4 text-gold shrink-0" aria-hidden="true" />
                 <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
                     {locale === "en" ? "BASE LOCATION" : "MANZIL"}
                   </span>
-                  <span className="font-display text-sm sm:text-base text-ivory">
+                  <span className="font-sans text-sm font-medium text-ivory">
                     {personal.location[locale]}
                   </span>
                 </div>
@@ -260,9 +277,9 @@ export function ContactSection() {
                 href={personal.cvPdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 bg-obsidian border border-hairline hover:border-gold text-xs font-mono uppercase tracking-[0.14em] text-gold transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-obsidian border border-gold/40 hover:border-gold text-xs font-mono uppercase tracking-[0.12em] text-gold transition-colors"
               >
-                <FileText className="w-3.5 h-3.5" />
+                <FileText className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>
                   {locale === "en" ? "Download CV (PDF)" : "CV Yuklab Olish"}
                 </span>
@@ -270,137 +287,142 @@ export function ContactSection() {
             </div>
           </motion.div>
 
-          {/* Right Column: Direct Inquiry Composer */}
+          {/* Right Column: Sculptural Telegram Bot Direct Message Composer */}
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, y: 20 }}
             whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.55, delay: reducedMotion ? 0 : 0.1 }}
-            className="lg:col-span-6"
+            transition={{ duration: 0.6, delay: reducedMotion ? 0 : 0.1 }}
+            className="lg:col-span-7"
           >
-            <form
-              onSubmit={handleFormSubmit}
-              className="p-6 sm:p-8 bg-card border border-hairline space-y-5"
-            >
-              <div className="pb-4 border-b border-hairline flex items-center justify-between">
-                <h3 className="font-display text-xl font-semibold text-ivory">
-                  {locale === "en"
-                    ? "Compose Direct Message"
-                    : "To‘g‘ridan-To‘g‘ri Xabar Yuborish"}
-                </h3>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-gold">
-                  TELEGRAM BOT
-                </span>
-              </div>
-
-              <div className="space-y-2">
-                <label
-                  htmlFor="sender-name"
-                  className="block font-mono text-xs uppercase tracking-[0.14em] text-muted"
-                >
-                  {locale === "en" ? "Your Name" : "Ismingiz"}
-                </label>
-                <input
-                  id="sender-name"
-                  type="text"
-                  required
-                  value={senderName}
-                  onChange={(e) => setSenderName(e.target.value)}
-                  placeholder={
-                    locale === "en" ? "e.g. Alex Rivera" : "Masalan: Azizbek"
-                  }
-                  className="w-full px-4 py-3 bg-obsidian border border-hairline text-ivory text-sm font-sans placeholder:text-muted/50 focus:outline-none focus:border-gold transition-colors"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <label
-                  htmlFor="sender-contact"
-                  className="block font-mono text-xs uppercase tracking-[0.14em] text-muted"
-                >
-                  {locale === "en"
-                    ? "Your Telegram or Phone / Email"
-                    : "Telegram (@username), Telefon yoki Email"}
-                </label>
-                <input
-                  id="sender-contact"
-                  type="text"
-                  required
-                  value={senderContact}
-                  onChange={(e) => setSenderContact(e.target.value)}
-                  placeholder={
-                    locale === "en"
-                      ? "@username, +998... or email"
-                      : "@username, +998... yoki email"
-                  }
-                  className="w-full px-4 py-3 bg-obsidian border border-hairline text-ivory text-sm font-sans placeholder:text-muted/50 focus:outline-none focus:border-gold transition-colors"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <label
-                  htmlFor="sender-message"
-                  className="block font-mono text-xs uppercase tracking-[0.14em] text-muted"
-                >
-                  {locale === "en" ? "Project or Role Details" : "Xabar mazmuni"}
-                </label>
-                <textarea
-                  id="sender-message"
-                  rows={4}
-                  required
-                  value={messageBody}
-                  onChange={(e) => setMessageBody(e.target.value)}
-                  placeholder={
-                    locale === "en"
-                      ? "Tell me about the frontend role, team, or interactive web project..."
-                      : "Front-End vakansiyasi yoki loyiha haqida qisqacha yozing..."
-                  }
-                  className="w-full px-4 py-3 bg-obsidian border border-hairline text-ivory text-sm font-sans placeholder:text-muted/50 focus:outline-none focus:border-gold transition-colors resize-y"
-                />
-              </div>
-
-              {formFeedback && (
-                <p
-                  role="status"
-                  className={`font-mono text-xs px-3.5 py-2.5 border ${
-                    formStatus === "error"
-                      ? "text-cellix-red bg-surface border-cellix-red/40"
-                      : "text-gold bg-surface border-gold/30"
-                  }`}
-                >
-                  {formFeedback}
-                </p>
-              )}
-
-              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <button
-                  type="submit"
-                  disabled={isSending}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gold text-obsidian hover:bg-gold-light disabled:opacity-60 font-mono text-xs font-semibold uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                >
-                  <Send className="w-3.5 h-3.5" />
-                  <span>
-                    {isSending
-                      ? locale === "en"
-                        ? "Sending..."
-                        : "Yuborilmoqda..."
-                      : locale === "en"
-                        ? "Send Message"
-                        : "Xabar Yuborish"}
+            <SpotlightSurface accent="gold" rounded="3xl" className="p-6 sm:p-8 lg:p-10">
+              <form onSubmit={handleFormSubmit} className="space-y-6">
+                <div className="pb-4 border-b border-hairline flex items-center justify-between gap-4">
+                  <h3 className="font-serif text-2xl sm:text-3xl font-light text-ivory">
+                    {locale === "en"
+                      ? "Compose Direct Message"
+                      : "To‘g‘ridan-To‘g‘ri Xabar Yuborish"}
+                  </h3>
+                  <span className="px-3 py-1 rounded-full bg-gold/10 border border-gold/30 font-mono text-[10px] uppercase tracking-wider text-gold shrink-0">
+                    TELEGRAM BOT
                   </span>
-                </button>
+                </div>
 
-                <a
-                  href={personal.telegramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-surface border border-hairline hover:border-gold text-ivory hover:text-gold font-mono text-xs uppercase tracking-[0.14em] transition-colors"
-                >
-                  <span>Telegram</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </form>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="sender-name"
+                      className="block font-mono text-[11px] uppercase tracking-[0.16em] text-muted"
+                    >
+                      {locale === "en" ? "Your Name" : "Ismingiz"}
+                    </label>
+                    <input
+                      id="sender-name"
+                      type="text"
+                      autoComplete="name"
+                      required
+                      value={senderName}
+                      onChange={(e) => setSenderName(e.target.value)}
+                      placeholder={
+                        locale === "en" ? "e.g. Alex Rivera" : "Masalan: Azizbek"
+                      }
+                      className="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-hairline text-ivory text-sm font-sans placeholder:text-subtle focus:outline-none focus:border-gold transition-colors"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="sender-contact"
+                      className="block font-mono text-[11px] uppercase tracking-[0.16em] text-muted"
+                    >
+                      {locale === "en"
+                        ? "Telegram / Phone / Email"
+                        : "Telegram, Telefon yoki Email"}
+                    </label>
+                    <input
+                      id="sender-contact"
+                      type="text"
+                      required
+                      value={senderContact}
+                      onChange={(e) => setSenderContact(e.target.value)}
+                      placeholder={
+                        locale === "en"
+                          ? "@username, +998... or email"
+                          : "@username, +998... yoki email"
+                      }
+                      className="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-hairline text-ivory text-sm font-sans placeholder:text-subtle focus:outline-none focus:border-gold transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <label
+                    htmlFor="sender-message"
+                    className="block font-mono text-[11px] uppercase tracking-[0.16em] text-muted"
+                  >
+                    {locale === "en"
+                      ? "Project or Role Details"
+                      : "Xabar mazmuni"}
+                  </label>
+                  <textarea
+                    id="sender-message"
+                    rows={5}
+                    required
+                    value={messageBody}
+                    onChange={(e) => setMessageBody(e.target.value)}
+                    placeholder={
+                      locale === "en"
+                        ? "Tell me about the frontend role, team, or interactive web project..."
+                        : "Front-End vakansiyasi yoki loyiha haqida qisqacha yozing..."
+                    }
+                    className="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-hairline text-ivory text-sm font-sans placeholder:text-subtle focus:outline-none focus:border-gold transition-colors resize-y"
+                  />
+                </div>
+
+                {formFeedback && (
+                  <p
+                    role="status"
+                    aria-live="polite"
+                    className={`font-mono text-xs px-4 py-3 rounded-xl border ${
+                      formStatus === "error"
+                        ? "text-cellix-red bg-obsidian border-cellix-red/40"
+                        : "text-gold bg-obsidian border-gold/30"
+                    }`}
+                  >
+                    {formFeedback}
+                  </p>
+                )}
+
+                <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <button
+                    type="submit"
+                    disabled={isSending}
+                    className="flex-1 inline-flex items-center justify-center gap-2.5 min-h-[48px] px-7 py-3.5 rounded-full bg-gold text-obsidian hover:bg-gold-light disabled:opacity-60 font-sans text-xs font-semibold uppercase tracking-[0.16em] transition-colors shadow-[0_10px_30px_rgba(222,192,138,0.16)]"
+                  >
+                    <Send className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>
+                      {isSending
+                        ? locale === "en"
+                          ? "Sending..."
+                          : "Yuborilmoqda..."
+                        : locale === "en"
+                          ? "Send Message"
+                          : "Xabar Yuborish"}
+                    </span>
+                  </button>
+
+                  <a
+                    href={personal.telegramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3.5 rounded-full bg-obsidian border border-hairline hover:border-gold text-ivory hover:text-gold font-mono text-xs uppercase tracking-[0.14em] transition-colors"
+                  >
+                    <span>Telegram</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </form>
+            </SpotlightSurface>
           </motion.div>
         </div>
       </div>

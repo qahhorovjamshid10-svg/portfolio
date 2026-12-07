@@ -3,23 +3,123 @@
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion, AnimatePresence } from "motion/react";
 import {
   ExternalLink,
   Github,
   ArrowUpRight,
   Cpu,
   ShieldCheck,
-  Database,
+  Sparkles,
   Gamepad2,
+  CloudSun,
+  Radar,
+  Globe,
+  Box,
+  Gauge,
+  ShoppingBag,
 } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import type { ProjectData } from "@/data/portfolio";
+import type {
+  ProjectAccentTheme,
+  ProjectData,
+  ProjectHighlightIcon,
+} from "@/data/portfolio";
 import { usePortfolio } from "./PortfolioProvider";
 import { MagneticButton } from "./MagneticButton";
+import { SpotlightSurface } from "./SpotlightSurface";
 
 interface ProjectCardProps {
   project: ProjectData;
+}
+
+const ACCENT_STYLE_MAP: Record<
+  ProjectAccentTheme,
+  {
+    ambientBg: string;
+    statusPill: string;
+    statusDot: string;
+    activeTab: string;
+    captionLink: string;
+    highlightPill: string;
+  }
+> = {
+  cellix: {
+    ambientBg: "bg-cellix-red/[0.08]",
+    statusPill: "bg-cellix-red/10 border-cellix-red/40 text-cellix-red",
+    statusDot: "bg-cellix-red",
+    activeTab: "bg-card text-ivory border border-cellix-red/60",
+    captionLink: "text-cellix-red",
+    highlightPill: "bg-cellix-red/10 border-cellix-red/40 text-ivory",
+  },
+  sky: {
+    ambientBg: "bg-sky-400/[0.08]",
+    statusPill: "bg-sky-500/10 border-sky-400/40 text-sky-400",
+    statusDot: "bg-sky-400",
+    activeTab: "bg-card text-ivory border border-sky-400/60",
+    captionLink: "text-sky-400",
+    highlightPill: "bg-sky-500/10 border-sky-400/40 text-ivory",
+  },
+  coral: {
+    ambientBg: "bg-rose-400/[0.08]",
+    statusPill: "bg-rose-500/10 border-rose-400/40 text-rose-400",
+    statusDot: "bg-rose-400",
+    activeTab: "bg-card text-ivory border border-rose-400/60",
+    captionLink: "text-rose-400",
+    highlightPill: "bg-rose-500/10 border-rose-400/40 text-ivory",
+  },
+  gold: {
+    ambientBg: "bg-gold/[0.08]",
+    statusPill: "bg-gold/10 border-gold/40 text-gold",
+    statusDot: "bg-gold",
+    activeTab: "bg-card text-ivory border border-gold/60",
+    captionLink: "text-gold",
+    highlightPill: "bg-gold/10 border-gold/40 text-ivory",
+  },
+};
+
+function HighlightIcon({
+  icon,
+  accent,
+}: {
+  icon: ProjectHighlightIcon;
+  accent: ProjectAccentTheme;
+}) {
+  const iconColor =
+    accent === "cellix"
+      ? "text-cellix-red"
+      : accent === "sky"
+        ? "text-sky-400"
+        : accent === "coral"
+          ? "text-rose-400"
+          : "text-gold";
+
+  const cls = `w-4 h-4 shrink-0 mt-0.5 ${iconColor}`;
+
+  switch (icon) {
+    case "gamepad":
+      return <Gamepad2 className={cls} aria-hidden="true" />;
+    case "cpu":
+      return <Cpu className="w-4 h-4 shrink-0 mt-0.5 text-gold" aria-hidden="true" />;
+    case "shield":
+      return <ShieldCheck className={cls} aria-hidden="true" />;
+    case "cloud":
+      return <CloudSun className={cls} aria-hidden="true" />;
+    case "radar":
+      return <Radar className={cls} aria-hidden="true" />;
+    case "globe":
+      return <Globe className="w-4 h-4 shrink-0 mt-0.5 text-gold" aria-hidden="true" />;
+    case "box":
+      return <Box className={cls} aria-hidden="true" />;
+    case "gauge":
+      return <Gauge className={cls} aria-hidden="true" />;
+    case "cart":
+      return <ShoppingBag className="w-4 h-4 shrink-0 mt-0.5 text-gold" aria-hidden="true" />;
+    case "sparkles":
+    default:
+      return <Sparkles className="w-4 h-4 shrink-0 mt-0.5 text-gold" aria-hidden="true" />;
+  }
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
@@ -30,11 +130,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
   const currentScreen =
     project.previewScreens[activeScreenIndex] ?? project.previewScreens[0];
+  const styles = ACCENT_STYLE_MAP[project.accentTheme];
 
-  // Subtle GSAP ScrollTrigger parallax strictly on the dedicated image wrapper element
+  // Isolated GSAP ScrollTrigger parallax strictly on the inner non-Motion image wrapper
   useEffect(() => {
     if (reducedMotion) return;
-    if (typeof window === "undefined" || window.innerWidth < 1024) return;
+    if (typeof window === "undefined" || window.innerWidth < 768) return;
     if (!parallaxContainerRef.current || !parallaxInnerRef.current) return;
 
     gsap.registerPlugin(ScrollTrigger);
@@ -42,9 +143,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         parallaxInnerRef.current,
-        { yPercent: -3.5 },
+        { yPercent: -2.5, scale: 1.03 },
         {
-          yPercent: 3.5,
+          yPercent: 2.5,
+          scale: 1,
           ease: "none",
           scrollTrigger: {
             trigger: parallaxContainerRef.current,
@@ -62,45 +164,49 @@ export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <article
       aria-labelledby={`project-title-${project.id}`}
-      className="relative bg-card border border-hairline hover:border-cellix-red/45 transition-colors duration-300"
+      className="relative"
     >
-      {/* Subtle Top Accent Keyline */}
+      {/* Subtle Ambient Backlight */}
       <div
         aria-hidden="true"
-        className="h-px w-full bg-gradient-to-r from-gold via-cellix-red/60 to-transparent"
+        className={`pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 w-3/4 h-40 rounded-full blur-[100px] ${styles.ambientBg}`}
       />
 
-      {/* Top Project Metadata Bar */}
-      <div className="px-5 sm:px-8 py-4 border-b border-hairline flex flex-wrap items-center justify-between gap-4 bg-surface">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="font-mono text-xs text-gold font-semibold">
-            PROJECT // {project.index}
-          </span>
-          <span className="text-hairline">•</span>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-obsidian border border-cellix-red/40 font-mono text-[11px] uppercase tracking-wider text-cellix-red">
-            <span className="w-1.5 h-1.5 rounded-full bg-cellix-red" />
-            {project.status[locale]}
-          </span>
-          <span className="font-mono text-xs text-muted hidden sm:inline">
-            {project.category[locale]}
+      <SpotlightSurface
+        accent={project.accentTheme}
+        rounded="3xl"
+        className="p-5 sm:p-8 lg:p-10"
+      >
+        {/* Top Metadata Header */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-7 border-b border-hairline">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="font-serif italic text-xl text-gold">
+              {project.index}.
+            </span>
+            <span
+              className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border font-mono text-[11px] uppercase tracking-wider ${styles.statusPill}`}
+            >
+              <span className={`w-1.5 h-1.5 rounded-full ${styles.statusDot}`} />
+              {project.status[locale]}
+            </span>
+            <span className="font-mono text-xs text-muted hidden sm:inline">
+              {project.category[locale]}
+            </span>
+          </div>
+
+          <span className="font-mono text-xs uppercase tracking-[0.18em] text-subtle">
+            {project.year}
           </span>
         </div>
 
-        <div className="flex items-center gap-4 font-mono text-xs text-muted">
-          <span>{project.year}</span>
-        </div>
-      </div>
-
-      {/* Main Content Split */}
-      <div className="p-5 sm:p-8 lg:p-10 space-y-8">
-        {/* Large Interactive Project Preview Showcase */}
-        <div className="space-y-4">
-          {/* Screen Selector Tabs */}
+        {/* Full-Width Gallery Viewport */}
+        <div className="space-y-5">
+          {/* Frosted Pill Screen Switcher */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div
               role="tablist"
               aria-label={`${project.shortTitle} interface views`}
-              className="flex flex-wrap gap-1.5"
+              className="inline-flex flex-wrap gap-1.5 p-1 rounded-2xl sm:rounded-full bg-obsidian/80 border border-hairline"
             >
               {project.previewScreens.map((screen, idx) => {
                 const isActive = idx === activeScreenIndex;
@@ -111,10 +217,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveScreenIndex(idx)}
-                    className={`px-3 py-1.5 text-[11px] font-mono uppercase tracking-[0.12em] border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
-                      isActive
-                        ? "bg-obsidian text-ivory border-cellix-red/70"
-                        : "bg-surface text-muted border-hairline hover:text-ivory"
+                    className={`px-3.5 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-[0.12em] transition-colors ${
+                      isActive ? styles.activeTab : "text-muted hover:text-ivory"
                     }`}
                   >
                     {screen.label[locale]}
@@ -123,86 +227,96 @@ export function ProjectCard({ project }: ProjectCardProps) {
               })}
             </div>
 
-            <span className="font-mono text-[11px] text-muted hidden md:inline">
-              ROUTE: <span className="text-ivory">{currentScreen.route}</span>
-            </span>
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-[11px] text-muted hover:text-ivory transition-colors hidden md:inline"
+            >
+              {currentScreen.route}
+            </a>
           </div>
 
-          {/* Large Preview Image Viewport with GSAP Parallax */}
+          {/* 16:10 Viewport with Isolated GSAP Parallax Wrapper & object-contain (no SVG edge clipping) */}
           <div
             ref={parallaxContainerRef}
-            className="relative aspect-[16/10] w-full overflow-hidden bg-obsidian border border-hairline group"
+            className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#07070C] border border-hairline"
           >
-            <div
-              ref={parallaxInnerRef}
-              className="relative w-full h-[108%] -top-[4%]"
-            >
-              <Image
-                src={currentScreen.imagePath}
-                alt={`${project.title} — ${currentScreen.label.en}`}
-                fill
-                sizes="(max-width: 1280px) 100vw, 1200px"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.01]"
-              />
+            <div ref={parallaxInnerRef} className="relative w-full h-full">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentScreen.id}
+                  initial={reducedMotion ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="relative w-full h-full"
+                >
+                  <Image
+                    src={currentScreen.imagePath}
+                    alt={`${project.title} — ${currentScreen.label.en}`}
+                    fill
+                    sizes="(max-width: 1280px) 100vw, 1200px"
+                    className="object-contain"
+                  />
+                </motion.div>
+              </AnimatePresence>
             </div>
 
-            {/* Subtle Corner Overlay Badge */}
-            <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 p-3 sm:px-4 sm:py-3 bg-obsidian/90 backdrop-blur-md border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <p className="font-mono text-xs text-ivory/90 leading-snug">
+            {/* Bottom Floating Caption Bar */}
+            <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 px-4 py-3 rounded-2xl bg-obsidian/88 backdrop-blur-xl border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <p className="font-sans text-xs sm:text-[13px] text-ivory/90 leading-snug">
                 {currentScreen.caption[locale]}
               </p>
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-cellix-red hover:underline"
+                className={`shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider hover:underline ${styles.captionLink}`}
               >
-                <span>cellix.vercel.app</span>
-                <ExternalLink className="w-3 h-3" />
+                <span>{project.liveUrl.replace(/^https?:\/\/|\/$/g, "")}</span>
+                <ExternalLink className="w-3 h-3" aria-hidden="true" />
               </a>
             </div>
           </div>
         </div>
 
-        {/* Project Title, Overview & Engineering Highlights */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-2">
-          <div className="lg:col-span-7 space-y-5">
-            <div className="space-y-2">
+        {/* Project Details & Capabilities Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pt-10">
+          <div className="lg:col-span-7 space-y-6">
+            <div className="space-y-2.5">
               <h3
                 id={`project-title-${project.id}`}
-                className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-ivory tracking-tightest leading-[1.12]"
+                className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-light text-ivory tracking-tight leading-[1.08]"
               >
                 {project.title}
               </h3>
-              <p className="font-mono text-xs sm:text-sm text-gold uppercase tracking-[0.12em]">
+              <p className="font-mono text-xs sm:text-[13px] text-gold uppercase tracking-[0.14em]">
                 {project.subtitle[locale]}
               </p>
             </div>
 
-            <p className="text-muted text-sm sm:text-base leading-relaxed">
+            <p className="text-muted text-sm sm:text-base leading-relaxed font-light">
               {project.summary[locale]}
             </p>
 
-            {/* Complete Technology Stack Tags */}
-            <div className="space-y-2.5 pt-1">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted block">
+            {/* Technology Stack Pills */}
+            <div className="space-y-3 pt-1">
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-subtle block">
                 {locale === "en"
                   ? "TECHNOLOGY STACK"
                   : "FOYDALANILGAN TEXNOLOGIYALAR"}
               </span>
               <div className="flex flex-wrap gap-2">
-                {project.fullStack.map((tech) => {
-                  const isRedHighlight =
-                    tech.includes("Phaser") ||
-                    tech.includes("WebSockets") ||
-                    tech.includes("20 TPS");
+                {project.fullStack.map((tech, idx) => {
+                  const isHighlighted = idx < 2 || tech.includes("Phaser") || tech.includes("Three.js") || tech.includes("Gemini");
                   return (
                     <span
                       key={tech}
-                      className={`px-3 py-1.5 text-xs font-mono border ${
-                        isRedHighlight
-                          ? "bg-obsidian border-cellix-red/40 text-ivory"
-                          : "bg-surface border-hairline text-ivory/90"
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-mono border ${
+                        isHighlighted
+                          ? styles.highlightPill
+                          : "bg-obsidian/80 border-hairline text-ivory/90"
                       }`}
                     >
                       {tech}
@@ -211,107 +325,106 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 })}
               </div>
             </div>
-          </div>
 
-          {/* Right Column: Confirmed Architectural Pillars & Actions */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-6 bg-surface border border-hairline p-5 sm:p-6">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-hairline pb-3">
-                <span className="font-mono text-xs uppercase tracking-[0.16em] text-gold">
-                  {locale === "en"
-                    ? "SYSTEM CAPABILITIES"
-                    : "TIZIM IMKONIYATLARI"}
-                </span>
-                <span className="font-mono text-[11px] text-cellix-red">
-                  v1.2 LIVE
-                </span>
-              </div>
-
-              <ul className="space-y-3 text-xs sm:text-sm text-muted">
-                <li className="flex items-start gap-3">
-                  <Gamepad2 className="w-4 h-4 text-cellix-red shrink-0 mt-0.5" />
-                  <span>
-                    <strong className="text-ivory font-medium">
-                      5 Game Modes &amp; Mutation Loadouts:
-                    </strong>{" "}
-                    {locale === "en"
-                      ? "Classic, Survival (10 waves + Final Boss), Daily Challenge (deterministic seed), Practice, and Multiplayer."
-                      : "Classic, Survival (10 to‘lqin + Final Boss), Daily Challenge, Practice va Multiplayer rejimlari."}
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Cpu className="w-4 h-4 text-gold shrink-0 mt-0.5" />
-                  <span>
-                    <strong className="text-ivory font-medium">
-                      Real-Time &amp; Authoritative Logic:
-                    </strong>{" "}
-                    {locale === "en"
-                      ? "WebSockets (ws), authoritative 20 TPS game loop design, and Web Audio API procedural sound effects."
-                      : "WebSockets (ws), authoritative 20 TPS o‘yin mantiqi va Web Audio API ovoz tizimi."}
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Database className="w-4 h-4 text-gold shrink-0 mt-0.5" />
-                  <span>
-                    <strong className="text-ivory font-medium">
-                      AI-Assisted Engineering &amp; Performance:
-                    </strong>{" "}
-                    {locale === "en"
-                      ? "Developed using modern AI engineering tools alongside Next.js App Router, React, TypeScript, Tailwind CSS, and REST APIs."
-                      : "Zamonaviy AI dasturlash vositalari, Next.js App Router, React, TypeScript, Tailwind CSS va REST API asosida yaratilgan."}
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <ShieldCheck className="w-4 h-4 text-cellix-red shrink-0 mt-0.5" />
-                  <span>
-                    <strong className="text-ivory font-medium">
-                      Anti-Cheat &amp; Auth Security:
-                    </strong>{" "}
-                    {locale === "en"
-                      ? "Single-use 30-min run tokens, PBKDF2 (100K SHA-512) password hashing, and rate limiting."
-                      : "30 daqiqalik bir martalik run-token, PBKDF2 (100K SHA-512) xeshlash va rate limiting."}
-                  </span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Action Links: Live Demo, GitHub, Case Study */}
-            <div className="pt-4 border-t border-hairline flex flex-col sm:flex-row flex-wrap gap-2.5">
+            {/* Action Pills */}
+            <div className="pt-4 flex flex-wrap items-center gap-3">
               <MagneticButton
                 href={project.liveUrl}
                 external
-                variant="cellix"
-                className="flex-1"
+                variant={
+                  project.accentTheme === "gold"
+                    ? "primary"
+                    : project.accentTheme
+                }
               >
                 <span>Live Demo</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </MagneticButton>
 
+              {project.caseStudyUrl && (
+                <MagneticButton href={project.caseStudyUrl} variant="primary">
+                  <span>
+                    {locale === "en"
+                      ? "Open Full Case Study"
+                      : "Batafsil Tahlil"}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </MagneticButton>
+              )}
+
               <MagneticButton
                 href={project.githubUrl}
                 external
                 variant="secondary"
-                className="flex-1"
               >
                 <Github className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>GitHub</span>
               </MagneticButton>
+            </div>
+          </div>
 
-              <Link
-                href={project.caseStudyUrl}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-gold text-obsidian hover:bg-gold-light font-mono text-xs font-semibold uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-              >
-                <span>
-                  {locale === "en"
-                    ? "Open Full Engineering Case Study"
-                    : "Loyiha Arxitekturasi va To‘liq Tahlil"}
-                </span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
+          {/* Right Column: Dynamic Project Capabilities */}
+          <div className="lg:col-span-5 rounded-2xl bg-obsidian/70 border border-hairline p-6 space-y-5 self-start">
+            <div className="flex items-center justify-between border-b border-hairline pb-3.5">
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-gold">
+                {locale === "en"
+                  ? "KEY FEATURES"
+                  : "ASOSIY IMKONIYATLAR"}
+              </span>
+              <span className={`font-mono text-[11px] ${styles.captionLink}`}>
+                {project.status[locale]}
+              </span>
+            </div>
+
+            <ul className="space-y-4 text-xs sm:text-sm text-muted">
+              {project.highlights.map((item, idx) => (
+                <li key={idx} className="flex items-start gap-3">
+                  <HighlightIcon
+                    icon={item.icon}
+                    accent={project.accentTheme}
+                  />
+                  <span>
+                    <strong className="text-ivory font-medium">
+                      {item.title[locale]}:
+                    </strong>{" "}
+                    {item.detail[locale]}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="pt-3 border-t border-hairline">
+              {project.caseStudyUrl ? (
+                <Link
+                  href={project.caseStudyUrl}
+                  className="inline-flex items-center justify-between w-full text-xs font-mono uppercase tracking-[0.14em] text-gold hover:text-gold-light transition-colors"
+                >
+                  <span>
+                    {locale === "en"
+                      ? "Read Architecture Case Study"
+                      : "Arxitektura va Batafsil Tahlil"}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              ) : (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-between w-full text-xs font-mono uppercase tracking-[0.14em] text-gold hover:text-gold-light transition-colors"
+                >
+                  <span>
+                    {locale === "en"
+                      ? `Open ${project.shortTitle} Live App`
+                      : `${project.shortTitle} Jonli Saytini Ochish`}
+                  </span>
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                </a>
+              )}
             </div>
           </div>
         </div>
-      </div>
+      </SpotlightSurface>
     </article>
   );
 }

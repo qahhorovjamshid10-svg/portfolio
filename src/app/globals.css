@@ -3,46 +3,186 @@
 @tailwind utilities;
 
 :root {
-  --bg-obsidian: #080808;
-  --bg-surface: #111111;
-  --bg-card: #171717;
-  --text-ivory: #F5F3EF;
-  --text-muted: #929292;
-  --accent-gold: #D4AF72;
-  --border-hairline: #292929;
-  --accent-cellix-red: #FF304F;
+  --bg-obsidian: #050507;
+  --bg-surface: #0C0C10;
+  --bg-card: #131318;
+  --text-ivory: #F7F4ED;
+  --text-muted: #A19E95;
+  --text-subtle: #6F6D66;
+  --accent-gold: #DEC08A;
+  --accent-gold-light: #F3DFB8;
+  --border-hairline: rgba(247, 244, 237, 0.09);
+  --accent-cellix-red: #FF2E54;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 html {
-  background-color: #080808;
-  color: #F5F3EF;
-  scroll-behavior: smooth;
+  background-color: #050507;
+  color: #F7F4ED;
   color-scheme: dark;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+  overflow-x: clip;
+  scroll-padding-top: 6.5rem;
 }
 
 body {
-  background-color: #080808;
-  color: #F5F3EF;
-  overflow-x: hidden;
+  background-color: #050507;
+  color: #F7F4ED;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: rgba(212, 175, 114, 0.25);
-  color: #F5F3EF;
+  background-color: rgba(222, 192, 138, 0.25);
+  color: #F7F4ED;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050507;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(222, 192, 138, 0.22);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(222, 192, 138, 0.45);
+}
+
+/* Ultra-subtle Atelier Noir film grain overlay */
+.atelier-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Sculptural Champagne Gold Typography Gradient */
+.champagne-text-gradient {
+  background: linear-gradient(120deg, #F7F4ED 0%, #F3DFB8 46%, #DEC08A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Pointer-tracked surface sheen layer (strictly progressive, never obscures text) */
+.atelier-sheen {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .atelier-sheen,
+  .atelier-surface:hover .atelier-sheen {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-sheen {
+    transition: none;
+  }
+}
+
+/* Marquee horizontal edge fade mask & pause state */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+.marquee-paused .marquee-track {
+  animation-play-state: paused !important;
+}
+
+/* Native 2027 CSS Scroll-Driven Animations with strict feature & motion checks */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes css-scroll-beam {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .css-scroll-progress {
+      transform-origin: 0 50%;
+      animation: css-scroll-beam auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes css-line-draw {
+      from {
+        transform: scaleX(0);
+        opacity: 0.35;
+      }
+      to {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes css-aperture-rise {
+      from {
+        transform: translate3d(0, 26px, 0) scale(0.985);
+        opacity: 0.45;
+      }
+      to {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .css-view-line {
+      transform-origin: left center;
+      animation: css-line-draw auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 26%;
+    }
+
+    .css-view-aperture {
+      animation: css-aperture-rise auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 24%;
+    }
+  }
+}
+
+/* Accessible focus ring default */
+:where(a:any-link, button, input, textarea):focus-visible {
+  outline: 2px solid #DEC08A;
+  outline-offset: 3px;
 }

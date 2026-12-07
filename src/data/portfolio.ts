@@ -35,11 +35,32 @@ export interface ApiEndpointSpec {
   description: Record<Locale, string>;
 }
 
+export type ProjectAccentTheme = "cellix" | "sky" | "coral" | "gold";
+
+export type ProjectHighlightIcon =
+  | "gamepad"
+  | "cpu"
+  | "sparkles"
+  | "shield"
+  | "cloud"
+  | "radar"
+  | "globe"
+  | "box"
+  | "gauge"
+  | "cart";
+
+export interface ProjectHighlight {
+  icon: ProjectHighlightIcon;
+  title: Record<Locale, string>;
+  detail: Record<Locale, string>;
+}
+
 export interface ProjectData {
   id: string;
   slug: string;
   index: string;
   featured: boolean;
+  accentTheme: ProjectAccentTheme;
   title: string;
   shortTitle: string;
   subtitle: Record<Locale, string>;
@@ -50,10 +71,11 @@ export interface ProjectData {
   extendedOverview: Record<Locale, string[]>;
   liveUrl: string;
   githubUrl: string;
-  caseStudyUrl: string;
+  caseStudyUrl?: string;
   accentHex: string;
   primaryStack: string[];
   fullStack: string[];
+  highlights: ProjectHighlight[];
   previewScreens: {
     id: string;
     label: Record<Locale, string>;
@@ -61,23 +83,23 @@ export interface ProjectData {
     imagePath: string;
     caption: Record<Locale, string>;
   }[];
-  architectureLayers: ArchitectureLayer[];
-  gameModes: ProjectMode[];
-  mutationTiers: MutationTier[];
-  mutationCombos: {
+  architectureLayers?: ArchitectureLayer[];
+  gameModes?: ProjectMode[];
+  mutationTiers?: MutationTier[];
+  mutationCombos?: {
     name: string;
     recipe: string;
     effect: Record<Locale, string>;
   }[];
-  securityHighlights: {
+  securityHighlights?: {
     title: Record<Locale, string>;
     detail: Record<Locale, string>;
   }[];
-  databaseModels: {
+  databaseModels?: {
     model: string;
     purpose: Record<Locale, string>;
   }[];
-  apiEndpoints: ApiEndpointSpec[];
+  apiEndpoints?: ApiEndpointSpec[];
 }
 
 export interface SkillGroup {
@@ -189,7 +211,7 @@ export const portfolioData = {
     {
       id: "projects",
       index: "02",
-      label: { en: "Projects", uz: "Loyihalar" },
+      label: { en: "My Projects", uz: "Loyihalarim" },
       href: "/#projects",
     },
     {
@@ -240,11 +262,11 @@ export const portfolioData = {
     paragraphs: {
       en: [
         "I have strong practical knowledge in JavaScript, TypeScript, React.js, HTML5, CSS3, SASS, Tailwind CSS, RESTful API integration, and version control with Git, GitHub, GitLab, and Vite. My primary focus is building clean, responsive, and user-friendly interfaces.",
-        "Alongside core frontend development, I actively utilize modern AI development tools to prototype, architect, and ship interactive web projects such as CELLIX—a browser-based cyberpunk arcade and multiplayer game platform.",
+        "Alongside core frontend development, I actively utilize modern AI development tools to prototype, architect, and ship interactive web applications—including CELLIX (real-time browser game), ObhavoGo (weather, radar & AI forecast platform), and MyPCstore (hardware e-commerce with 3D PC builder).",
       ],
       uz: [
         "JavaScript, TypeScript, React.js, Git, GitHub, GitLab, REST Full API, Tailwind CSS, HTML5, CSS3, SASS hamda Vite bo‘yicha chuqur amaliy bilimlarga egaman. Asosiy e’tiborimni toza kod, barcha qurilmalarga moslashuvchan (responsive) dizayn va qulay foydalanuvchi interfeyslarini yaratishga qarataman.",
-        "Shuningdek, ishlab chiqish jarayonida zamonaviy AI vositalaridan (AI Development) unumli foydalanib, CELLIX kabi murakkab va interaktiv brauzer loyihalarini tezkor hamda sifatli tarzda hayotga tatbiq etaman.",
+        "Shuningdek, ishlab chiqish jarayonida zamonaviy AI vositalaridan (AI Development) unumli foydalanib, CELLIX (real-time o‘yin platformasi), ObhavoGo (ob-havo, radar va AI tahlil tizimi) hamda MyPCstore (3D kompyuter yig‘ish va onlayn do‘kon) kabi interaktiv web-loyihalarni yarataman.",
       ],
     },
     pillars: [
@@ -314,6 +336,7 @@ export const portfolioData = {
       slug: "cellix",
       index: "01",
       featured: true,
+      accentTheme: "cellix",
       title: "CELLIX — Real-Time Cyberpunk Multiplayer & Arcade Web Game Platform",
       shortTitle: "CELLIX",
       subtitle: {
@@ -371,6 +394,52 @@ export const portfolioData = {
         "REST API",
         "WebSockets (ws)",
         "AI-Assisted Development",
+      ],
+      highlights: [
+        {
+          icon: "gamepad",
+          title: {
+            en: "5 Game Modes & Mutation Loadouts",
+            uz: "5 ta O‘yin Rejimi va Mutatsiyalar",
+          },
+          detail: {
+            en: "Classic, Survival (10 waves + Final Boss), Daily Challenge, Practice, and Multiplayer.",
+            uz: "Classic, Survival (10 to‘lqin + Final Boss), Daily Challenge, Practice va Multiplayer rejimlari.",
+          },
+        },
+        {
+          icon: "cpu",
+          title: {
+            en: "Real-Time & Audio Engine",
+            uz: "Real-Vaqt va Audio Dvigateli",
+          },
+          detail: {
+            en: "Phaser 3 (Canvas/WebGL), WebSockets (ws), and Web Audio API procedural sound effects.",
+            uz: "Phaser 3 (Canvas/WebGL), WebSockets (ws) aloqasi va Web Audio API ovoz tizimi.",
+          },
+        },
+        {
+          icon: "sparkles",
+          title: {
+            en: "AI-Assisted Engineering & Architecture",
+            uz: "AI Yordamida Arxitektura va Kodlash",
+          },
+          detail: {
+            en: "Developed using modern AI engineering tools alongside Next.js App Router, React, TypeScript, Tailwind CSS, and REST APIs.",
+            uz: "Zamonaviy AI dasturlash vositalari, Next.js App Router, React, TypeScript, Tailwind CSS va REST API asosida yaratilgan.",
+          },
+        },
+        {
+          icon: "shield",
+          title: {
+            en: "Bilingual & Adaptive Controls",
+            uz: "Ikki Tilli va Moslashuvchan Boshqaruv",
+          },
+          detail: {
+            en: "Full Uzbek (UZ) & English (EN) interface localization with responsive desktop & mobile touch controls.",
+            uz: "O‘zbek va Ingliz tillarida to‘liq tarjima hamda kompyuter va mobil qurilmalarga mos boshqaruv.",
+          },
+        },
       ],
       previewScreens: [
         {
@@ -729,6 +798,266 @@ export const portfolioData = {
           description: {
             en: "Updates player avatar, equipped skin, and bio.",
             uz: "O‘yinchi avatari, tanlangan skin va profil ma’lumotlarini yangilash.",
+          },
+        },
+      ],
+    },
+    {
+      id: "obhavogo",
+      slug: "obhavogo",
+      index: "02",
+      featured: true,
+      accentTheme: "sky",
+      title: "ObhavoGo — Global Weather Forecast, Live Radar & AI Climate Platform",
+      shortTitle: "ObhavoGo",
+      subtitle: {
+        en: "GPS Geolocation Forecasts, Multi-Layer Weather Radar & ObhavoGO AI Assistant",
+        uz: "GPS Joylashuvli Ob-Havo, Jonli Atmosfera Radari va ObhavoGO AI Platformasi",
+      },
+      category: {
+        en: "Weather, Radar & AI Web Application",
+        uz: "Ob-Havo, Radar va AI Web-Ilova",
+      },
+      year: "2026",
+      status: {
+        en: "Live Demo",
+        uz: "Jonli Demo",
+      },
+      summary: {
+        en: "ObhavoGo is a modern global weather and climate intelligence web platform covering cities, districts, and villages worldwide. It provides GPS geolocation, hourly, 1-day, 3-day, 7-day, and monthly forecasts alongside Air Quality Index (AQI), multi-layer weather radar, ambient weather audio, an AI climate assistant, PWA offline support, and Telegram Mini App integration.",
+        uz: "ObhavoGo — yer yuzidagi barcha qishloq, tuman va shaharlar uchun mo‘ljallangan zamonaviy ob-havo va iqlim platformasi. GPS joylashuv aniqlash, soatlik, 1 kunlik, 3 kunlik, 7 kunlik va 1 oylik prognozlar, Havo Sifati Indeksi (AQI), ko‘p qatlamli jonli radar, ObhavoGO AI maslahatchisi, PWA va Telegram Mini App integratsiyasini o‘z ichiga oladi.",
+      },
+      extendedOverview: {
+        en: [
+          "Built with React 19, TypeScript, Vite, Tailwind CSS v4, and Motion, ObhavoGo delivers responsive dark and light glassmorphic views across Today, Hourly, Daily, Monthly, Radar, and AI pages.",
+          "Powered by Gemini AI and live weather/radar APIs, users can ask ObhavoGO AI for personalized outfit and travel guidance, switch between °C/°F and 3 languages (Uzbek, Russian, English), listen to ambient atmospheric audio, and link their Telegram account.",
+        ],
+        uz: [
+          "React 19, TypeScript, Vite, Tailwind CSS v4 va Motion yordamida yaratilgan ObhavoGo — Bugun, Soatlik, Kunlik, Oylik, Radar va AI sahifalari orqali tungi hamda kunduzgi zamonaviy interfeysni taqdim etadi.",
+          "Gemini AI va ob-havo/radar API’lari orqali ishlaydigan tizimda ObhavoGO AI suhbatdoshi, °C/°F hamda 3 til (O‘zbekcha, Ruscha, Inglizcha) almashtirish, atmosfera audiosi, PWA oflayn rejimi va Telegram akkaunt ulash imkoniyatlari mavjud.",
+        ],
+      },
+      liveUrl: "https://obhavogo.vercel.app/",
+      githubUrl: "https://github.com/qahhorovjamshid10-svg/obhavogo",
+      accentHex: "#38BDF8",
+      primaryStack: [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS v4",
+        "Motion",
+        "Gemini AI",
+        "Weather APIs",
+        "PWA",
+      ],
+      fullStack: [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS v4",
+        "Motion",
+        "Express",
+        "Gemini AI",
+        "Weather & Radar APIs",
+        "PWA (Offline Support)",
+        "Telegram WebApp",
+        "AI Development",
+      ],
+      highlights: [
+        {
+          icon: "cloud",
+          title: {
+            en: "Multi-Horizon Forecasts & AQI",
+            uz: "Ko‘p Bosqichli Prognoz va AQI",
+          },
+          detail: {
+            en: "Hourly, 1-day, 3-day, 7-day, and 1-month forecasts with dayparts, wind, pressure, humidity, and Air Quality Index.",
+            uz: "Soatlik, 1, 3, 7 kunlik va oylik prognozlar, kun bo‘laklari, shamol, namlik, bosim hamda Havo Sifati (AQI).",
+          },
+        },
+        {
+          icon: "radar",
+          title: {
+            en: "Live Radar & GPS Geolocation",
+            uz: "Jonli Radar va GPS Joylashuv",
+          },
+          detail: {
+            en: "Global search for cities, districts, and villages paired with instant GPS detection and multi-layer atmospheric radar.",
+            uz: "Shahar, tuman va qishloqlarni tezkor qidirish, GPS joylashuv hamda ko‘p qatlamli atmosfera radari.",
+          },
+        },
+        {
+          icon: "sparkles",
+          title: {
+            en: "ObhavoGO AI Assistant",
+            uz: "ObhavoGO AI Yordamchisi",
+          },
+          detail: {
+            en: "Integrated Gemini AI climate chat providing practical weather insights and daily outfit recommendations.",
+            uz: "Gemini AI asosida ob-havo tahlili va kunlik kiyinish bo‘yicha shaxsiy tavsiyalar beruvchi suhbat tizimi.",
+          },
+        },
+        {
+          icon: "globe",
+          title: {
+            en: "3 Languages, PWA & Telegram WebApp",
+            uz: "3 Til, PWA va Telegram Mini App",
+          },
+          detail: {
+            en: "Uzbek, Russian, and English localization, dark/light themes, ambient weather audio, and offline PWA support.",
+            uz: "O‘zbek, Rus va Ingliz tillari, tungi/kunduzgi mavzular, ob-havo audiosi hamda oflayn PWA rejimi.",
+          },
+        },
+      ],
+      previewScreens: [
+        {
+          id: "obhavogo-today",
+          label: { en: "01 / Today & AQI Dashboard", uz: "01 / Bugungi Ob-Havo" },
+          route: "obhavogo.vercel.app/",
+          imagePath: "/images/projects/obhavogo-today.svg",
+          caption: {
+            en: "Dark glassmorphic weather dashboard with GPS geolocation, AQI telemetry, daypart cards, and multi-period forecasts.",
+            uz: "GPS joylashuv, Havo Sifati (AQI), kun bo‘laklari va ko‘p kunlik prognozlarni jamlagan tungi shaffof interfeys.",
+          },
+        },
+        {
+          id: "obhavogo-radar",
+          label: { en: "02 / Live Radar & ObhavoGO AI", uz: "02 / Jonli Radar va AI" },
+          route: "obhavogo.vercel.app/radar",
+          imagePath: "/images/projects/obhavogo-radar.svg",
+          caption: {
+            en: "Interactive precipitation/wind atmospheric radar paired with ObhavoGO AI chat, PWA offline support, and Telegram integration.",
+            uz: "Yog‘ingarchilik va shamol radari, ObhavoGO AI tahlilchisi, PWA oflayn rejimi va Telegram WebApp tizimi.",
+          },
+        },
+      ],
+    },
+    {
+      id: "mypcstore",
+      slug: "mypcstore",
+      index: "03",
+      featured: true,
+      accentTheme: "coral",
+      title: "MyPCstore — Next-Gen Gaming PC, Hardware Store & 3D PC Builder",
+      shortTitle: "MyPCstore",
+      subtitle: {
+        en: "3D Interactive Hardware Showcase, FPS Benchmark Studio & Full E-Commerce Storefront",
+        uz: "3D Kompyuter Yig‘ish Studiyasi, FPS Sinovlari va Zamonaviy Texnika Do‘koni",
+      },
+      category: {
+        en: "3D E-Commerce & PC Configurator",
+        uz: "3D E-Commerce va PC Konfigurator",
+      },
+      year: "2026",
+      status: {
+        en: "Live Demo",
+        uz: "Jonli Demo",
+      },
+      summary: {
+        en: "MyPCstore is a next-generation computer and gaming hardware e-commerce platform built with React 19, TypeScript, Vite, Tailwind CSS v4, Three.js (React Three Fiber), GSAP, and Lenis. It pairs an interactive 3D PC Builder studio and real-game FPS benchmark comparisons with a full catalog, color variants, cart, wishlist, user cabinet, and UZ/RU localization.",
+        uz: "MyPCstore — React 19, TypeScript, Vite, Tailwind CSS v4, Three.js (React Three Fiber), GSAP va Lenis texnologiyalari asosida yaratilgan zamonaviy kompyuter va geyming texnikasi onlayn do‘koni. Loyiha interaktiv 3D kompyuter yig‘ish studiyasi, o‘yinlardagi FPS taqqoslash bo‘limi, to‘liq katalog, savatcha, sevimlilar va UZ/RU tillarini birlashtiradi.",
+      },
+      extendedOverview: {
+        en: [
+          "Engineered for high-impact visual storytelling, MyPCstore blends a crisp light hero featuring floating 3D hardware scenes (Three.js + postprocessing) with deep dark product showcases and smooth GSAP + Lenis scroll choreography.",
+          "Shoppers can explore 6 hardware categories, inspect real RTX 5080 and RTX 5090 FPS benchmarks across Counter-Strike 2, VALORANT, Cyberpunk 2077, and Blender Cycles 3D, switch product color finishes, view Uzum Nasiya installment breakdowns, and customize builds in 3D.",
+        ],
+        uz: [
+          "MyPCstore yorug‘ va zamonaviy bosh sahifa hamda qorong‘i mahsulot vitrinalarini uyg‘unlashtirib, Three.js 3D sahnalari, GSAP va Lenis silliq skroll animatsiyalari bilan boyitilgan.",
+          "Foydalanuvchilar 6 ta texnika bo‘limini ko‘zdan kechirish, CS2, VALORANT, Cyberpunk 2077 va Blender Cycles 3D’da RTX 5080/5090 FPS natijalarini solishtirish, mahsulot ranglarini tanlash, Uzum Nasiya to‘lov rejasini ko‘rish hamda 3D kompyuter yig‘ish studiyasidan foydalanishlari mumkin.",
+        ],
+      },
+      liveUrl: "https://pc-e-store-three.vercel.app/",
+      githubUrl: "https://github.com/qahhorovjamshid10-svg/pc-e-store",
+      accentHex: "#F06464",
+      primaryStack: [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Three.js (R3F)",
+        "GSAP",
+        "Lenis",
+        "Tailwind CSS v4",
+        "Firebase",
+      ],
+      fullStack: [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS v4",
+        "Three.js / React Three Fiber",
+        "GSAP",
+        "Lenis Smooth Scroll",
+        "Motion",
+        "Firebase",
+        "Gemini AI",
+        "AI Development",
+      ],
+      highlights: [
+        {
+          icon: "box",
+          title: {
+            en: "3D Hardware Showcase & PC Builder",
+            uz: "3D Texnika Vitrinalari va PC Yig‘ish",
+          },
+          detail: {
+            en: "Interactive 3D scene rendering powered by Three.js, React Three Fiber, Drei, and postprocessing effects.",
+            uz: "Three.js, React Three Fiber va postprocessing yordamida yaratilgan interaktiv 3D kompyuter yig‘ish studiyasi.",
+          },
+        },
+        {
+          icon: "gauge",
+          title: {
+            en: "Interactive Game FPS Benchmarks",
+            uz: "O‘yinlarda FPS Taqqoslash Tizimi",
+          },
+          detail: {
+            en: "Live comparison across CS2, VALORANT, Cyberpunk 2077, and Blender Cycles 3D for RTX 5080 and RTX 5090 builds.",
+            uz: "CS2, VALORANT, Cyberpunk 2077 va Blender Cycles 3D’da RTX 5080 hamda RTX 5090 tizimlari samaradorligi.",
+          },
+        },
+        {
+          icon: "cart",
+          title: {
+            en: "Complete E-Commerce Flow",
+            uz: "To‘liq Onlayn Do‘kon Funksionali",
+          },
+          detail: {
+            en: "6 hardware categories, 27+ catalog items, color variant swatches, wishlist, shopping cart, cabinet, and installment pricing.",
+            uz: "6 ta bo‘lim, 27+ mahsulot katalogi, rang variantlari, sevimlilar, savatcha, shaxsiy kabinet va bo‘lib to‘lash hisobi.",
+          },
+        },
+        {
+          icon: "globe",
+          title: {
+            en: "Bilingual UZ/RU & Motion Craft",
+            uz: "UZ/RU Tillari va Silliq Animatsiya",
+          },
+          detail: {
+            en: "Instant Uzbek/Russian language switching, sound toggle, GSAP scroll triggers, and Lenis scrolling.",
+            uz: "O‘zbek/Rus tillarini bir zumda almashtirish, ovoz boshqaruvi hamda GSAP + Lenis skroll tizimi.",
+          },
+        },
+      ],
+      previewScreens: [
+        {
+          id: "mypcstore-hero",
+          label: { en: "01 / Storefront & 3D Showcase", uz: "01 / Bosh Sahifa va 3D" },
+          route: "pc-e-store-three.vercel.app/",
+          imagePath: "/images/projects/mypcstore-hero.svg",
+          caption: {
+            en: "Hybrid light-to-dark e-commerce hero with floating pill header, Three.js hardware centerpiece, and direct catalog/builder CTAs.",
+            uz: "Yorug‘ va qorong‘i qatlamli bosh sahifa, suzuvchi menyu, Three.js 3D sahna hamda katalog/yig‘ish tugmalari.",
+          },
+        },
+        {
+          id: "mypcstore-benchmarks",
+          label: { en: "02 / Benchmarks & Categories", uz: "02 / FPS Sinov va Katalog" },
+          route: "pc-e-store-three.vercel.app/katalog",
+          imagePath: "/images/projects/mypcstore-benchmarks.svg",
+          caption: {
+            en: "Interactive FPS benchmark comparison tabs (CS2, VALORANT, Cyberpunk 2077, Blender) alongside 6 hardware product categories.",
+            uz: "CS2, VALORANT, Cyberpunk 2077 va Blender bo‘yicha FPS taqqoslash jadvali hamda 6 ta mahsulot bo‘limi.",
           },
         },
       ],

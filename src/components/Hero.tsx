@@ -1,44 +1,99 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "motion/react";
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+} from "motion/react";
 import {
   ArrowDownRight,
   ArrowUpRight,
-  Layers,
-  Terminal,
-  Sparkles,
   ExternalLink,
+  FileText,
+  Github,
+  Pause,
+  Play,
+  Sparkles,
 } from "lucide-react";
-import { portfolioData } from "@/data/portfolio";
+import { portfolioData, type ProjectAccentTheme } from "@/data/portfolio";
 import { usePortfolio } from "./PortfolioProvider";
 import { MagneticButton } from "./MagneticButton";
+import { SpotlightSurface } from "./SpotlightSurface";
 
 export function Hero() {
   const { locale, reducedMotion } = usePortfolio();
-  const [visualMode, setVisualMode] = useState<"preview" | "telemetry">("preview");
-  const featuredProject = portfolioData.projects[0];
+  const [activeProjectIdx, setActiveProjectIdx] = useState(0);
+  const [marqueePaused, setMarqueePaused] = useState(false);
+
+  const heroRef = useRef<HTMLElement | null>(null);
+  const projects = portfolioData.projects;
+  const activeProject = projects[activeProjectIdx] ?? projects[0];
+  const heroScreen = activeProject.previewScreens[0];
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const leftColumnY = useTransform(scrollYProgress, [0, 1], [0, 72]);
+  const leftColumnOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.28]);
+  const rightCardY = useTransform(scrollYProgress, [0, 1], [0, -36]);
+
+  const marqueeItems = [
+    ...portfolioData.personal.professionalFocus,
+    ...portfolioData.personal.additionalTechnologies,
+  ];
+
+  const accentBadgeStyles: Record<
+    ProjectAccentTheme,
+    { dot: string; activeTab: string; cta: string }
+  > = {
+    cellix: {
+      dot: "bg-cellix-red shadow-[0_0_10px_rgba(255,46,84,0.85)]",
+      activeTab: "bg-card text-ivory border border-cellix-red/60",
+      cta: "bg-cellix-red/15 border-cellix-red/50 hover:bg-cellix-red hover:text-obsidian",
+    },
+    sky: {
+      dot: "bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.85)]",
+      activeTab: "bg-card text-ivory border border-sky-400/60",
+      cta: "bg-sky-500/15 border-sky-400/50 hover:bg-sky-400 hover:text-obsidian",
+    },
+    coral: {
+      dot: "bg-rose-400 shadow-[0_0_10px_rgba(240,100,100,0.85)]",
+      activeTab: "bg-card text-ivory border border-rose-400/60",
+      cta: "bg-rose-500/15 border-rose-400/50 hover:bg-rose-400 hover:text-obsidian",
+    },
+    gold: {
+      dot: "bg-gold shadow-[0_0_10px_rgba(222,192,138,0.85)]",
+      activeTab: "bg-card text-gold border border-gold/60",
+      cta: "bg-gold/15 border-gold/50 hover:bg-gold hover:text-obsidian",
+    },
+  };
+
+  const theme = accentBadgeStyles[activeProject.accentTheme];
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: reducedMotion ? 0 : 0.09,
-        delayChildren: reducedMotion ? 0 : 0.05,
+        staggerChildren: reducedMotion ? 0 : 0.08,
+        delayChildren: reducedMotion ? 0 : 0.04,
       },
     },
   };
 
   const itemVariants = {
-    hidden: reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 },
+    hidden: reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.65,
+        duration: 0.7,
         ease: [0.22, 1, 0.36, 1] as const,
       },
     },
@@ -46,85 +101,87 @@ export function Hero() {
 
   return (
     <section
+      ref={heroRef}
       id="hero"
       aria-label="Introduction"
-      className="relative min-h-[calc(100vh-5rem)] flex flex-col justify-between border-b border-hairline bg-obsidian overflow-hidden"
+      className="relative min-h-[calc(100svh-5rem)] flex flex-col justify-between bg-obsidian border-b border-hairline overflow-x-clip"
     >
-      {/* Subtle architectural background grid & champagne gold keyline */}
+      {/* Subtle architectural grid & ambient champagne aurora */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-subtle-grid bg-[size:64px_64px] opacity-35"
+        className="pointer-events-none absolute inset-0 bg-subtle-grid bg-[size:72px_72px] opacity-35"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent"
+        className={`pointer-events-none absolute -top-32 left-1/4 w-[620px] h-[620px] rounded-full bg-gold/[0.06] blur-[140px] ${
+          reducedMotion ? "" : "motion-safe:animate-aurora-float"
+        }`}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/3 right-[-8%] w-[420px] h-[420px] rounded-full bg-gold/[0.04] blur-[140px]"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 pb-14 lg:py-20">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 lg:pt-14 pb-12">
         {/* Top Metadata Eyebrow Row */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-wrap items-center justify-between gap-4 pb-8 mb-8 sm:mb-12 border-b border-hairline"
+          transition={{ duration: 0.55 }}
+          className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 sm:mb-10 border-b border-hairline"
         >
-          <div className="inline-flex items-center gap-3">
-            <span className="w-2 h-2 rounded-full bg-gold" />
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
+          <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-surface/80 border border-hairline backdrop-blur-md">
+            <span className="w-2 h-2 rounded-full bg-gold shadow-[0_0_10px_rgba(222,192,138,0.8)]" />
+            <span className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-gold">
               {portfolioData.personal.title[locale]}
             </span>
-            <span className="text-hairline hidden sm:inline">/</span>
-            <span className="font-mono text-xs text-muted hidden sm:inline">
+            <span className="text-hairline hidden sm:inline">·</span>
+            <span className="font-mono text-[11px] text-muted hidden sm:inline">
               {portfolioData.personal.experienceSummaryBadge[locale]}
             </span>
           </div>
+
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
+            {locale === "en" ? "Portfolio · 2027 Edition" : "Portfolio · 2027"}
+          </span>
         </motion.div>
 
-        {/* Main Hero Grid: Left Typographic Composition + Right CELLIX Visual Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Column: Monumental Typography & CTAs */}
+        {/* Main Hero Asymmetric Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Monumental Atelier Typography & CTAs */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="lg:col-span-7 space-y-8"
+            style={
+              reducedMotion
+                ? undefined
+                : { y: leftColumnY, opacity: leftColumnOpacity }
+            }
+            className="lg:col-span-7 space-y-7"
           >
-            {/* Staggered Name Lockup */}
-            <div className="space-y-2">
-              <motion.p
-                variants={itemVariants}
-                className="font-mono text-xs uppercase tracking-[0.22em] text-muted"
-              >
-                {locale === "en"
-                  ? "PERSONAL PORTFOLIO // EDITION 2026"
-                  : "SHAXSIY PORTFOLIO // 2026 NASHRI"}
-              </motion.p>
+            <motion.h1 variants={itemVariants} className="space-y-1">
+              <span className="block font-sans font-light text-3xl sm:text-5xl xl:text-[3.5rem] uppercase tracking-[0.22em] text-ivory/90 leading-none">
+                JAMSHID
+              </span>
+              <span className="block font-serif italic font-light text-6xl sm:text-8xl xl:text-[6.8rem] tracking-tightest leading-[0.88] champagne-text-gradient pb-2">
+                Qahhorov.
+              </span>
+            </motion.h1>
 
-              <motion.h1
-                variants={itemVariants}
-                className="font-display text-5xl sm:text-7xl xl:text-[5.4rem] font-bold uppercase tracking-tightest text-ivory leading-[0.94]"
-              >
-                <span className="block">JAMSHID</span>
-                <span className="block text-ivory">
-                  QAHHOROV<span className="text-gold">.</span>
-                </span>
-              </motion.h1>
-            </div>
-
-            {/* Concise Professional Headline */}
             <motion.div
               variants={itemVariants}
-              className="pl-4 sm:pl-5 border-l-2 border-gold space-y-2"
+              className="pl-5 border-l border-gold/55 space-y-2.5 max-w-2xl"
             >
-              <p className="font-display text-lg sm:text-2xl font-medium text-ivory tracking-editorial">
+              <p className="font-sans text-lg sm:text-xl font-medium text-ivory leading-snug">
                 {portfolioData.personal.headline[locale]}
               </p>
-              <p className="text-muted text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
+              <p className="text-muted text-sm sm:text-base leading-relaxed font-light">
                 {portfolioData.personal.heroStatement[locale]}
               </p>
             </motion.div>
 
-            {/* Core Focus Pills */}
+            {/* Core Focus Pills (strictly Jamshid's studied stack) */}
             <motion.div
               variants={itemVariants}
               className="flex flex-wrap items-center gap-2"
@@ -133,233 +190,249 @@ export function Hero() {
               {portfolioData.personal.professionalFocus.map((focusItem) => (
                 <span
                   key={focusItem}
-                  className="px-3 py-1.5 bg-surface border border-hairline font-mono text-[11px] uppercase tracking-[0.12em] text-ivory/90"
+                  className="px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-hairline font-mono text-[11px] uppercase tracking-[0.12em] text-ivory/85 hover:border-gold/45 transition-colors"
                 >
                   {focusItem}
                 </span>
               ))}
             </motion.div>
 
-            {/* Primary & Secondary CTAs */}
+            {/* Sculptural Pill CTAs */}
             <motion.div
               variants={itemVariants}
-              className="pt-2 flex flex-wrap items-center gap-3.5"
+              className="pt-2 flex flex-wrap items-center gap-3"
             >
               <MagneticButton href="/#projects" variant="primary">
                 <span>
-                  {locale === "en" ? "Explore Projects" : "Loyihalarni Ko‘rish"}
+                  {locale === "en"
+                    ? "Explore My Projects"
+                    : "Loyihalarimni Ko‘rish"}
                 </span>
                 <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
               </MagneticButton>
 
               <MagneticButton href="/#contact" variant="secondary">
-                <span>
-                  {locale === "en" ? "Contact Me" : "Bog‘lanish"}
-                </span>
-                <ArrowUpRight className="w-4 h-4 text-gold" aria-hidden="true" />
+                <span>{locale === "en" ? "Contact Me" : "Bog‘lanish"}</span>
+                <ArrowUpRight
+                  className="w-4 h-4 text-gold"
+                  aria-hidden="true"
+                />
               </MagneticButton>
 
-              <Link
-                href="/projects/cellix"
-                className="inline-flex items-center gap-2 px-4 py-3.5 text-xs font-mono uppercase tracking-[0.14em] text-muted hover:text-ivory transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              <a
+                href={portfolioData.personal.cvPdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full text-xs font-mono uppercase tracking-[0.14em] text-muted hover:text-gold transition-colors"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-cellix-red" />
-                <span>
-                  {locale === "en"
-                    ? "CELLIX Case Study →"
-                    : "CELLIX Tahlili →"}
-                </span>
-              </Link>
+                <FileText className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
+                <span>{locale === "en" ? "Download CV" : "CV Yuklash"}</span>
+              </a>
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Featured Project CELLIX Visual Frame */}
+          {/* Right Column: Interactive 3-Project Showcase Deck */}
           <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+            initial={reducedMotion ? false : { opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: 0.8,
+              delay: reducedMotion ? 0 : 0.18,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            style={reducedMotion ? undefined : { y: rightCardY }}
             className="lg:col-span-5"
           >
-            <div className="relative bg-surface border border-hairline p-4 sm:p-5">
-              {/* Architectural Corner Ticks in Champagne Gold */}
-              <span
-                aria-hidden="true"
-                className="absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-gold"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-gold"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-gold"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-gold"
-              />
-
-              {/* Frame Header with Mode Switch */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-hairline">
+            <SpotlightSurface
+              accent={activeProject.accentTheme}
+              rounded="3xl"
+              className="p-4 sm:p-5"
+            >
+              {/* Deck Header + 3-Project Switcher */}
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-hairline">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-cellix-red animate-pulse" />
+                  <span className={`w-2 h-2 rounded-full ${theme.dot}`} />
                   <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ivory">
-                    FEATURED // CELLIX
+                    {activeProject.index} · {activeProject.shortTitle}
                   </span>
                 </div>
 
                 <div
                   role="tablist"
-                  aria-label="Hero visual mode"
-                  className="inline-flex bg-obsidian border border-hairline p-0.5"
+                  aria-label={
+                    locale === "en" ? "Featured projects" : "Loyihalarim"
+                  }
+                  className="inline-flex rounded-full bg-obsidian/90 border border-hairline p-0.5"
                 >
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={visualMode === "preview"}
-                    onClick={() => setVisualMode("preview")}
-                    className={`px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
-                      visualMode === "preview"
-                        ? "bg-card text-gold border border-gold/40"
-                        : "text-muted hover:text-ivory"
-                    }`}
-                  >
-                    <Layers className="w-3 h-3 inline mr-1" />
-                    {locale === "en" ? "Hub View" : "Hub Ko‘rinishi"}
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={visualMode === "telemetry"}
-                    onClick={() => setVisualMode("telemetry")}
-                    className={`px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
-                      visualMode === "telemetry"
-                        ? "bg-card text-cellix-red border border-cellix-red/40"
-                        : "text-muted hover:text-ivory"
-                    }`}
-                  >
-                    <Terminal className="w-3 h-3 inline mr-1" />
-                    {locale === "en" ? "Architecture" : "Arxitektura"}
-                  </button>
+                  {projects.map((proj, idx) => (
+                    <button
+                      key={proj.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeProjectIdx === idx}
+                      onClick={() => setActiveProjectIdx(idx)}
+                      className={`px-2.5 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider transition-colors whitespace-nowrap ${
+                        activeProjectIdx === idx
+                          ? theme.activeTab
+                          : "text-muted hover:text-ivory"
+                      }`}
+                    >
+                      {proj.shortTitle}
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              {/* Frame Viewport */}
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-obsidian border border-hairline">
-                {visualMode === "preview" ? (
-                  <Image
-                    src="/images/projects/cellix-hub.svg"
-                    alt="CELLIX — Real-Time Cyberpunk Multiplayer & Arcade Web Game Platform interface preview"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 45vw"
-                    className="object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full p-5 flex flex-col justify-between bg-obsidian font-mono text-xs">
-                    <div className="flex items-center justify-between border-b border-hairline pb-2.5">
-                      <span className="text-cellix-red font-semibold">
-                        CELLIX // SYSTEM SPEC
-                      </span>
-                      <span className="text-gold text-[11px]">20 TPS SERVER</span>
-                    </div>
-
-                    <div className="space-y-2.5 my-auto py-2">
-                      <div className="p-2.5 bg-surface border border-hairline flex items-center justify-between">
-                        <span className="text-muted">FRONTEND</span>
-                        <span className="text-ivory">
-                          Next.js (App Router) • React • TS • Tailwind
-                        </span>
-                      </div>
-                      <div className="p-2.5 bg-surface border border-hairline flex items-center justify-between">
-                        <span className="text-muted">ENGINE</span>
-                        <span className="text-ivory">
-                          Phaser 3 (Canvas/WebGL) • Web Audio
-                        </span>
-                      </div>
-                      <div className="p-2.5 bg-surface border border-hairline flex items-center justify-between">
-                        <span className="text-muted">REAL-TIME</span>
-                        <span className="text-cellix-red">
-                          WebSockets • REST Full API
-                        </span>
-                      </div>
-                      <div className="p-2.5 bg-surface border border-hairline flex items-center justify-between">
-                        <span className="text-muted">WORKFLOW</span>
-                        <span className="text-gold">
-                          AI Development • Git • GitHub • Vite
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between text-[10px] text-muted border-t border-hairline pt-2">
-                      <span>5 ARENA MODES • 10+ SKINS</span>
-                      <span className="text-ivory">LIVE DEPLOYMENT</span>
-                    </div>
-                  </div>
-                )}
+              {/* Preview Viewport */}
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#07070C] border border-hairline">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeProject.id}
+                    initial={reducedMotion ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="relative w-full h-full"
+                  >
+                    <Image
+                      src={heroScreen.imagePath}
+                      alt={`${activeProject.shortTitle} — ${activeProject.subtitle[locale]}`}
+                      fill
+                      priority={activeProjectIdx === 0}
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      className="object-contain"
+                    />
+                  </motion.div>
+                </AnimatePresence>
               </div>
 
-              {/* Frame Footer Metadata & Direct Verified Links */}
-              <div className="mt-4 pt-3 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <p className="font-display text-sm font-semibold text-ivory">
-                    {featuredProject.shortTitle} —{" "}
-                    <span className="text-muted font-normal">
-                      {locale === "en"
-                        ? "Real-Time Web Game Platform"
-                        : "Real-Vaqt O‘yin Platformasi"}
+              {/* Card Footer Metadata & Actions */}
+              <div className="mt-4 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  <p className="font-serif text-lg font-medium text-ivory leading-tight truncate">
+                    {activeProject.shortTitle}{" "}
+                    <span className="text-muted font-sans text-xs font-normal">
+                      — {activeProject.category[locale]}
                     </span>
                   </p>
-                  <p className="font-mono text-[11px] text-muted">
-                    Next.js • React • TypeScript • Phaser 3 • WebSockets
+                  <p className="font-mono text-[10px] text-muted mt-0.5 truncate">
+                    {activeProject.primaryStack.slice(0, 5).join(" · ")}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <a
-                    href={featuredProject.liveUrl}
+                    href={activeProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-obsidian border border-cellix-red/50 hover:bg-cellix-red hover:text-obsidian text-[11px] font-mono uppercase tracking-wider text-ivory transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-[11px] font-mono uppercase tracking-wider text-ivory transition-colors ${theme.cta}`}
                   >
                     <span>Live Demo</span>
                     <ExternalLink className="w-3 h-3" aria-hidden="true" />
                   </a>
-                  <Link
-                    href={featuredProject.caseStudyUrl}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 bg-obsidian border border-hairline hover:border-gold text-[11px] font-mono uppercase tracking-wider text-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                  >
-                    <Sparkles className="w-3 h-3" aria-hidden="true" />
-                    <span>{locale === "en" ? "Details" : "Batafsil"}</span>
-                  </Link>
+
+                  {activeProject.caseStudyUrl ? (
+                    <Link
+                      href={activeProject.caseStudyUrl}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-obsidian border border-hairline hover:border-gold text-[11px] font-mono uppercase tracking-wider text-gold transition-colors"
+                    >
+                      <Sparkles className="w-3 h-3" aria-hidden="true" />
+                      <span>{locale === "en" ? "Details" : "Batafsil"}</span>
+                    </Link>
+                  ) : (
+                    <a
+                      href={activeProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-obsidian border border-hairline hover:border-gold text-[11px] font-mono uppercase tracking-wider text-gold transition-colors"
+                    >
+                      <Github className="w-3 h-3" aria-hidden="true" />
+                      <span>GitHub</span>
+                    </a>
+                  )}
                 </div>
               </div>
-            </div>
+            </SpotlightSurface>
           </motion.div>
         </div>
       </div>
 
-      {/* Bottom Architectural Ticker Bar */}
-      <div className="border-t border-hairline bg-surface/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <span>
-              <strong className="text-gold font-normal">STACK //</strong> React.js •
-              TypeScript • JavaScript • Tailwind CSS • HTML5 &amp; CSS3 • SASS
-            </span>
-            <span className="hidden md:inline text-hairline">|</span>
-            <span className="hidden md:inline">
-              <strong className="text-gold font-normal">TOOLS //</strong>{" "}
-              REST Full API • Git • GitHub • GitLab • Vite • AI Development
-            </span>
-          </div>
-          <a
-            href="#about"
-            className="text-ivory hover:text-gold transition-colors inline-flex items-center gap-1.5"
+      {/* Bottom Kinetic Studied-Stack Marquee Rail with Pause Control (WCAG 2.2.2) */}
+      <div className="relative z-10 border-t border-hairline bg-surface/65 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+          <div
+            className={`flex-1 overflow-hidden marquee-mask group ${
+              marqueePaused ? "marquee-paused" : ""
+            }`}
           >
-            <span>{locale === "en" ? "Scroll to explore" : "Pastga tushish"}</span>
-            <ArrowDownRight className="w-3.5 h-3.5 text-gold" />
-          </a>
+            {reducedMotion ? (
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                {marqueeItems.map((tech) => (
+                  <span key={tech} className="inline-flex items-center gap-2">
+                    <span className="w-1 h-1 rounded-full bg-gold" />
+                    <span>{tech}</span>
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <div className="marquee-track flex w-max items-center gap-8 animate-marquee-slow group-hover:[animation-play-state:paused]">
+                {[0, 1].map((dup) => (
+                  <div
+                    key={dup}
+                    aria-hidden={dup === 1 ? "true" : undefined}
+                    className="flex items-center gap-8 font-mono text-[11px] uppercase tracking-[0.18em] text-muted shrink-0"
+                  >
+                    {marqueeItems.map((tech) => (
+                      <span
+                        key={`${dup}-${tech}`}
+                        className="inline-flex items-center gap-3 whitespace-nowrap"
+                      >
+                        <span className="w-1 h-1 rounded-full bg-gold/70" />
+                        <span className="text-ivory/80">{tech}</span>
+                      </span>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="flex items-center gap-3 shrink-0">
+            {!reducedMotion && (
+              <button
+                type="button"
+                onClick={() => setMarqueePaused((p) => !p)}
+                aria-label={
+                  marqueePaused
+                    ? locale === "en"
+                      ? "Resume technology ticker"
+                      : "Tasmani davom ettirish"
+                    : locale === "en"
+                      ? "Pause technology ticker"
+                      : "Tasmani to‘xtatish"
+                }
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-card border border-hairline hover:border-gold text-muted hover:text-gold transition-colors"
+              >
+                {marqueePaused ? (
+                  <Play className="w-3 h-3" aria-hidden="true" />
+                ) : (
+                  <Pause className="w-3 h-3" aria-hidden="true" />
+                )}
+              </button>
+            )}
+            <a
+              href="#about"
+              className="text-xs font-mono uppercase tracking-[0.16em] text-ivory hover:text-gold transition-colors inline-flex items-center gap-1.5"
+            >
+              <span className="hidden sm:inline">
+                {locale === "en" ? "Explore" : "Pastga"}
+              </span>
+              <ArrowDownRight
+                className="w-3.5 h-3.5 text-gold"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
         </div>
       </div>
     </section>
