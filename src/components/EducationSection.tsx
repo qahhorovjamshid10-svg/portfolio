@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "motion/react";
-import { GraduationCap, Award } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { usePortfolio } from "./PortfolioProvider";
 import { SectionHeader } from "./SectionHeader";
@@ -20,16 +20,16 @@ export function EducationSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={
-            locale === "en" ? "05 · EDUCATION" : "05 · TA’LIM VA AKADEMIK YO‘L"
+            locale === "en" ? "06 · EDUCATION" : "06 · TA’LIM"
           }
           title={locale === "en" ? "Education" : "Ta’lim"}
           subtitle={
             locale === "en"
-              ? "Academic software engineering studies and intensive frontend development training programs."
-              : "Dasturiy injinering bo‘yicha oliy ta’lim va ixtisoslashgan frontend dasturlash kurslari."
+              ? "University studies in software engineering alongside focused frontend development programs."
+              : "Dasturiy injinering bo‘yicha oliy ta’lim hamda frontend dasturlash bo‘yicha amaliy kurslar."
           }
           rightMeta={
-            locale === "en" ? "ACADEMIC BACKGROUND" : "AKADEMIK TA’LIM"
+            locale === "en" ? "ACADEMIC BACKGROUND" : "TA’LIM TARIXI"
           }
         />
 
@@ -65,7 +65,10 @@ export function EducationSection() {
                   </div>
 
                   <div className="inline-flex items-center gap-2 text-subtle mb-2">
-                    <GraduationCap className="w-4 h-4 text-gold/75" aria-hidden="true" />
+                    <GraduationCap
+                      className="w-4 h-4 text-gold/75"
+                      aria-hidden="true"
+                    />
                     <span className="font-mono text-[11px] uppercase tracking-[0.16em]">
                       {edu.status[locale]}
                     </span>
@@ -78,22 +81,10 @@ export function EducationSection() {
                     {edu.program[locale]}
                   </p>
 
-                  <p className="text-muted text-sm leading-relaxed font-light mb-6">
+                  <p className="text-muted text-sm leading-relaxed font-light">
                     {edu.description[locale]}
                   </p>
                 </div>
-
-                {edu.gpa && (
-                  <div className="pt-4 border-t border-hairline flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
-                      {locale === "en" ? "ACADEMIC STANDING" : "KO‘RSATKICHI"}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/10 border border-gold/40 font-mono text-xs font-semibold text-gold">
-                      <Award className="w-3.5 h-3.5" aria-hidden="true" />
-                      GPA: {edu.gpa}
-                    </span>
-                  </div>
-                )}
               </SpotlightSurface>
             </motion.article>
           ))}

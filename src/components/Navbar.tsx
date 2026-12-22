@@ -15,7 +15,7 @@ export function Navbar() {
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeNavId, setActiveNavId] = useState<string>("about");
+  const [activeNavId, setActiveNavId] = useState<string>("flagship");
 
   const menuToggleRef = useRef<HTMLButtonElement | null>(null);
   const mobileCloseRef = useRef<HTMLButtonElement | null>(null);
@@ -109,24 +109,24 @@ export function Navbar() {
         <div
           className={`mx-auto transition-all duration-500 flex items-center justify-between gap-3 ${
             scrolled
-              ? "max-w-6xl h-16 px-4 sm:px-6 rounded-full bg-surface/85 backdrop-blur-xl border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
+              ? "max-w-[82rem] h-16 px-4 sm:px-6 rounded-full bg-surface/85 backdrop-blur-xl border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
               : "max-w-7xl h-20 px-4 sm:px-6 lg:px-8 bg-obsidian/70 backdrop-blur-md border-b border-hairline"
           }`}
         >
           {/* Brand Monogram & Wordmark */}
           <Link
             href="/"
-            className="group inline-flex items-center gap-3 rounded-full pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="group shrink-0 inline-flex items-center gap-3 rounded-full pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             aria-label="Jamshid Qahhorov — Home"
           >
-            <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-card border border-hairline group-hover:border-gold/60 transition-colors font-serif italic text-base font-medium text-ivory">
+            <span className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full bg-card border border-hairline group-hover:border-gold/60 transition-colors font-serif italic text-base font-medium text-ivory">
               JQ<span className="text-gold">.</span>
             </span>
-            <div className="flex flex-col">
+            <div className="flex flex-col whitespace-nowrap">
               <span className="font-sans text-xs sm:text-[13px] font-semibold tracking-[0.14em] uppercase text-ivory group-hover:text-gold transition-colors">
                 {portfolioData.personal.name}
               </span>
-              <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-muted hidden sm:inline">
+              <span className="font-mono text-[10px] tracking-[0.12em] uppercase text-muted hidden sm:inline">
                 {portfolioData.personal.title[locale]}
               </span>
             </div>
@@ -135,7 +135,7 @@ export function Navbar() {
           {/* Desktop Navigation with Motion Layout Indicator */}
           <nav
             aria-label="Primary"
-            className="hidden xl:flex items-center gap-1 bg-white/[0.025] border border-hairline rounded-full p-1"
+            className="hidden xl:flex items-center gap-0.5 bg-white/[0.025] border border-hairline rounded-full p-1 shrink-0"
           >
             {portfolioData.navigation.map((item) => {
               const isActive = isHomePage && activeNavId === item.id;
@@ -143,7 +143,7 @@ export function Navbar() {
                 <Link
                   key={item.id}
                   href={item.href}
-                  className={`relative whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-sans font-medium uppercase tracking-[0.12em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                  className={`relative whitespace-nowrap px-3 py-1.5 rounded-full text-[11px] font-sans font-medium uppercase tracking-[0.1em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                     isActive ? "text-ivory" : "text-muted hover:text-ivory"
                   }`}
                 >
@@ -200,8 +200,8 @@ export function Navbar() {
 
             <a
               href={portfolioData.personal.cvPdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              download={portfolioData.personal.cvDownloadName}
+              title={locale === "en" ? "Download CV (PDF)" : "CV Yuklab Olish (PDF)"}
               className="hidden sm:inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-full bg-card/80 border border-hairline hover:border-gold/50 text-[11px] font-sans uppercase tracking-[0.12em] text-ivory hover:text-gold transition-colors"
             >
               <FileText className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
@@ -301,8 +301,7 @@ export function Navbar() {
             <div className="pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
               <a
                 href={portfolioData.personal.cvPdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                download={portfolioData.personal.cvDownloadName}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-card border border-hairline text-xs font-sans uppercase tracking-[0.14em] text-ivory hover:border-gold"
               >
                 <FileText className="w-3.5 h-3.5 text-gold" aria-hidden="true" />

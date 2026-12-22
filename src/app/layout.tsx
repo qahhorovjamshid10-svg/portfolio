@@ -46,24 +46,31 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://jamshid-qahhorov-dev.vercel.app"),
   title: {
-    default: "Jamshid Qahhorov — Front-End Developer",
+    default: "Jamshid Qahhorov — Junior Frontend Developer & Founder of ObhavoGo",
     template: "%s | Jamshid Qahhorov",
   },
   description:
-    "Personal portfolio of Jamshid Qahhorov, Front-End Developer specializing in React.js, JavaScript, TypeScript, Tailwind CSS, responsive user interfaces, REST APIs, and interactive web applications including CELLIX, ObhavoGo, and MyPCstore.",
+    "Junior Frontend Developer and Founder of ObhavoGo. Building modern, scalable and user-focused digital products with React, Next.js, TypeScript, Tailwind CSS, REST APIs, Firebase, and AI-assisted development.",
   keywords: [
     "Jamshid Qahhorov",
-    "Front-End Developer",
-    "React Developer",
+    "Junior Frontend Developer",
+    "Frontend Developer",
+    "Founder of ObhavoGo",
+    "ObhavoGo",
+    "React",
+    "Next.js",
     "TypeScript",
     "JavaScript",
     "Tailwind CSS",
     "CELLIX",
-    "ObhavoGo",
-    "MyPCstore",
-    "Tashkent Frontend Developer",
+    "Tashkent",
+    "Uzbekistan",
   ],
+  alternates: {
+    canonical: "/",
+  },
   authors: [
     {
       name: "Jamshid Qahhorov",
@@ -74,21 +81,94 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    title: "Jamshid Qahhorov — Front-End Developer",
+    alternateLocale: ["uz_UZ"],
+    url: "https://jamshid-qahhorov-dev.vercel.app",
+    title: "Jamshid Qahhorov — Junior Frontend Developer & Founder of ObhavoGo",
     description:
-      "I build modern, interactive web experiences with a focus on thoughtful interfaces, performance, and maintainable code. Creator of CELLIX, ObhavoGo, and MyPCstore.",
+      "Building modern, scalable and user-focused digital products with React, TypeScript and AI-assisted development. Creator of ObhavoGo.uz and CELLIX.",
     siteName: "Jamshid Qahhorov Portfolio",
+    images: [
+      {
+        url: "/images/projects/obhavogo-desktop.png",
+        width: 1440,
+        height: 900,
+        alt: "ObhavoGo — Weather Intelligence Platform built by Jamshid Qahhorov",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jamshid Qahhorov — Front-End Developer",
+    title: "Jamshid Qahhorov — Junior Frontend Developer & Founder of ObhavoGo",
     description:
-      "Front-End Developer specializing in React.js, TypeScript, Tailwind CSS, and interactive web applications.",
+      "Frontend Developer. Product Builder. Founder of ObhavoGo. React, Next.js, TypeScript, Tailwind CSS, Firebase & AI-assisted development.",
+    images: ["/images/projects/obhavogo-desktop.png"],
   },
   robots: {
     index: true,
     follow: true,
   },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://jamshid-qahhorov-dev.vercel.app/#person",
+      name: "Jamshid Qahhorov",
+      jobTitle: "Junior Frontend Developer",
+      description:
+        "Junior Frontend Developer and Founder of ObhavoGo building modern web applications with React, Next.js, TypeScript, Tailwind CSS, REST APIs, and Firebase.",
+      url: "https://jamshid-qahhorov-dev.vercel.app",
+      email: "mailto:qahhorovjamshid10@gmail.com",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Tashkent",
+        addressCountry: "UZ",
+      },
+      sameAs: [
+        "https://github.com/qahhorovjamshid10-svg",
+        "https://www.linkedin.com/in/jamshid-qahhorov-295950448",
+        "https://t.me/iflxczz",
+        "https://obhavogo.uz",
+      ],
+      knowsAbout: [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "REST API",
+        "Firebase",
+        "Firestore",
+        "Git",
+        "Technical SEO",
+      ],
+      knowsLanguage: [
+        { "@type": "Language", name: "Uzbek" },
+        { "@type": "Language", name: "English" },
+        { "@type": "Language", name: "Russian" },
+      ],
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "Vatan University",
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jamshid-qahhorov-dev.vercel.app/#website",
+      url: "https://jamshid-qahhorov-dev.vercel.app",
+      name: "Jamshid Qahhorov — Developer Portfolio",
+      description:
+        "Personal portfolio of Jamshid Qahhorov, Junior Frontend Developer and Founder of ObhavoGo.",
+      inLanguage: ["en", "uz"],
+      publisher: {
+        "@id": "https://jamshid-qahhorov-dev.vercel.app/#person",
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -102,6 +182,12 @@ export default function RootLayout({
       className={`${cormorantGaramond.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
     >
       <body className="font-sans bg-obsidian text-ivory min-h-screen flex flex-col selection:bg-gold/25 selection:text-ivory">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         <PortfolioProvider>
           <div className="atelier-grain" aria-hidden="true" />
           <ScrollProgressRail />

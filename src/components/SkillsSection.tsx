@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion } from "motion/react";
+import { Sparkles } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { usePortfolio } from "./PortfolioProvider";
 import { SectionHeader } from "./SectionHeader";
@@ -10,7 +11,6 @@ import { SpotlightSurface } from "./SpotlightSurface";
 export function SkillsSection() {
   const { locale, reducedMotion } = usePortfolio();
 
-  // Bento spans: asymmetric rhythm [7, 5, 5, 7]
   const colSpans = [
     "lg:col-span-7",
     "lg:col-span-5",
@@ -28,21 +28,21 @@ export function SkillsSection() {
         <SectionHeader
           eyebrow={
             locale === "en"
-              ? "03 · SKILLS & TECHNOLOGIES"
-              : "03 · TEXNIK KO‘NIKMALAR"
+              ? "04 · SKILLS & TECHNOLOGIES"
+              : "04 · TEXNIK KO‘NIKMALAR"
           }
           title={
             locale === "en" ? "Skills and Technologies" : "Texnik Ko‘nikmalar"
           }
           subtitle={
             locale === "en"
-              ? "Frontend architecture, interactive web systems, AI-assisted development, and modern developer tooling."
-              : "Frontend arxitekturasi, Interaktiv Web, AI Development va zamonaviy dasturlash asboblari."
+              ? "Practical technologies used across ObhavoGo, CELLIX, and the OSG internship—grouped honestly without arbitrary percentages."
+              : "ObhavoGo, CELLIX va OSG amaliyotida qo‘llanilgan texnologiyalar — asossiz foizlarsiz, aniq kategoriyalarda."
           }
           rightMeta={
             locale === "en"
-              ? "STUDIED & VERIFIED STACK"
-              : "AMALIY TEXNOLOGIYALAR"
+              ? "04 SKILL CATEGORIES"
+              : "4 TA KATEGORIYA"
           }
         />
 
@@ -52,7 +52,7 @@ export function SkillsSection() {
         >
           {portfolioData.skills.map((group, groupIdx) => {
             const spanClass = colSpans[groupIdx] ?? "lg:col-span-6";
-            const isAiCard = group.id === "ai-development";
+            const isAiCard = group.id === "ai-assisted";
 
             return (
               <motion.div
@@ -75,19 +75,21 @@ export function SkillsSection() {
                   }`}
                 >
                   <div>
-                    {/* Group Eyebrow */}
                     <div className="flex items-center justify-between pb-4 mb-5 border-b border-hairline">
-                      <span className="font-mono text-xs uppercase tracking-[0.18em] text-gold">
+                      <span className="font-mono text-xs uppercase tracking-[0.18em] text-gold inline-flex items-center gap-2">
+                        {isAiCard && (
+                          <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                        )}
                         {group.index} ·{" "}
                         {isAiCard
-                          ? "AI WORKFLOW"
+                          ? "PRODUCTIVITY TOOLING"
                           : locale === "en"
-                            ? "DOMAIN"
+                            ? "CATEGORY"
                             : "YO‘NALISH"}
                       </span>
                       <span className="font-mono text-[11px] text-subtle">
                         {group.skills.length}{" "}
-                        {locale === "en" ? "SKILLS" : "KO‘NIKMA"}
+                        {locale === "en" ? "ITEMS" : "KO‘NIKMA"}
                       </span>
                     </div>
 
@@ -98,30 +100,33 @@ export function SkillsSection() {
                       {group.subtitle[locale]}
                     </p>
 
-                    {/* Skills Rows */}
-                    <div className="space-y-2.5">
+                    <div className="flex flex-wrap gap-2.5">
                       {group.skills.map((skill) => (
-                        <div
-                          key={skill.name}
-                          className="p-3.5 rounded-2xl bg-obsidian/70 border border-hairline hover:border-gold/40 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                        <span
+                          key={skill}
+                          className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border font-mono text-xs sm:text-[13px] transition-colors ${
+                            isAiCard
+                              ? "bg-obsidian/80 border-gold/30 text-ivory hover:border-gold"
+                              : "bg-obsidian/75 border-hairline text-ivory/90 hover:border-gold/45"
+                          }`}
                         >
-                          <div className="flex items-center gap-2.5 shrink-0">
-                            <span
-                              className={`w-1.5 h-1.5 rounded-full ${
-                                skill.isCore ? "bg-gold" : "bg-subtle"
-                              }`}
-                            />
-                            <span className="font-mono text-xs sm:text-[13px] font-medium text-ivory">
-                              {skill.name}
-                            </span>
-                          </div>
-                          <span className="text-muted text-xs sm:text-right max-w-sm leading-snug font-light">
-                            {skill.context[locale]}
-                          </span>
-                        </div>
+                          <span
+                            aria-hidden="true"
+                            className={`w-1.5 h-1.5 rounded-full ${
+                              isAiCard ? "bg-gold" : "bg-gold/70"
+                            }`}
+                          />
+                          <span>{skill}</span>
+                        </span>
                       ))}
                     </div>
                   </div>
+
+                  {group.note && (
+                    <p className="mt-6 pt-4 border-t border-hairline font-mono text-[11px] text-muted leading-relaxed">
+                      {group.note[locale]}
+                    </p>
+                  )}
                 </SpotlightSurface>
               </motion.div>
             );

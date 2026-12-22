@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import React from "react";
+import { motion } from "motion/react";
 import { portfolioData } from "@/data/portfolio";
 import { usePortfolio } from "./PortfolioProvider";
 import { SectionHeader } from "./SectionHeader";
@@ -9,12 +9,6 @@ import { ProjectCard } from "./ProjectCard";
 
 export function ProjectsSection() {
   const { locale, reducedMotion } = usePortfolio();
-  const [selectedFilter, setSelectedFilter] = useState<string>("all");
-
-  const visibleProjects =
-    selectedFilter === "all"
-      ? portfolioData.projects
-      : portfolioData.projects.filter((p) => p.id === selectedFilter);
 
   return (
     <section
@@ -25,81 +19,53 @@ export function ProjectsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={
-            locale === "en" ? "02 · MY PROJECTS" : "02 · LOYIHALARIM"
+            locale === "en"
+              ? "03 · ADDITIONAL PROJECTS"
+              : "03 · QO‘SHIMCHA LOYIHALAR"
           }
-          title={locale === "en" ? "My Projects" : "Loyihalarim"}
+          title={
+            locale === "en"
+              ? "Selected Supporting Work"
+              : "Boshqa Loyihalar"
+          }
           subtitle={
             locale === "en"
-              ? "Production web applications spanning interactive browser gaming, global weather & AI climate telemetry, and 3D hardware e-commerce."
-              : "Interaktiv brauzer o‘yin platformasi, global ob-havo va AI iqlim tizimi hamda 3D kompyuter do‘konini o‘z ichiga olgan real web-loyihalarim."
+              ? "Complementing ObhavoGo with an interactive cyberpunk browser game platform and this bilingual developer portfolio."
+              : "ObhavoGo asosiy loyihasidan tashqari, interaktiv brauzer o‘yin platformasi va ushbu ikki tilli shaxsiy portfolio sayti."
           }
           rightMeta={
-            locale === "en" ? "03 LIVE PROJECTS" : "3 TA JONLI LOYIHA"
+            locale === "en"
+              ? "SECONDARY & PERSONAL"
+              : "2 TA LOYIHA"
           }
           accent="gold"
         />
 
-        {/* Project Filter / Quick-Focus Bar */}
         <div
-          role="tablist"
-          aria-label={
-            locale === "en" ? "Filter my projects" : "Loyihalarni saralash"
-          }
-          className="mb-10 inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl sm:rounded-full bg-obsidian/80 border border-hairline"
+          id="projects-heading"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={selectedFilter === "all"}
-            onClick={() => setSelectedFilter("all")}
-            className={`px-4 py-2 rounded-full font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
-              selectedFilter === "all"
-                ? "bg-gold text-obsidian font-semibold"
-                : "text-muted hover:text-ivory"
-            }`}
-          >
-            {locale === "en"
-              ? `All (${portfolioData.projects.length})`
-              : `Barchasi (${portfolioData.projects.length})`}
-          </button>
+          {portfolioData.projects.map((project, idx) => {
+            // CELLIX (secondary) gets 7 columns, Developer Portfolio (tertiary) gets 5 columns
+            const spanClass =
+              idx === 0 ? "lg:col-span-7" : "lg:col-span-5";
 
-          {portfolioData.projects.map((proj) => {
-            const isSelected = selectedFilter === proj.id;
             return (
-              <button
-                key={proj.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setSelectedFilter(proj.id)}
-                className={`px-4 py-2 rounded-full font-mono text-[11px] uppercase tracking-[0.14em] transition-colors inline-flex items-center gap-2 ${
-                  isSelected
-                    ? "bg-card text-ivory border border-gold/50"
-                    : "text-muted hover:text-ivory"
-                }`}
-              >
-                <span className="text-gold/75">{proj.index}</span>
-                <span>{proj.shortTitle}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div id="projects-heading" className="space-y-12">
-          <AnimatePresence mode="popLayout">
-            {visibleProjects.map((project) => (
               <motion.div
                 key={project.id}
-                layout={!reducedMotion}
-                initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
-                transition={{ duration: 0.35 }}
+                initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+                whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{
+                  duration: 0.55,
+                  delay: reducedMotion ? 0 : idx * 0.08,
+                }}
+                className={`${spanClass} flex`}
               >
                 <ProjectCard project={project} />
               </motion.div>
-            ))}
-          </AnimatePresence>
+            );
+          })}
         </div>
       </div>
     </section>

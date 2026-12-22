@@ -9,7 +9,6 @@ export type MagneticButtonVariant =
   | "secondary"
   | "cellix"
   | "sky"
-  | "coral"
   | "ghost";
 
 interface MagneticButtonProps {
@@ -67,8 +66,6 @@ export function MagneticButton({
       "bg-cellix-red/15 backdrop-blur-md text-ivory border border-cellix-red/55 hover:bg-cellix-red hover:text-obsidian hover:border-cellix-red font-semibold",
     sky:
       "bg-sky-500/15 backdrop-blur-md text-ivory border border-sky-400/55 hover:bg-sky-400 hover:text-obsidian hover:border-sky-400 font-semibold",
-    coral:
-      "bg-rose-500/15 backdrop-blur-md text-ivory border border-rose-400/55 hover:bg-rose-400 hover:text-obsidian hover:border-rose-400 font-semibold",
     ghost:
       "bg-transparent text-muted border border-transparent hover:border-hairline hover:text-ivory",
   };

@@ -11,7 +11,9 @@ import {
   Copy,
   Check,
   ArrowUpRight,
-  FileText,
+  Download,
+  Eye,
+  Linkedin,
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { usePortfolio } from "./PortfolioProvider";
@@ -106,12 +108,12 @@ export function ContactSection() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow={locale === "en" ? "07 · CONTACT & INQUIRIES" : "07 · ALOQA"}
+          eyebrow={locale === "en" ? "08 · CONTACT & INQUIRIES" : "08 · ALOQA"}
           title={locale === "en" ? "Let’s Connect" : "Bog‘lanish"}
           subtitle={
             locale === "en"
-              ? "Available for Front-End Developer roles, React & TypeScript application development, and collaborative web projects."
-              : "Front-End Developer bo‘sh ish o‘rinlari, React va TypeScript loyihalari hamda hamkorlik uchun ochiqman."
+              ? "Available for Junior Frontend Developer roles, React & TypeScript web applications, and collaborative product teams."
+              : "Junior Frontend Developer bo‘sh ish o‘rinlari, React va TypeScript loyihalari hamda hamkorlik uchun ochiqman."
           }
           rightMeta={
             locale === "en" ? "DIRECT DISPATCH" : "TO‘G‘RIDAN-TO‘G‘RI ALOQA"
@@ -208,29 +210,26 @@ export function ContactSection() {
               </div>
             </SpotlightSurface>
 
-            {/* Telegram & GitHub */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Telegram, GitHub & LinkedIn */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <a
                 href={personal.telegramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group p-5 rounded-2xl bg-surface/85 border border-hairline hover:border-gold/50 transition-colors flex flex-col justify-between"
+                className="group p-4 rounded-2xl bg-surface/85 border border-hairline hover:border-gold/50 transition-colors flex flex-col justify-between"
               >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
+                <div className="flex items-center justify-between mb-2.5">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
                     <Send className="w-3.5 h-3.5" aria-hidden="true" />
                     TELEGRAM
                   </span>
                   <ArrowUpRight
-                    className="w-4 h-4 text-muted group-hover:text-gold transition-colors"
+                    className="w-3.5 h-3.5 text-muted group-hover:text-gold transition-colors"
                     aria-hidden="true"
                   />
                 </div>
-                <span className="font-mono text-sm text-ivory">
+                <span className="font-mono text-xs text-ivory truncate">
                   {personal.telegramHandle}
-                </span>
-                <span className="text-xs text-subtle mt-1">
-                  t.me/iflxczz
                 </span>
               </a>
 
@@ -238,29 +237,47 @@ export function ContactSection() {
                 href={personal.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group p-5 rounded-2xl bg-surface/85 border border-hairline hover:border-gold/50 transition-colors flex flex-col justify-between"
+                className="group p-4 rounded-2xl bg-surface/85 border border-hairline hover:border-gold/50 transition-colors flex flex-col justify-between"
               >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
+                <div className="flex items-center justify-between mb-2.5">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
                     <Github className="w-3.5 h-3.5" aria-hidden="true" />
                     GITHUB
                   </span>
                   <ArrowUpRight
-                    className="w-4 h-4 text-muted group-hover:text-gold transition-colors"
+                    className="w-3.5 h-3.5 text-muted group-hover:text-gold transition-colors"
                     aria-hidden="true"
                   />
                 </div>
-                <span className="font-mono text-sm text-ivory truncate">
+                <span className="font-mono text-xs text-ivory truncate">
                   {personal.githubHandle}
                 </span>
-                <span className="text-xs text-subtle mt-1">
-                  github.com/qahhorovjamshid10-svg
+              </a>
+
+              <a
+                href={personal.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group p-4 rounded-2xl bg-surface/85 border border-hairline hover:border-gold/50 transition-colors flex flex-col justify-between"
+              >
+                <div className="flex items-center justify-between mb-2.5">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
+                    <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
+                    LINKEDIN
+                  </span>
+                  <ArrowUpRight
+                    className="w-3.5 h-3.5 text-muted group-hover:text-gold transition-colors"
+                    aria-hidden="true"
+                  />
+                </div>
+                <span className="font-mono text-xs text-ivory truncate">
+                  {personal.linkedinHandle}
                 </span>
               </a>
             </div>
 
-            {/* Location & CV Download */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-surface/85 border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            {/* Location & CV Download / View */}
+            <div className="p-5 sm:p-6 rounded-2xl bg-surface/85 border border-hairline space-y-4">
               <div className="flex items-center gap-3">
                 <MapPin className="w-4 h-4 text-gold shrink-0" aria-hidden="true" />
                 <div>
@@ -273,17 +290,30 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <a
-                href={personal.cvPdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-obsidian border border-gold/40 hover:border-gold text-xs font-mono uppercase tracking-[0.12em] text-gold transition-colors"
-              >
-                <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>
-                  {locale === "en" ? "Download CV (PDF)" : "CV Yuklab Olish"}
-                </span>
-              </a>
+              <div className="flex flex-wrap items-center gap-2.5 pt-3 border-t border-hairline">
+                <a
+                  href={personal.cvPdfUrl}
+                  download={personal.cvDownloadName}
+                  className="flex-1 inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-full bg-gold text-obsidian hover:bg-gold-light text-xs font-mono font-semibold uppercase tracking-[0.12em] transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>
+                    {locale === "en" ? "Download CV" : "CV Yuklash"}
+                  </span>
+                </a>
+
+                <a
+                  href={personal.cvPdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-full bg-obsidian border border-gold/40 hover:border-gold text-xs font-mono uppercase tracking-[0.12em] text-gold transition-colors"
+                >
+                  <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>
+                    {locale === "en" ? "View Resume" : "CV Ko‘rish"}
+                  </span>
+                </a>
+              </div>
             </div>
           </motion.div>
 

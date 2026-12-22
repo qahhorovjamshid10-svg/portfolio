@@ -52,7 +52,7 @@ export function Footer() {
               </span>
             </div>
             <p className="text-muted text-sm max-w-sm leading-relaxed font-light">
-              {portfolioData.personal.heroStatement[locale]}
+              {portfolioData.personal.heroSubtitle[locale]}
             </p>
             <div className="pt-1 font-mono text-xs text-subtle flex flex-wrap items-center gap-x-4 gap-y-1">
               <span>{portfolioData.personal.location[locale]}</span>
@@ -100,6 +100,17 @@ export function Footer() {
               </li>
               <li>
                 <a
+                  href={portfolioData.personal.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted hover:text-ivory transition-colors inline-flex items-center gap-1.5"
+                >
+                  <span>LinkedIn ({portfolioData.personal.linkedinHandle})</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
                   href={portfolioData.personal.telegramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -134,8 +145,8 @@ export function Footer() {
           <span>
             © {new Date().getFullYear()} {portfolioData.personal.name}.{" "}
             {locale === "en"
-              ? "Crafted with React, TypeScript, Tailwind CSS & Motion."
-              : "React, TypeScript, Tailwind CSS va Motion asosida yaratildi."}
+              ? "Crafted with Next.js, React, TypeScript, Tailwind CSS, GSAP & Motion."
+              : "Next.js, React, TypeScript, Tailwind CSS, GSAP va Motion asosida yaratildi."}
           </span>
 
           <button

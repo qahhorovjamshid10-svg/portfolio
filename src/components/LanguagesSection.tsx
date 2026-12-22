@@ -19,17 +19,17 @@ export function LanguagesSection() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow={locale === "en" ? "06 · LANGUAGES" : "06 · TILLAR"}
+          eyebrow={locale === "en" ? "07 · LANGUAGES" : "07 · TILLAR"}
           title={locale === "en" ? "Languages" : "Tillar"}
           subtitle={
             locale === "en"
-              ? "Spoken and written communication proficiencies."
-              : "Muloqot va kasbiy faoliyatda qo‘llaniladigan tillar."
+              ? "Synchronized directly with CV proficiency levels."
+              : "CV bo‘yicha tasdiqlangan til bilish darajalari."
           }
           rightMeta={
             locale === "en"
-              ? "UZBEK · ENGLISH B1 · RUSSIAN A2"
-              : "O‘ZBEK · INGLIZ B1 · RUS A2"
+              ? "UZBEK · ENGLISH A2 · RUSSIAN A2"
+              : "O‘ZBEK · INGLIZ A2 · RUS A2"
           }
         />
 
@@ -54,12 +54,12 @@ export function LanguagesSection() {
                 rounded="3xl"
                 className="relative h-full p-6 sm:p-8 flex flex-col justify-between"
               >
-                {/* Oversized Translucent CEFR Watermark */}
+                {/* Oversized Translucent Level Watermark */}
                 <span
                   aria-hidden="true"
                   className="pointer-events-none select-none absolute top-4 right-6 font-serif italic text-5xl sm:text-6xl font-light text-gold/[0.08] leading-none"
                 >
-                  {lang.levelCode === "NATIVE" ? "C2" : lang.levelCode}
+                  {lang.levelCode}
                 </span>
 
                 <div>
@@ -79,46 +79,9 @@ export function LanguagesSection() {
                   <p className="font-mono text-xs text-gold mb-4">
                     {lang.levelLabel[locale]}
                   </p>
-                  <p className="text-muted text-sm leading-relaxed font-light mb-8">
+                  <p className="text-muted text-sm leading-relaxed font-light">
                     {lang.note[locale]}
                   </p>
-                </div>
-
-                {/* Scroll-Animated Champagne Horizontal Proficiency Meter */}
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between font-mono text-[11px] text-muted">
-                    <span>{locale === "en" ? "PROFICIENCY" : "DARAJA"}</span>
-                    <span className="text-ivory">{lang.levelCode}</span>
-                  </div>
-                  <div
-                    className="w-full h-1.5 rounded-full bg-obsidian border border-hairline overflow-hidden"
-                    role="progressbar"
-                    aria-valuenow={lang.proficiencyPercent}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-label={`${lang.language.en} proficiency: ${lang.levelLabel.en}`}
-                  >
-                    <motion.div
-                      initial={
-                        reducedMotion
-                          ? { scaleX: lang.proficiencyPercent / 100 }
-                          : { scaleX: 0 }
-                      }
-                      whileInView={
-                        reducedMotion
-                          ? undefined
-                          : { scaleX: lang.proficiencyPercent / 100 }
-                      }
-                      viewport={{ once: true, margin: "-40px" }}
-                      transition={{
-                        duration: 0.9,
-                        delay: reducedMotion ? 0 : idx * 0.1,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      style={{ transformOrigin: "left center" }}
-                      className="h-full w-full rounded-full bg-gradient-to-r from-gold/80 to-gold-light"
-                    />
-                  </div>
                 </div>
               </SpotlightSurface>
             </motion.div>

@@ -8,6 +8,7 @@ import { usePortfolio } from "./PortfolioProvider";
 
 const SECTION_IDS = [
   "hero",
+  "flagship",
   "about",
   "projects",
   "skills",

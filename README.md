@@ -1,47 +1,70 @@
-# Jamshid Qahhorov — Shaxsiy Portfolio Sayti
+# Jamshid Qahhorov — Developer Portfolio
 
-**Front-End Developer** — **Jamshid Qahhorov**ning shaxsiy portfolio veb-sayti. Ushbu sayt zamonaviy web-ilovalar yaratish tajribasi, texnik ko‘nikmalar, ta’lim hamda **CELLIX**, **ObhavoGo** va **MyPCstore** loyihalarini taqdim etish uchun **Atelier Noir 2027** (Dark Premium Minimalism) uslubida skroll animatsiyalari bilan ishlab chiqilgan.
+**Junior Frontend Developer** va **Founder of ObhavoGo** — **Jamshid Qahhorov**ning shaxsiy portfolio veb-sayti.
+
+Production: [https://jamshid-qahhorov-dev.vercel.app](https://jamshid-qahhorov-dev.vercel.app)
 
 ---
 
 ## Sayt Haqida
 
-Portfolio ikki tilda (**O‘zbek** va **Ingliz** tillarida) ishlaydi hamda foydalanuvchilarga quyidagi ma’lumotlarni qulay va zamonaviy interfeys orqali taqdim etadi:
+Portfolio ikki tilda (**Ingliz** va **O‘zbek**) ishlaydi hamda rekruterlar va IT kompaniyalari uchun asosiy mahsulot, amaliy loyihalar, kompaniya amaliyoti, ta’lim, til darajalari, CV (ko‘rish va yuklab olish) hamda to‘g‘ridan-to‘g‘ri Telegram aloqa shaklini **Atelier Noir 2027** (Dark Premium Minimalism) dizaynida taqdim etadi.
 
-- **Men Haqimda (About Me)**: React va TypeScript yordamida zamonaviy web-ilovalar yaratish, REST API’larni integratsiya qilish va sifatli foydalanuvchi interfeyslarini ishlab chiqish bo‘yicha 8 oylik amaliy tajriba haqida umumiy ma’lumot.
-- **Loyihalarim (My Projects)**:
-  - **CELLIX — Real-Time Cyberpunk Multiplayer & Arcade Web Game Platform**: Brauzer orqali real vaqt rejimida o‘ynaladigan interaktiv cyberpunk o‘yin platformasi (`Next.js`, `React`, `TypeScript`, `Tailwind CSS`, `Framer Motion`, `Phaser 3`, `WebSockets`, `REST API`, `AI Development`).
-  - **ObhavoGo — Global Weather, Live Radar & AI Climate Platform**: GPS joylashuvli global ob-havo prognozi, jonli ko‘p qatlamli radar, Havo Sifati (AQI), ObhavoGO AI yordamchisi, PWA va Telegram Mini App platformasi (`React 19`, `TypeScript`, `Vite`, `Tailwind CSS v4`, `Motion`, `Gemini AI`, `Weather APIs`).
-  - **MyPCstore — Next-Gen Gaming PC, Hardware Store & 3D PC Builder**: Three.js (React Three Fiber) 3D kompyuter yig‘ish studiyasi, o‘yinlardagi FPS taqqoslash bo‘limi va to‘liq onlayn do‘kon (`React 19`, `TypeScript`, `Vite`, `Three.js`, `GSAP`, `Lenis`, `Tailwind CSS v4`, `Firebase`).
-- **Texnik Ko‘nikmalar (Skills & Technologies)**:
-  - **Frontend Dasturlash**: `React.js`, `JavaScript (ES6+)`, `TypeScript`, `Tailwind CSS`, `HTML5 & CSS3`, `SASS / SCSS`
-  - **REST API va Interaktiv Interfeyslar**: `REST Full API`, `Responsive Web Design`, `Framer Motion / UI Animations`
-  - **AI Development**: Zamonaviy AI vositalari yordamida tezkor prototiplash, murakkab web-ilovalarni yaratish va kodni optimallashtirish
-  - **DevOps va Ishchi Asboblar**: `Git`, `GitHub`, `GitLab`, `Vite`
-- **Tajriba (Experience)**: 8 oylik amaliy frontend tajribasi hamda jamoaviy loyihalar va yangi imkoniyatlar uchun ochiqlik ma’lumoti.
-- **Ta’lim (Education)**:
-  - **Vatan University** — Dasturiy Injinering 2-kurs (*2025 – Hozirgi vaqt*, GPA: `3.8 / 5.0`)
-  - **Najot Ta'lim** — React Frontend (*03.2025 – 10.2025*)
-  - **IT - PARK (CENTER)** — Frontend (*2022*)
-- **Tillar (Languages)**: O‘zbek tili (Ona tili), Ingliz tili (B1), Rus tili (A2).
-- **Aloqa (Contact)**: Telegram bot orqali to‘g‘ridan-to‘g‘ri xabar yuborish oynasi, CV PDF yuklab olish va tasdiqlangan ijtimoiy tarmoq havolalari.
+### Asosiy Loyiha (Flagship)
+
+- **ObhavoGo — Weather Intelligence Platform** ([obhavogo.uz](https://obhavogo.uz) · [GitHub](https://github.com/qahhorovjamshid10-svg/obhavogo))
+  - O‘zbekistonning **310 ta geografik hududi** uchun mahalliy ob-havo prognozlari, GPS geolokatsiya, soatlik/kunlik prognozlar, interaktiv radar, havo sifati (**AQI**), AI yordamchi, **PWA**, **Telegram Mini App & bot**, **UZ/RU/EN** tillari, **Admin 2.0**, analitika va **Technical SEO**.
+  - **897** ta jonli canonical sitemap URL (`obhavogo.uz/sitemap.xml` — 5,616 ta generatsiya qilinadigan SEO marshrut arxitekturasi doirasida) va **26** ta avtomatlashtirilgan test fayli.
+  - Texnologiyalar: `React`, `TypeScript`, `Vite`, `Tailwind CSS`, `Firebase`, `Firestore`, `Open-Meteo API`, `REST API`, `Vercel`, `PWA`, `Telegram API`, `GitHub`.
+
+### Boshqa Loyihalar
+
+- **CELLIX — Cyberpunk Browser Game** ([cellix.vercel.app](https://cellix.vercel.app) · [GitHub](https://github.com/qahhorovjamshid10-svg/cellix))
+  - 2D Cyberpunk Action Roguelite brauzer o‘yin platformasi (`Avgust 2026 — Oktyabr 2026`).
+  - Texnologiyalar: `Next.js`, `React`, `TypeScript`, `Phaser`, `Prisma`, `WebSocket`, `Tailwind CSS`.
+- **Jamshid Qahhorov — Developer Portfolio** ([jamshid-qahhorov-dev.vercel.app](https://jamshid-qahhorov-dev.vercel.app) · [GitHub](https://github.com/qahhorovjamshid10-svg/portfolio))
+  - Ikki tilli minimalistik portfolio, skroll animatsiyalar, PDF CV integratsiyasi va Telegram bot aloqa API (`Noyabr 2026`).
+  - Texnologiyalar: `Next.js`, `React`, `TypeScript`, `GSAP`, `Tailwind CSS`.
 
 ---
 
-## Loyihalarim Havolalari
+## Ish Tajribasi
 
-- **CELLIX**: [Jonli Demo](https://cellix.vercel.app/) · [GitHub](https://github.com/qahhorovjamshid10-svg/cellix)
-- **ObhavoGo**: [Jonli Demo](https://obhavogo.vercel.app/) · [GitHub](https://github.com/qahhorovjamshid10-svg/obhavogo)
-- **MyPCstore**: [Jonli Demo](https://pc-e-store-three.vercel.app/) · [GitHub](https://github.com/qahhorovjamshid10-svg/pc-e-store)
+- **OSG — Frontend Developer Intern** (`Noyabr 2026 — Dekabr 2026`, Toshkent)
+  - Kompaniyada amaliyot: `HTML`, `CSS`, `JavaScript`, `PHP`, `Laravel`, mavjud loyiha kodini o‘rganish va muammolarni aniqlash.
+- **ObhavoGo — Founder & Developer** (`Dekabr 2026 — Hozirgi kunga`, mustaqil mahsulot / startup)
 
 ---
 
-## Bog‘lanish (Contact)
+## Ta’lim
 
-- **Ism-sharif**: Jamshid Qahhorov
-- **Mutaxassislik**: Front-End Developer
-- **Manzil**: Toshkent, O‘zbekiston
+- **Vatan University** — Bachelor's Degree, Software Engineering (`Sentyabr 2025 — Hozirgi kunga`, 2-kurs talabasi)
+- **Najot Ta'lim** — Frontend Development — React.js (`Mart 2026 — Oktyabr 2026`)
+- **IT Park — IT Center** — Frontend Development Fundamentals (`Mart 2022 — Avgust 2022`)
+
+---
+
+## Texnik Ko‘nikmalar
+
+- **Frontend**: `HTML5`, `CSS3`, `JavaScript`, `TypeScript`, `React`, `Next.js`, `Tailwind CSS`, `Responsive Web Design`
+- **Integration & Backend**: `REST API`, `Firebase`, `Firestore`, `PHP`, `Laravel`, `Telegram API`
+- **Engineering & Tools**: `Git`, `GitHub`, `Vite`, `Vercel`, `PWA`, `Technical SEO`, `Web Performance`, `Debugging`
+- **AI-Assisted Development**: `AI-assisted coding`, `Rapid prototyping`, `Code review`, `Debugging`, `Automated testing`
+
+---
+
+## Tillar
+
+- **O‘zbek tili** — Ona tili (Native)
+- **Ingliz tili** — A2
+- **Rus tili** — A2
+
+---
+
+## Bog‘lanish
+
 - **Email**: [qahhorovjamshid10@gmail.com](mailto:qahhorovjamshid10@gmail.com)
 - **Telefon**: `+998 88 300 47 95`
 - **Telegram**: [@iflxczz](https://t.me/iflxczz)
-- **GitHub**: [github.com/qahhorovjamshid10-svg](https://github.com/qahhorovjamshid10-svg)
+- **LinkedIn**: [jamshid-qahhorov](https://www.linkedin.com/in/jamshid-qahhorov-295950448)
+- **GitHub**: [qahhorovjamshid10-svg](https://github.com/qahhorovjamshid10-svg)

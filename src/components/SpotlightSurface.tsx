@@ -3,7 +3,7 @@
 import React, { useRef, useEffect } from "react";
 import { usePortfolio } from "./PortfolioProvider";
 
-export type SpotlightAccent = "gold" | "cellix" | "sky" | "coral" | "neutral";
+export type SpotlightAccent = "gold" | "cellix" | "sky" | "neutral";
 
 interface SpotlightSurfaceProps {
   children: React.ReactNode;
@@ -72,7 +72,6 @@ export function SpotlightSurface({
   const glowColorMap: Record<SpotlightAccent, string> = {
     cellix: "rgba(255, 46, 84, 0.14)",
     sky: "rgba(56, 189, 248, 0.14)",
-    coral: "rgba(240, 100, 100, 0.14)",
     neutral: "rgba(247, 244, 237, 0.08)",
     gold: "rgba(222, 192, 138, 0.14)",
   };
@@ -80,7 +79,6 @@ export function SpotlightSurface({
   const hairlineMap: Record<SpotlightAccent, string> = {
     cellix: "via-cellix-red/40",
     sky: "via-sky-400/40",
-    coral: "via-rose-400/40",
     neutral: "via-gold/30",
     gold: "via-gold/35",
   };
@@ -88,7 +86,6 @@ export function SpotlightSurface({
   const borderHoverMap: Record<SpotlightAccent, string> = {
     cellix: "hover:border-cellix-red/40",
     sky: "hover:border-sky-400/40",
-    coral: "hover:border-rose-400/40",
     neutral: "hover:border-gold/40",
     gold: "hover:border-gold/40",
   };

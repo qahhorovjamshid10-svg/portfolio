@@ -35,7 +35,7 @@ export interface ApiEndpointSpec {
   description: Record<Locale, string>;
 }
 
-export type ProjectAccentTheme = "cellix" | "sky" | "coral" | "gold";
+export type ProjectAccentTheme = "cellix" | "sky" | "gold";
 
 export type ProjectHighlightIcon =
   | "gamepad"
@@ -45,14 +45,68 @@ export type ProjectHighlightIcon =
   | "cloud"
   | "radar"
   | "globe"
-  | "box"
+  | "layers"
   | "gauge"
-  | "cart";
+  | "map"
+  | "layout"
+  | "send"
+  | "activity"
+  | "search"
+  | "smartphone";
 
 export interface ProjectHighlight {
   icon: ProjectHighlightIcon;
   title: Record<Locale, string>;
   detail: Record<Locale, string>;
+}
+
+export interface FlagshipMetric {
+  value: string;
+  label: Record<Locale, string>;
+  note: Record<Locale, string>;
+}
+
+export interface FlagshipFeature {
+  icon: ProjectHighlightIcon;
+  label: Record<Locale, string>;
+  status: "live" | "active";
+}
+
+export interface TimelineItem {
+  date: Record<Locale, string>;
+  title: Record<Locale, string>;
+  detail: Record<Locale, string>;
+}
+
+export interface FlagshipProjectData {
+  id: string;
+  slug: string;
+  title: string;
+  shortTitle: string;
+  role: Record<Locale, string>;
+  status: Record<Locale, string>;
+  type: Record<Locale, string>;
+  started: Record<Locale, string>;
+  liveUrl: string;
+  githubUrl: string;
+  caseStudyUrl: string;
+  logoPath: string;
+  desktopScreenshot: string;
+  mobileScreenshot: string;
+  overview: Record<Locale, string>;
+  problem: Record<Locale, string>;
+  solution: Record<Locale, string>;
+  contribution: Record<Locale, string[]>;
+  stack: string[];
+  metrics: FlagshipMetric[];
+  metricsDisclaimer: Record<Locale, string>;
+  features: FlagshipFeature[];
+  technicalChallenges: {
+    title: Record<Locale, string>;
+    detail: Record<Locale, string>;
+  }[];
+  architectureLayers: ArchitectureLayer[];
+  timeline: TimelineItem[];
 }
 
 export interface ProjectData {
@@ -63,6 +117,8 @@ export interface ProjectData {
   accentTheme: ProjectAccentTheme;
   title: string;
   shortTitle: string;
+  role: Record<Locale, string>;
+  period: Record<Locale, string>;
   subtitle: Record<Locale, string>;
   category: Record<Locale, string>;
   year: string;
@@ -107,17 +163,14 @@ export interface SkillGroup {
   index: string;
   title: Record<Locale, string>;
   subtitle: Record<Locale, string>;
-  skills: {
-    name: string;
-    context: Record<Locale, string>;
-    isCore?: boolean;
-  }[];
+  skills: string[];
+  note?: Record<Locale, string>;
 }
 
 export interface ExperienceItem {
   id: string;
   index: string;
-  isPlaceholder?: boolean;
+  kind: "internship" | "product";
   period: Record<Locale, string>;
   role: Record<Locale, string>;
   organization: Record<Locale, string>;
@@ -134,7 +187,6 @@ export interface EducationItem {
   institution: string;
   program: Record<Locale, string>;
   period: Record<Locale, string>;
-  gpa?: string;
   status: Record<Locale, string>;
   description: Record<Locale, string>;
 }
@@ -145,7 +197,6 @@ export interface LanguageItem {
   nativeName: string;
   levelCode: string;
   levelLabel: Record<Locale, string>;
-  proficiencyPercent: number;
   note: Record<Locale, string>;
 }
 
@@ -154,89 +205,108 @@ export const portfolioData = {
     name: "Jamshid Qahhorov",
     monogram: "JQ.",
     title: {
-      en: "Front-End Developer",
-      uz: "Front-End Dasturchi",
+      en: "Junior Frontend Developer",
+      uz: "Junior Frontend Developer",
     },
-    headline: {
-      en: "Building Modern Web Applications & Responsive User Interfaces with React & TypeScript",
-      uz: "React va TypeScript Yordamida Zamonaviy Web-Ilovalar hamda Sifatli Interfeyslar Yaratish",
+    secondaryRole: {
+      en: "Founder of ObhavoGo",
+      uz: "ObhavoGo Asoschisi",
     },
-    heroStatement: {
-      en: "I build modern, interactive web experiences with a focus on thoughtful interfaces, performance, and maintainable code.",
-      uz: "Men React.js va TypeScript yordamida puxta o‘ylangan interfeyslar, tezkorlik va toza kod asosida zamonaviy web-ilovalarni yarataman.",
+    heroHeadline: {
+      en: "Frontend Developer. Product Builder. Founder of ObhavoGo.",
+      uz: "Frontend Developer. Product Builder. ObhavoGo Asoschisi.",
     },
-    experienceSummaryBadge: {
-      en: "8 Months Practical Frontend Experience",
-      uz: "8 Oylik Amaliy Frontend Tajriba",
+    heroSubtitle: {
+      en: "Building modern, scalable and user-focused digital products with React, TypeScript and AI-assisted development.",
+      uz: "React, TypeScript va AI yordamida zamonaviy, kengaytiriladigan va foydalanuvchiga yo‘naltirilgan raqamli mahsulotlar yarataman.",
+    },
+    summary: {
+      en: "I am a Junior Frontend Developer working with React, Next.js, JavaScript, TypeScript, Tailwind CSS, REST APIs, Firebase, and Git. I use AI tools to accelerate engineering workflows while keeping code clean and maintainable. I have hands-on experience founding and building ObhavoGo.uz and developing CELLIX, and I can contribute to a team through reliable web interfaces and practical problem-solving.",
+      uz: "Men Junior Frontend Developerman. React, Next.js, JavaScript, TypeScript, Tailwind CSS, REST API, Firebase va Git bilan ishlayman. AI vositalari yordamida ish jarayonlarini tezlashtira olaman. ObhavoGo.uz va CELLIX loyihalarini yaratish bo‘yicha amaliy tajribam bor. Jamoaga sifatli web-interfeyslar yaratish va texnik muammolarni hal qilish orqali hissa qo‘sha olaman.",
     },
     location: {
       en: "Tashkent, Uzbekistan",
       uz: "Toshkent, O‘zbekiston",
     },
-    coordinates: "41.2995° N, 69.2401° E",
+    productionUrl: "https://jamshid-qahhorov-dev.vercel.app",
     timezone: "UTC+05:00",
     email: "qahhorovjamshid10@gmail.com",
     phone: "+998 88 300 47 95",
     phoneHref: "tel:+998883004795",
     githubUrl: "https://github.com/qahhorovjamshid10-svg",
     githubHandle: "qahhorovjamshid10-svg",
+    linkedinUrl: "https://www.linkedin.com/in/jamshid-qahhorov-295950448",
+    linkedinHandle: "jamshid-qahhorov",
     telegramUrl: "https://t.me/iflxczz",
     telegramHandle: "@iflxczz",
     cvPdfUrl: "/Jamshid_Qahhorov_CV.pdf",
+    cvDownloadName: "Qahhorov_Jamshid_CV.pdf",
     professionalFocus: [
-      "React.js",
-      "JavaScript",
+      "React",
+      "Next.js",
       "TypeScript",
+      "JavaScript",
       "Tailwind CSS",
-      "REST Full API",
-      "HTML5 & CSS3",
-      "SASS",
-    ],
-    additionalTechnologies: [
+      "REST API",
+      "Firebase",
       "Git",
-      "GitHub",
-      "GitLab",
+    ],
+    marqueeTechnologies: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Tailwind CSS",
+      "REST API",
+      "Firebase",
+      "Firestore",
+      "PHP",
+      "Laravel",
       "Vite",
-      "AI Development",
+      "PWA",
+      "Technical SEO",
+      "Telegram API",
+      "Git & GitHub",
+      "AI-Assisted Development",
     ],
   },
 
   navigation: [
     {
-      id: "about",
+      id: "flagship",
       index: "01",
+      label: { en: "ObhavoGo", uz: "ObhavoGo" },
+      href: "/#flagship",
+    },
+    {
+      id: "about",
+      index: "02",
       label: { en: "About", uz: "Men haqimda" },
       href: "/#about",
     },
     {
       id: "projects",
-      index: "02",
-      label: { en: "My Projects", uz: "Loyihalarim" },
+      index: "03",
+      label: { en: "Projects", uz: "Loyihalar" },
       href: "/#projects",
     },
     {
       id: "skills",
-      index: "03",
+      index: "04",
       label: { en: "Skills", uz: "Ko‘nikmalar" },
       href: "/#skills",
     },
     {
       id: "experience",
-      index: "04",
+      index: "05",
       label: { en: "Experience", uz: "Tajriba" },
       href: "/#experience",
     },
     {
       id: "education",
-      index: "05",
+      index: "06",
       label: { en: "Education", uz: "Ta’lim" },
       href: "/#education",
-    },
-    {
-      id: "languages",
-      index: "06",
-      label: { en: "Languages", uz: "Tillar" },
-      href: "/#languages",
     },
     {
       id: "contact",
@@ -246,198 +316,451 @@ export const portfolioData = {
     },
   ] satisfies NavItem[],
 
-  about: {
-    sectionTitle: {
-      en: "About Me",
-      uz: "Men Haqimda",
+  flagship: {
+    id: "obhavogo",
+    slug: "obhavogo",
+    title: "ObhavoGo — Weather Intelligence Platform",
+    shortTitle: "ObhavoGo",
+    role: {
+      en: "Founder & Developer",
+      uz: "Asoschi va Dasturchi",
     },
-    eyebrow: {
-      en: "01 // PROFILE",
-      uz: "01 // KASBIY PROFIL",
+    status: {
+      en: "Active Development",
+      uz: "Faol Rivojlanishda",
     },
-    lead: {
-      en: "Front-End Developer with 8 months of hands-on experience building modern web applications with React.js and TypeScript, integrating RESTful APIs, and crafting high-quality user interfaces.",
-      uz: "React va TypeScript yordamida zamonaviy web-ilovalar yaratish, REST API’larni integratsiya qilish va sifatli foydalanuvchi interfeyslarini ishlab chiqish bo‘yicha 8 oylik amaliy tajribaga ega Front-End Developer.",
+    type: {
+      en: "Independent Product / Startup Project",
+      uz: "Mustaqil Mahsulot / Startup Loyiha",
     },
-    paragraphs: {
+    started: {
+      en: "December 2026 — Present",
+      uz: "Dekabr 2026 — Hozirgi kunga",
+    },
+    liveUrl: "https://obhavogo.uz",
+    githubUrl: "https://github.com/qahhorovjamshid10-svg/obhavogo",
+    caseStudyUrl: "/projects/obhavogo",
+    logoPath: "/images/projects/obhavogo-logo.svg",
+    desktopScreenshot: "/images/projects/obhavogo-desktop.png",
+    mobileScreenshot: "/images/projects/obhavogo-mobile.png",
+    overview: {
+      en: "ObhavoGo is an independent weather intelligence platform built to deliver localized forecasts, atmospheric radar, air quality telemetry, and AI-powered climate guidance for users across Uzbekistan.",
+      uz: "ObhavoGo — O‘zbekiston bo‘ylab foydalanuvchilarga mahalliy ob-havo prognozlari, atmosfera radari, havo sifati (AQI) va AI asosidagi maslahatlarni taqdim etuvchi mustaqil raqamli platforma.",
+    },
+    problem: {
+      en: "Most weather apps offer generic city-level numbers without localized Uzbek district coverage, trilingual UX, air-quality context, or seamless Telegram access.",
+      uz: "Aksariyat ob-havo ilovalari O‘zbekistonning tuman va qishloqlarini to‘liq qamrab olmaydi, uch tilli (UZ/RU/EN) interfeys, havo sifati (AQI) tahlili va Telegram integratsiyasini bir joyda taqdim etmaydi.",
+    },
+    solution: {
+      en: "I architected and launched obhavogo.uz around a verified 310-location Uzbekistan catalog (cities, districts & regions), real-time Open-Meteo & AQI fusion, multi-layer radar, Gemini-powered ObhavoGO AI assistant, installable PWA, Telegram Mini App/bot webhook, and a 9-module Admin 2.0 operations console.",
+      uz: "O‘zbekistonning rasmiy manbalarga asoslangan 310 ta hududiy katalogi, real-vaqt Open-Meteo va AQI integratsiyasi, ko‘p qatlamli radar, ObhavoGO AI yordamchisi, PWA, Telegram Mini App/bot va 9 bo‘limli Admin 2.0 boshqaruv paneliga ega yagona obhavogo.uz platformasini yaratdim.",
+    },
+    contribution: {
       en: [
-        "I have strong practical knowledge in JavaScript, TypeScript, React.js, HTML5, CSS3, SASS, Tailwind CSS, RESTful API integration, and version control with Git, GitHub, GitLab, and Vite. My primary focus is building clean, responsive, and user-friendly interfaces.",
-        "Alongside core frontend development, I actively utilize modern AI development tools to prototype, architect, and ship interactive web applications—including CELLIX (real-time browser game), ObhavoGo (weather, radar & AI forecast platform), and MyPCstore (hardware e-commerce with 3D PC builder).",
+        "Product vision, UI/UX design system, responsive dark/light glass interface, and trilingual (UZ/RU/EN) architecture.",
+        "Built the verified 310-location Uzbekistan catalog normalized from SIAT/SOATO and GeoNames sources.",
+        "Integrated GPS geolocation, Open-Meteo forecasts, air quality (AQI) fusion, multi-layer radar, and ObhavoGO AI assistant.",
+        "Engineered PWA offline caching (Workbox), Telegram Mini App & signed webhook bot, and the Admin 2.0 console with Analytics 2.0.",
+        "Implemented Technical SEO prerendering, canonical/hreflang architecture, automated test suites (26 test files), and keyless WIF Firestore security.",
       ],
       uz: [
-        "JavaScript, TypeScript, React.js, Git, GitHub, GitLab, REST Full API, Tailwind CSS, HTML5, CSS3, SASS hamda Vite bo‘yicha chuqur amaliy bilimlarga egaman. Asosiy e’tiborimni toza kod, barcha qurilmalarga moslashuvchan (responsive) dizayn va qulay foydalanuvchi interfeyslarini yaratishga qarataman.",
-        "Shuningdek, ishlab chiqish jarayonida zamonaviy AI vositalaridan (AI Development) unumli foydalanib, CELLIX (real-time o‘yin platformasi), ObhavoGo (ob-havo, radar va AI tahlil tizimi) hamda MyPCstore (3D kompyuter yig‘ish va onlayn do‘kon) kabi interaktiv web-loyihalarni yarataman.",
+        "Mahsulot konsepsiyasi, UI/UX dizayn tizimi, tungi/kunduzgi moslashuvchan interfeys va uch tilli (UZ/RU/EN) arxitektura.",
+        "SIAT/SOATO va GeoNames manbalariga asoslangan 310 ta hududdan iborat O‘zbekiston geografik katalogini yaratdim.",
+        "GPS geolokatsiya, Open-Meteo prognozlari, havo sifati (AQI) tahlili, interaktiv radar va ObhavoGO AI yordamchisini integratsiya qildim.",
+        "Workbox asosida PWA, Telegram Mini App hamda himoyalangan webhook bot, shuningdek Analytics 2.0 li Admin 2.0 panelini ishlab chiqdim.",
+        "Texnik SEO prerender, canonical/hreflang tizimi, 26 ta avtomatlashtirilgan test fayli va Firestore xavfsizlik qoidalarini joriy etdim.",
       ],
     },
-    pillars: [
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Firebase",
+      "Firestore",
+      "Open-Meteo API",
+      "REST API",
+      "Vercel",
+      "PWA",
+      "Telegram API",
+      "GitHub",
+    ],
+    metrics: [
       {
-        index: "I",
-        title: {
-          en: "React & TypeScript Development",
-          uz: "React va TypeScript Dasturlash",
-        },
-        description: {
-          en: "Building reusable component systems and type-safe frontend applications with React.js, JavaScript (ES6+), and TypeScript.",
-          uz: "React.js, JavaScript (ES6+) va TypeScript yordamida qayta ishlatiluvchi komponentlar va ishonchli web-ilovalar yaratish.",
+        value: "310",
+        label: { en: "Uzbekistan Locations", uz: "O‘zbekiston Hududi" },
+        note: {
+          en: "Regions, cities & districts catalog",
+          uz: "Viloyat, shahar va tumanlar katalogi",
         },
       },
       {
-        index: "II",
-        title: {
-          en: "Responsive UI & Modern Styling",
-          uz: "Responsiv Interfeys va Zamonaviy Dizayn",
-        },
-        description: {
-          en: "Crafting pixel-accurate, mobile-friendly layouts using HTML5, CSS3, SASS/SCSS, Tailwind CSS, and smooth UI animations.",
-          uz: "HTML5, CSS3, SASS/SCSS va Tailwind CSS yordamida barcha ekran o‘lchamlari uchun moslashuvchan va zamonaviy interfeyslar qurish.",
+        value: "3",
+        label: { en: "Interface Languages", uz: "Interfeys Tili" },
+        note: { en: "UZ · RU · EN", uz: "UZ · RU · EN" },
+      },
+      {
+        value: "897",
+        label: { en: "Live Sitemap URLs", uz: "Jonli Sitemap URL" },
+        note: {
+          en: "Verified on obhavogo.uz/sitemap.xml (5,616-route architecture)",
+          uz: "obhavogo.uz/sitemap.xml (5,616 marshrut arxitekturasi)",
         },
       },
       {
-        index: "III",
-        title: {
-          en: "REST API & AI-Assisted Development",
-          uz: "REST API va AI Development",
-        },
-        description: {
-          en: "Integrating RESTful APIs on the frontend and leveraging AI engineering workflows to build interactive web experiences faster.",
-          uz: "REST Full API’larni frontendga integratsiya qilish hamda zamonaviy AI vositalari yordamida interaktiv web-loyihalarni samarali yaratish.",
+        value: "26",
+        label: { en: "Automated Test Files", uz: "Avtomatlashtirilgan Test" },
+        note: {
+          en: "Routes, weather, telemetry & security",
+          uz: "Marshrut, ob-havo, telemetriya va xavfsizlik",
         },
       },
     ],
-    facts: [
+    metricsDisclaimer: {
+      en: "Note: Live canonical sitemap URLs (897) are verified directly from obhavogo.uz/sitemap.xml and intentionally distinguished from the broader 5,616 generated SEO route architecture and Google-indexed count. No unverified user traffic or PageSpeed claims are displayed.",
+      uz: "Izoh: Jonli sitemapdagi 897 ta canonical URL to‘g‘ridan-to‘g‘ri obhavogo.uz/sitemap.xml dan tasdiqlangan bo‘lib, u 5,616 ta generatsiya qilinadigan SEO marshrut arxitekturasi va Google indekslagan sahifalar sonidan aniq ajratilgan. Tasdiqlanmagan trafik yoki PageSpeed natijalari ko‘rsatilmagan.",
+    },
+    features: [
       {
-        label: { en: "Role", uz: "Mutaxassislik" },
-        value: { en: "Front-End Developer", uz: "Front-End Developer" },
+        icon: "cloud",
+        label: {
+          en: "Localized Weather Forecasts",
+          uz: "Mahalliy ob-havo prognozlari",
+        },
+        status: "live",
       },
       {
-        label: { en: "Practical Experience", uz: "Amaliy Tajriba" },
-        value: {
-          en: "8 Months (React, TypeScript, REST API)",
-          uz: "8 Oy (React, TypeScript, REST API)",
+        icon: "map",
+        label: { en: "GPS & Geolocation", uz: "GPS va geolokatsiya" },
+        status: "live",
+      },
+      {
+        icon: "gauge",
+        label: {
+          en: "Hourly & Daily Forecasts",
+          uz: "Soatlik va kunlik prognozlar",
+        },
+        status: "live",
+      },
+      {
+        icon: "radar",
+        label: {
+          en: "Interactive Weather Radar",
+          uz: "Interaktiv ob-havo radari",
+        },
+        status: "live",
+      },
+      {
+        icon: "activity",
+        label: {
+          en: "AQI Air Quality Fusion",
+          uz: "AQI — havo sifati tahlili",
+        },
+        status: "live",
+      },
+      {
+        icon: "sparkles",
+        label: {
+          en: "ObhavoGO AI Assistant",
+          uz: "AI yordamchi",
+        },
+        status: "live",
+      },
+      {
+        icon: "smartphone",
+        label: {
+          en: "Progressive Web App (PWA)",
+          uz: "Progressive Web App (PWA)",
+        },
+        status: "live",
+      },
+      {
+        icon: "send",
+        label: {
+          en: "Telegram Mini App & Bot",
+          uz: "Telegram Mini App va bot",
+        },
+        status: "live",
+      },
+      {
+        icon: "globe",
+        label: {
+          en: "Uzbek, Russian & English",
+          uz: "O‘zbek, rus va ingliz tillari",
+        },
+        status: "live",
+      },
+      {
+        icon: "layout",
+        label: {
+          en: "Admin 2.0 Console (9 modules)",
+          uz: "Administrator paneli (Admin 2.0)",
+        },
+        status: "live",
+      },
+      {
+        icon: "activity",
+        label: {
+          en: "Analytics & System Monitoring",
+          uz: "Analitika va monitoring",
+        },
+        status: "live",
+      },
+      {
+        icon: "search",
+        label: {
+          en: "Technical SEO Architecture",
+          uz: "Technical SEO tizimi",
+        },
+        status: "live",
+      },
+      {
+        icon: "cpu",
+        label: {
+          en: "Performance Optimization",
+          uz: "Performance optimization",
+        },
+        status: "live",
+      },
+    ],
+    technicalChallenges: [
+      {
+        title: {
+          en: "Normalizing 310 Official Geographic Locations",
+          uz: "310 ta Rasmiy Hudud Katalogini Normallashtirish",
+        },
+        detail: {
+          en: "Mapped 14 regions, 110 cities, and 177 districts from SIAT/SOATO and GeoNames sources into a single typed catalog without duplicate forecast points.",
+          uz: "SIAT/SOATO va GeoNames ma’lumotlarini birlashtirib, takrorlanmaydigan yagona 310 ta hududiy TypeScript katalogini shakllantirdim.",
         },
       },
       {
-        label: { en: "Location", uz: "Manzil" },
-        value: { en: "Toshkent, O'zbekiston", uz: "Toshkent, O‘zbekiston" },
+        title: {
+          en: "Preview Isolation & Keyless Firestore Security",
+          uz: "Preview Izolyatsiyasi va Firestore Xavfsizligi",
+        },
+        detail: {
+          en: "Blocked production Firebase/Telegram/Gemini writes in preview environments and enforced strict named-database Firestore rules with keyless Workload Identity Federation (WIF).",
+          uz: "Preview muhitlarda production xizmatlariga yozishni bloklab, Firestore Rules va kalitsiz WIF autentifikatsiyasi bilan xavfsiz izolyatsiya yaratdim.",
+        },
       },
       {
-        label: { en: "University GPA", uz: "Universitet GPA" },
-        value: {
-          en: "Software Engineering • 3.8 / 5.0",
-          uz: "Dasturiy Injinering • 3.8 / 5.0",
+        title: {
+          en: "Trilingual Technical SEO & Clean Canonical URLs",
+          uz: "Uch Tilli Texnik SEO va Canonical Marshrutlar",
+        },
+        detail: {
+          en: "Built a static HTML prerendering pipeline generating localized H1, meta, self-canonicals, and hreflang across UZ/RU/EN while keeping private GPS routes noindex.",
+          uz: "UZ/RU/EN sahifalari uchun statik HTML prerender, self-canonical va hreflang teglarini generatsiya qilib, shaxsiy GPS sahifalarini noindex ostida saqladim.",
+        },
+      },
+      {
+        title: {
+          en: "PWA Precaching & Bundle Separation",
+          uz: "PWA Kesh va Bundle Ajratish",
+        },
+        detail: {
+          en: "Excluded heavy Admin 2.0 and Firebase vendor chunks from the public critical path and Workbox precache so regular visitors load only lightweight weather UI assets.",
+          uz: "Og‘ir Admin 2.0 va Firebase modullarini asosiy sahifa hamda Workbox precache’dan ajratib, oddiy foydalanuvchilar uchun tez yuklanishni ta’minladim.",
         },
       },
     ],
-  },
+    architectureLayers: [
+      {
+        code: "LAYER 01",
+        title: {
+          en: "Client UI, Localization & PWA Shell",
+          uz: "Klient Interfeysi, Tillar va PWA Qatlami",
+        },
+        stack: ["React 19", "TypeScript", "Vite", "Tailwind CSS v4", "Workbox PWA"],
+        description: {
+          en: "Code-split Today, Hourly, Daily, Monthly, Radar, and AI pages with UZ/RU/EN localization, dark/light themes, and offline-capable Service Worker.",
+          uz: "Bugun, Soatlik, Kunlik, Oylik, Radar va AI sahifalari, UZ/RU/EN tarjima, tungi/kunduzgi mavzu hamda oflayn Workbox Service Worker.",
+        },
+      },
+      {
+        code: "LAYER 02",
+        title: {
+          en: "Weather, Radar, AQI & AI API Layer",
+          uz: "Ob-Havo, Radar, AQI va AI API Qatlami",
+        },
+        stack: ["Open-Meteo API", "REST API", "Radar Grid", "Gemini AI"],
+        description: {
+          en: "In-memory forecast caching and request deduplication paired with multi-layer radar tiles, air-quality fusion, and quota-guarded AI climate assistance.",
+          uz: "So‘rovlarni birlashtirish va keshlash, ko‘p qatlamli radar, havo sifati (AQI) tahlili hamda limitli AI yordamchi.",
+        },
+      },
+      {
+        code: "LAYER 03",
+        title: {
+          en: "Admin 2.0, Telemetry & Telegram Integration",
+          uz: "Admin 2.0, Telemetriya va Telegram Integratsiyasi",
+        },
+        stack: ["Firebase", "Firestore", "Telegram WebApp", "Signed Webhook"],
+        description: {
+          en: "9-module Admin 2.0 console covering Analytics 2.0, SEO Center, Alert Center, System Health, Telegram broadcasts, and immutable audit logs.",
+          uz: "Analytics 2.0, SEO Center, Alert Center, System Health, Telegram xabarnomalar va audit jurnalini o‘z ichiga olgan 9 modulli boshqaruv paneli.",
+        },
+      },
+      {
+        code: "LAYER 04",
+        title: {
+          en: "Technical SEO Prerender Pipeline",
+          uz: "Texnik SEO Prerender Tizimi",
+        },
+        stack: ["Node Build Scripts", "Sitemap XML", "hreflang", "Vercel Edge"],
+        description: {
+          en: "Generates localized regional landing HTML with canonical URLs, clean robots policy, and llms.txt discovery from a single geographic catalog.",
+          uz: "Yagona hududiy katalogdan canonical URL, hreflang, sitemap.xml va robots.txt bilan lokalizatsiyalangan HTML sahifalarni yaratadi.",
+        },
+      },
+    ],
+    timeline: [
+      {
+        date: { en: "Early Dec 2026", uz: "Dekabr 2026 (Boshi)" },
+        title: {
+          en: "Core Weather Platform Launch",
+          uz: "Asosiy Platforma Ishga Tushirildi",
+        },
+        detail: {
+          en: "Built core forecasts, GPS geolocation, ambient weather audio, UZ/RU/EN localization, and Telegram Mini App foundation.",
+          uz: "Asosiy prognozlar, GPS geolokatsiya, UZ/RU/EN tillari va Telegram Mini App asoslari yaratildi.",
+        },
+      },
+      {
+        date: { en: "Mid Dec 2026", uz: "Dekabr 2026 (O‘rtasi)" },
+        title: {
+          en: "310-Location Catalog & SEO 2.0",
+          uz: "310 Hududiy Katalog va SEO 2.0",
+        },
+        detail: {
+          en: "Integrated official SIAT/GeoNames data, multi-language static prerendering, AQI fusion, and multi-layer Radar 2.1.",
+          uz: "Rasmiy SIAT/GeoNames katalogi, uch tilli statik prerender, AQI tahlili va Radar 2.1 joriy etildi.",
+        },
+      },
+      {
+        date: { en: "Dec 20, 2026", uz: "20-Dekabr 2026" },
+        title: {
+          en: "Admin 2.0 Production Release",
+          uz: "Admin 2.0 Production Relizi",
+        },
+        detail: {
+          en: "Shipped Admin 2.0.1 with Analytics 2.0, keyless WIF Firestore rules, signed Telegram webhook, and 897 live sitemap URLs on obhavogo.uz.",
+          uz: "Analytics 2.0, xavfsiz Firestore qoidalari, himoyalangan Telegram webhook va 897 ta jonli sitemap URL bilan obhavogo.uz relizi chiqarildi.",
+        },
+      },
+      {
+        date: { en: "Ongoing", uz: "Davom Etmoqda" },
+        title: {
+          en: "Active Product Iteration",
+          uz: "Faol Rivojlantirish",
+        },
+        detail: {
+          en: "Monitoring search indexing, Core Web Vitals, regional forecast accuracy, and UX polish based on real user feedback.",
+          uz: "Qidiruv indekslanishi, web unumdorligi, hududiy prognoz aniqligi va foydalanuvchi tajribasi doimiy yaxshilanmoqda.",
+        },
+      },
+    ],
+  } satisfies FlagshipProjectData,
 
   projects: [
     {
       id: "cellix",
       slug: "cellix",
       index: "01",
-      featured: true,
+      featured: false,
       accentTheme: "cellix",
-      title: "CELLIX — Real-Time Cyberpunk Multiplayer & Arcade Web Game Platform",
+      title: "CELLIX — Cyberpunk Browser Game",
       shortTitle: "CELLIX",
+      role: {
+        en: "Independent Developer",
+        uz: "Mustaqil Dasturchi",
+      },
+      period: {
+        en: "August 2026 — October 2026",
+        uz: "Avgust 2026 — Oktyabr 2026",
+      },
       subtitle: {
-        en: "2D Action Roguelite & Real-Time Multiplayer Browser Arena — Evolve • Mutate • Dominate",
-        uz: "Real-Time Cyberpunk Multiplayer va Arkada Web O‘yin Platformasi",
+        en: "2D Cyberpunk Action Roguelite Browser Platform",
+        uz: "2D Cyberpunk Action Roguelite Brauzer O‘yin Platformasi",
       },
       category: {
-        en: "Interactive Web Game Platform (AI-Assisted Project)",
-        uz: "Interaktiv Web O‘yin Platformasi",
+        en: "Secondary Project · Browser Game",
+        uz: "Qo‘shimcha Loyiha · Brauzer O‘yini",
       },
       year: "2026",
       status: {
-        en: "Live Demo (v1.2)",
-        uz: "Jonli Demo (v1.2)",
+        en: "Live Demo",
+        uz: "Jonli Demo",
       },
       summary: {
-        en: "CELLIX is a real-time multiplayer and arcade gaming platform built with modern web technologies that lets users dive into an interactive game world directly in the browser. Developed using Next.js, React, TypeScript, Tailwind CSS, Framer Motion, Phaser 3, WebSockets, REST APIs, and AI-assisted development workflows, with a strong focus on interactive gameplay, responsive UI, and system efficiency.",
-        uz: "CELLIX — zamonaviy texnologiyalar asosida yaratilgan real-time multiplayer gaming platformasi bo‘lib, foydalanuvchilarga brauzer orqali interaktiv o‘yinlar olamiga sho‘ng‘ish imkonini beradi. Loyiha Next.js, React, TypeScript, Tailwind CSS, Framer Motion, Phaser 3, WebSockets, REST API hamda AI vositalari yordamida ishlab chiqilgan bo‘lib, unda interaktiv o‘yin tajribasi va tizim samaradorligiga alohida e’tibor qaratilgan.",
+        en: "A browser-based 2D Cyberpunk Action Roguelite game platform. Practical work covering gameplay mechanics, multiplayer, mutation drafting, global leaderboard, authentication, and responsive UI.",
+        uz: "Brauzer orqali o‘ynaladigan 2D Cyberpunk Action Roguelite o‘yin platformasi. O‘yin mexanikasi, multiplayer, mutatsiya tizimi, global reyting, autentifikatsiya va responsive interfeys bo‘yicha amaliy loyiha.",
       },
       extendedOverview: {
         en: [
           "CELLIX is a browser-based cyberpunk roguelite and multiplayer arena platform where players control a digital cell, collect mutation cards across escalating enemy waves, unlock cybernetic skins in the Armory, and compete on the global leaderboard.",
-          "The user interface is built with Next.js (App Router), React, TypeScript, Tailwind CSS, and Framer Motion—providing bilingual support (Uzbek & English), player profile statistics, and the Armory skin market connected seamlessly with the Phaser 3 (HTML5 Canvas/WebGL) game arena and Web Audio API sound effects.",
-          "Developed with the assistance of modern AI engineering tools, the platform combines interactive game mechanics, real-time WebSocket communication, and REST API integration into a cohesive browser experience.",
+          "The interface combines Next.js, React, TypeScript, and Tailwind CSS with Phaser 3 (HTML5 Canvas/WebGL), WebSocket communication, Prisma data modeling, and responsive desktop/mobile controls.",
         ],
         uz: [
           "CELLIX — foydalanuvchilarga brauzer orqali raqamli hujayra arenasida jang qilish, mutatsiya kartalarini yig‘ish, kibernetik skinlarni ochish va global reytingda bellashish imkonini beruvchi cyberpunk platformasidir.",
-          "Interfeys qismi Next.js (App Router), React, TypeScript, Tailwind CSS va Framer Motion yordamida qurilgan bo‘lib, ikki tilli (UZ/EN) tizim, profil statistikasi va Armory do‘konini o‘yin dvigateli — Phaser 3 (HTML5 Canvas/WebGL) hamda Web Audio API ovoz effektlari bilan uzviy bog‘laydi.",
-          "Ishlab chiqish jarayonida AI vositalaridan ham foydalanilgan bo‘lib, loyiha davomida zamonaviy web dasturlash, interaktiv o‘yin mexanikasi va real-time aloqa texnologiyalari birlashtirilgan.",
+          "Interfeys qismi Next.js, React, TypeScript va Tailwind CSS yordamida qurilgan bo‘lib, Phaser 3 (HTML5 Canvas/WebGL), WebSocket aloqasi, Prisma ma’lumotlar modeli hamda kompyuter/mobil moslashuvchan boshqaruv bilan bog‘langan.",
         ],
       },
-      liveUrl: "https://cellix.vercel.app/",
+      liveUrl: "https://cellix.vercel.app",
       githubUrl: "https://github.com/qahhorovjamshid10-svg/cellix",
       caseStudyUrl: "/projects/cellix",
-      accentHex: "#FF304F",
+      accentHex: "#FF2E54",
       primaryStack: [
         "Next.js",
         "React",
         "TypeScript",
+        "Phaser",
+        "Prisma",
+        "WebSocket",
         "Tailwind CSS",
-        "Framer Motion",
-        "Phaser 3",
-        "REST API",
-        "WebSockets",
-        "AI Development",
       ],
       fullStack: [
-        "Next.js (App Router)",
+        "Next.js",
         "React",
         "TypeScript",
+        "Phaser",
+        "Prisma",
+        "WebSocket",
         "Tailwind CSS",
-        "Framer Motion",
-        "Phaser 3 (HTML5 Canvas/WebGL)",
-        "Web Audio API",
-        "REST API",
-        "WebSockets (ws)",
-        "AI-Assisted Development",
       ],
       highlights: [
         {
           icon: "gamepad",
           title: {
-            en: "5 Game Modes & Mutation Loadouts",
-            uz: "5 ta O‘yin Rejimi va Mutatsiyalar",
+            en: "Arena Modes & Mutations",
+            uz: "O‘yin Rejimlari va Mutatsiyalar",
           },
           detail: {
-            en: "Classic, Survival (10 waves + Final Boss), Daily Challenge, Practice, and Multiplayer.",
-            uz: "Classic, Survival (10 to‘lqin + Final Boss), Daily Challenge, Practice va Multiplayer rejimlari.",
+            en: "Classic, Survival, Daily Challenge, Practice, and Multiplayer with card synergies.",
+            uz: "Classic, Survival, Daily Challenge, Practice va Multiplayer rejimlari.",
           },
         },
         {
           icon: "cpu",
           title: {
-            en: "Real-Time & Audio Engine",
-            uz: "Real-Vaqt va Audio Dvigateli",
+            en: "Phaser & WebSocket Loop",
+            uz: "Phaser va WebSocket Aloqasi",
           },
           detail: {
-            en: "Phaser 3 (Canvas/WebGL), WebSockets (ws), and Web Audio API procedural sound effects.",
-            uz: "Phaser 3 (Canvas/WebGL), WebSockets (ws) aloqasi va Web Audio API ovoz tizimi.",
-          },
-        },
-        {
-          icon: "sparkles",
-          title: {
-            en: "AI-Assisted Engineering & Architecture",
-            uz: "AI Yordamida Arxitektura va Kodlash",
-          },
-          detail: {
-            en: "Developed using modern AI engineering tools alongside Next.js App Router, React, TypeScript, Tailwind CSS, and REST APIs.",
-            uz: "Zamonaviy AI dasturlash vositalari, Next.js App Router, React, TypeScript, Tailwind CSS va REST API asosida yaratilgan.",
+            en: "Real-time 2D Canvas/WebGL combat with WebSocket synchronization and audio.",
+            uz: "Real-vaqt rejimidagi 2D jang maydoni va WebSocket sinxronizatsiyasi.",
           },
         },
         {
           icon: "shield",
           title: {
-            en: "Bilingual & Adaptive Controls",
-            uz: "Ikki Tilli va Moslashuvchan Boshqaruv",
+            en: "Auth & Global Leaderboard",
+            uz: "Autentifikatsiya va Reyting",
           },
           detail: {
-            en: "Full Uzbek (UZ) & English (EN) interface localization with responsive desktop & mobile touch controls.",
-            uz: "O‘zbek va Ingliz tillarida to‘liq tarjima hamda kompyuter va mobil qurilmalarga mos boshqaruv.",
+            en: "Player profiles, progression saving, Armory skins, and Prisma-backed rankings.",
+            uz: "Profil statistikasi, skinlar bozori va global reyting jadvali.",
           },
         },
       ],
@@ -448,38 +771,38 @@ export const portfolioData = {
           route: "cellix.vercel.app/",
           imagePath: "/images/projects/cellix-hub.svg",
           caption: {
-            en: "Cyberpunk Command Hub with 3D hologram canvas, bilingual switch (UZ/EN), live coin wallet, and 4 module gateways (Profile, Arena, Leaderboard, Armory).",
-            uz: "3D gologramma sahnasi, ikki tilli boshqaruv (UZ/EN), tanga hamyoni va 4 ta asosiy bo‘lim (Profil, Arena, Reyting, Skin bozori)ni birlashtirgan bosh sahifa.",
+            en: "Cyberpunk Command Hub with bilingual toggle (UZ/EN), Armory, Profile, Arena, and Leaderboard gateways.",
+            uz: "Ikki tilli (UZ/EN) boshqaruv, Profil, Arena, Reyting va Skin bozorini birlashtirgan bosh sahifa.",
           },
         },
         {
           id: "arena",
-          label: { en: "02 / Phaser Combat Arena", uz: "02 / Phaser Jang Arenasi" },
+          label: { en: "02 / Phaser Arena", uz: "02 / Jang Arenasi" },
           route: "cellix.vercel.app/game",
           imagePath: "/images/projects/cellix-arena.svg",
           caption: {
-            en: "Phaser 3 Canvas/WebGL micro-arena featuring real-time wave combat, acid/electric/gravity hazard zones, dash protection, radial pulse attacks, and 3-card Mutation selection.",
-            uz: "Phaser 3 Canvas/WebGL jang maydoni: xavfli zonalar (kislota, elektr, gravitatsiya), dash himoyasi, radial impuls va 3-kartali mutatsiya tanlash tizimi.",
+            en: "Phaser 3 combat arena featuring hazard zones, dash protection, and mutation card drafting.",
+            uz: "Phaser 3 jang maydoni: xavfli zonalar, dash himoyasi va mutatsiya tanlash tizimi.",
           },
         },
         {
           id: "armory",
-          label: { en: "03 / Cyber Armory & Skins", uz: "03 / Cyber Armory Do‘koni" },
+          label: { en: "03 / Cyber Armory", uz: "03 / Skin Do‘koni" },
           route: "cellix.vercel.app/skins",
           imagePath: "/images/projects/cellix-armory.svg",
           caption: {
-            en: "In-game coin economy and Cyber Armory with 10+ unlockable cybernetic character skins across Common, Rare, Epic, and Legendary tiers.",
-            uz: "Common, Rare, Epic va Legendary darajadagi 10+ kibernetik personaj skinlarini tangalar evaziga xarid qilish va jihozlash do‘koni.",
+            en: "In-game coin economy and unlockable cybernetic character skins.",
+            uz: "O‘yin ichidagi tangalar evaziga ochiladigan kibernetik skinlar do‘koni.",
           },
         },
         {
           id: "telemetry",
-          label: { en: "04 / Leaderboard & Architecture", uz: "04 / Reyting va Tizim Tuzilishi" },
+          label: { en: "04 / Architecture", uz: "04 / Arxitektura" },
           route: "cellix.vercel.app/leaderboard",
           imagePath: "/images/projects/cellix-telemetry.svg",
           caption: {
-            en: "Global and daily leaderboards, player progression tracking, and REST API / WebSocket integration.",
-            uz: "Global va kundalik reyting jadvali, o‘yinchi progressiyasi hamda REST API va WebSocket integratsiyasi.",
+            en: "Global leaderboard and REST API / WebSocket communication structure.",
+            uz: "Global reyting va REST API / WebSocket aloqa tuzilishi.",
           },
         },
       ],
@@ -490,65 +813,34 @@ export const portfolioData = {
             en: "Interactive Frontend & UI Layer",
             uz: "Interaktiv Frontend va UI Qatlami",
           },
-          stack: [
-            "Next.js (App Router)",
-            "React",
-            "TypeScript",
-            "Tailwind CSS",
-            "Framer Motion",
-          ],
+          stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
           description: {
-            en: "Component architecture managing the Command Hub, Player Profile, Cyber Armory skin store, Global Leaderboard, and bilingual localization (UZ/EN).",
-            uz: "Hub, O‘yinchi profili, Skin bo‘limi, Reyting jadvali va ikki tilli (UZ/EN) interfeysni boshqaruvchi Next.js, React va TypeScript komponentlari.",
+            en: "Component architecture managing the Command Hub, Player Profile, Cyber Armory, Leaderboard, and UZ/EN localization.",
+            uz: "Hub, O‘yinchi profili, Skin bo‘limi, Reyting jadvali va ikki tilli (UZ/EN) interfeys komponentlari.",
           },
         },
         {
           code: "LAYER 02",
           title: {
-            en: "2D Canvas/WebGL Game Engine & Audio",
-            uz: "2D Canvas/WebGL O‘yin Dvigateli va Audio",
+            en: "2D Game Engine & Audio",
+            uz: "2D O‘yin Dvigateli va Audio",
           },
-          stack: [
-            "Phaser 3 (HTML5 Canvas/WebGL)",
-            "Web Audio API",
-            "Custom Scene Engine",
-            "Mobile Joystick & Auto-Aim",
-          ],
+          stack: ["Phaser 3", "HTML5 Canvas/WebGL", "Web Audio API"],
           description: {
-            en: "Phaser scene architecture (Classic, Survival, Practice, Multiplayer) with custom character rendering, combat visual effects, hazard zones, and Web Audio API sound effects.",
-            uz: "Maxsus Phaser sahnalari (Classic, Survival, Practice, Multiplayer), personajlar grafikasi, jang vizual effektlari va Web Audio API ovoz tizimi.",
+            en: "Phaser scenes for Classic, Survival, Practice, and Multiplayer with custom combat visuals and sound effects.",
+            uz: "Classic, Survival, Practice va Multiplayer sahnalari hamda ovoz effektlari.",
           },
         },
         {
           code: "LAYER 03",
           title: {
-            en: "Real-Time Communication & REST APIs",
-            uz: "Real-Vaqt Aloqasi va REST API Integratsiyasi",
+            en: "Real-Time Communication & APIs",
+            uz: "Real-Vaqt Aloqasi va API Integratsiyasi",
           },
-          stack: [
-            "REST API",
-            "WebSockets (ws)",
-            "Session Validation",
-          ],
+          stack: ["WebSocket", "REST API", "Prisma"],
           description: {
-            en: "Real-time communication via WebSockets paired with RESTful API endpoints for authentication, match scores, leaderboards, and in-game skin purchases.",
-            uz: "WebSockets (ws) orqali real vaqt rejimidagi aloqa hamda autentifikatsiya, natijalar, reyting va do‘kon xaridlari uchun REST API integratsiyasi.",
-          },
-        },
-        {
-          code: "LAYER 04",
-          title: {
-            en: "AI-Assisted Development Workflow",
-            uz: "AI Yordamida Ishlab Chiqish Jarayoni",
-          },
-          stack: [
-            "AI Development",
-            "Rapid Prototyping",
-            "Code Optimization",
-          ],
-          description: {
-            en: "Utilized modern AI engineering assistants during development to accelerate complex game logic implementation, full-stack integration, and balancing.",
-            uz: "Murakkab o‘yin mexanikasi, real-time tizimlar va ma’lumotlar almashinuvini tezkor hamda samarali qurishda zamonaviy AI vositalaridan foydalanilgan.",
+            en: "WebSocket synchronization paired with API routes for auth, match scores, leaderboards, and Armory purchases.",
+            uz: "WebSocket aloqasi hamda autentifikatsiya, natijalar, reyting va xaridlar uchun API marshrutlari.",
           },
         },
       ],
@@ -557,80 +849,48 @@ export const portfolioData = {
           name: "Classic Arena",
           tag: "ENDLESS WAVES",
           description: {
-            en: "Endless escalating arena combat progressing from standard cells to Elite enemies and the Ancient Cell Boss amidst acid, electric, and gravity hazards.",
-            uz: "Cheksiz to‘lqinli arena rejimi: oddiy hujayralardan elite dushmanlar va Ancient Cell Boss jangigacha, kislota, elektr va gravitatsiya to‘siqlari bilan.",
+            en: "Endless escalating arena combat progressing from standard cells to Elite enemies and bosses.",
+            uz: "Cheksiz to‘lqinli arena rejimi: oddiy hujayralardan elite dushmanlar va boss jangigacha.",
           },
           highlights: {
-            en: [
-              "Infinite dynamic wave scaling",
-              "Ancient Cell Boss encounters",
-              "Acid, Electric & Gravity hazard zones",
-            ],
-            uz: [
-              "Cheksiz kuchayib boruvchi to‘lqinlar",
-              "Ancient Cell Boss janglari",
-              "Kislota, elektr va gravitatsiya xavfli zonalari",
-            ],
+            en: ["Dynamic wave scaling", "Boss encounters", "Hazard zones"],
+            uz: ["Kuchayib boruvchi to‘lqinlar", "Boss janglari", "Xavfli zonalar"],
           },
         },
         {
           name: "Survival Protocol",
-          tag: "10 STRUCTURED WAVES",
+          tag: "10 WAVES",
           description: {
-            en: "10 tactical waves featuring curated elite squads, minibosses, inter-wave mutation drafting, bonus XP rewards, and a decisive final boss showdown.",
-            uz: "10 ta tizimli to‘lqin: har bir bosqichda elite guruhlar, minibosslar, to‘lqinlar orasida mutatsiya tanlash va yakuniy final boss jangi.",
+            en: "10 tactical waves with inter-wave mutation drafting and a final boss showdown.",
+            uz: "10 ta tizimli to‘lqin, mutatsiya tanlash va yakuniy boss jangi.",
           },
           highlights: {
-            en: [
-              "10 structured waves + Final Boss",
-              "Inter-wave mutation card drafting",
-              "Dedicated XP & coin completion bonuses",
-            ],
-            uz: [
-              "10 ta to‘lqin va Final Boss",
-              "To‘lqinlar orasida mutatsiya tanlash",
-              "Maxsus XP va tanga mukofotlari",
-            ],
+            en: ["10 structured waves", "Mutation card drafting", "XP & coin rewards"],
+            uz: ["10 ta to‘lqin", "Mutatsiya kartalari", "XP va tanga mukofotlari"],
           },
         },
         {
           name: "Daily Challenge",
-          tag: "DAILY MODIFIERS",
+          tag: "MODIFIERS",
           description: {
-            en: "Daily rotating combat modifiers with score multipliers and a dedicated daily leaderboard.",
-            uz: "Har kuni yangilanuvchi maxsus modifikator, ball multiplikatori va alohida kundalik reyting jadvali.",
+            en: "Daily rotating combat modifiers and a dedicated daily leaderboard.",
+            uz: "Har kuni yangilanuvchi maxsus modifikator va kundalik reyting jadvali.",
           },
           highlights: {
-            en: [
-              "Modifiers: Speed Demon, Tank Mode, Glass Cannon, Chaos Zone, Swarm Mode",
-              "Fair daily competition",
-              "Dedicated daily leaderboard tracking",
-            ],
-            uz: [
-              "Modifikatorlar: Speed Demon, Tank Mode, Glass Cannon, Chaos Zone, Swarm Mode",
-              "Kundalik musobaqa rejimi",
-              "Alohida kundalik reyting jadvali",
-            ],
+            en: ["Speed Demon & Chaos modifiers", "Daily leaderboard", "Score multipliers"],
+            uz: ["Maxsus modifikatorlar", "Kundalik reyting", "Ball multiplikatori"],
           },
         },
         {
           name: "Multiplayer & Practice",
-          tag: "REAL-TIME & SANDBOX",
+          tag: "REAL-TIME",
           description: {
-            en: "Experimental real-time multiplayer arena synchronized via WebSockets alongside a risk-free Practice sandbox for testing mutation builds.",
-            uz: "WebSockets orqali real vaqt rejimida ishlovchi ko‘p o‘yinchi (Multiplayer) rejimi hamda xavfsiz mashq qilish (Practice) muhiti.",
+            en: "WebSocket multiplayer arena alongside a Practice sandbox.",
+            uz: "WebSocket orqali multiplayer rejimi va mashq qilish (Practice) muhiti.",
           },
           highlights: {
-            en: [
-              "WebSockets (ws) real-time synchronization",
-              "Interactive multiplayer combat",
-              "Sandbox Practice mode for build experimentation",
-            ],
-            uz: [
-              "WebSockets (ws) real-vaqt aloqasi",
-              "Ko‘p o‘yinchi rejimi",
-              "Buildlarni sinash uchun Practice rejimi",
-            ],
+            en: ["WebSocket sync", "Multiplayer combat", "Practice sandbox"],
+            uz: ["WebSocket aloqasi", "Ko‘p o‘yinchi rejimi", "Sinov muhiti"],
           },
         },
       ],
@@ -656,12 +916,8 @@ export const portfolioData = {
         {
           rarity: "Legendary",
           probability: "5%",
-          accentColor: "#D4AF72",
-          examples: [
-            "Cell Division (Clone)",
-            "God Mode (Temporary)",
-            "Omega Beam",
-          ],
+          accentColor: "#DEC08A",
+          examples: ["Cell Division", "God Mode", "Omega Beam"],
         },
       ],
       mutationCombos: [
@@ -694,31 +950,31 @@ export const portfolioData = {
         {
           title: {
             en: "Session Run-Token Verification",
-            uz: "O‘yin Sessiyasi va Run-Token Tekshiruvi",
+            uz: "O‘yin Sessiyasi Tekshiruvi",
           },
           detail: {
-            en: "Each game session starts with a unique token (/api/game/run/start) to validate authentic match results.",
-            uz: "Har bir o‘yin sessiyasi natijalar haqqoniyligini tekshirish uchun maxsus token (/api/game/run/start) bilan boshlanadi.",
+            en: "Each game session initializes with a run token (/api/game/run/start) for score validation.",
+            uz: "Har bir o‘yin sessiyasi natijani tekshirish uchun run-token bilan boshlanadi.",
           },
         },
         {
           title: {
-            en: "Seamless Player Authentication",
-            uz: "Qulay Foydalanuvchi Autentifikatsiyasi",
+            en: "Player Authentication",
+            uz: "Foydalanuvchi Autentifikatsiyasi",
           },
           detail: {
-            en: "Supports both instant anonymous play and registered accounts with profile progression saving.",
-            uz: "Ro‘yxatdan o‘tmasdan (anonim) o‘ynash yoki shaxsiy hisob ochib natijalarni saqlash imkoniyati.",
+            en: "Supports instant anonymous play and registered accounts with progression saving.",
+            uz: "Anonim o‘ynash yoki shaxsiy hisob orqali natijalarni saqlash imkoniyati.",
           },
         },
         {
           title: {
-            en: "Bilingual & Responsive Interface",
+            en: "Bilingual & Responsive UI",
             uz: "Ikki Tilli va Responsiv Interfeys",
           },
           detail: {
-            en: "Full Uzbek (UZ) and English (EN) interface localization with adaptive controls for both desktop and mobile browsers.",
-            uz: "O‘zbek (UZ) va Ingliz (EN) tillarida to‘liq tarjima hamda kompyuter va mobil qurilmalar uchun moslashtirilgan boshqaruv.",
+            en: "Full Uzbek (UZ) and English (EN) interface with desktop and mobile controls.",
+            uz: "O‘zbek va Ingliz tillarida to‘liq tarjima hamda moslashuvchan boshqaruv.",
           },
         },
       ],
@@ -726,32 +982,32 @@ export const portfolioData = {
         {
           model: "Player & Progression",
           purpose: {
-            en: "Tracks player profile, coin balance, unlocked cybernetic skins, Cell Level XP, and achievements.",
-            uz: "Foydalanuvchi profili, tangalar balansi, ochilgan skinlar, Cell Level XP va yutuqlarni saqlaydi.",
+            en: "Tracks player profile, coin balance, skins, XP, and achievements.",
+            uz: "Foydalanuvchi profili, tangalar, skinlar, XP va yutuqlar.",
           },
         },
         {
           model: "GameRun & Session",
           purpose: {
-            en: "Manages active match sessions and stores verified game statistics.",
-            uz: "Faol o‘yin sessiyalari va qayd etilgan o‘yin natijalarini boshqaradi.",
+            en: "Manages active match sessions and stored statistics.",
+            uz: "Faol o‘yin sessiyalari va saqlangan natijalar.",
           },
         },
         {
           model: "HighScore & DailyResult",
           purpose: {
-            en: "Stores global leaderboard rankings and daily challenge scores.",
-            uz: "Global reyting va kundalik Daily Challenge natijalarini saqlaydi.",
+            en: "Stores global leaderboard and daily challenge rankings.",
+            uz: "Global reyting va kundalik natijalar.",
           },
         },
       ],
       apiEndpoints: [
         {
           method: "POST",
-          path: "/api/auth/register • /api/auth/login",
+          path: "/api/auth/register · /api/auth/login",
           domain: "Auth",
           description: {
-            en: "Player registration, login, and profile session management.",
+            en: "Player registration, login, and session management.",
             uz: "Ro‘yxatdan o‘tish va tizimga kirish so‘rovlari.",
           },
         },
@@ -787,568 +1043,278 @@ export const portfolioData = {
           path: "/api/economy/purchase",
           domain: "Armory",
           description: {
-            en: "Unlocks cybernetic character skins using earned coins.",
-            uz: "Yig‘ilgan tangalar evaziga yangi skin xarid qilish.",
-          },
-        },
-        {
-          method: "PUT",
-          path: "/api/profile/[id]",
-          domain: "Profile",
-          description: {
-            en: "Updates player avatar, equipped skin, and bio.",
-            uz: "O‘yinchi avatari, tanlangan skin va profil ma’lumotlarini yangilash.",
+            en: "Unlocks character skins using earned coins.",
+            uz: "Tangalar evaziga yangi skin xarid qilish.",
           },
         },
       ],
     },
     {
-      id: "obhavogo",
-      slug: "obhavogo",
+      id: "developer-portfolio",
+      slug: "developer-portfolio",
       index: "02",
-      featured: true,
-      accentTheme: "sky",
-      title: "ObhavoGo — Global Weather Forecast, Live Radar & AI Climate Platform",
-      shortTitle: "ObhavoGo",
+      featured: false,
+      accentTheme: "gold",
+      title: "Jamshid Qahhorov — Developer Portfolio",
+      shortTitle: "Portfolio",
+      role: {
+        en: "Frontend Developer",
+        uz: "Frontend Developer",
+      },
+      period: {
+        en: "November 2026",
+        uz: "Noyabr 2026",
+      },
       subtitle: {
-        en: "GPS Geolocation Forecasts, Multi-Layer Weather Radar & ObhavoGO AI Assistant",
-        uz: "GPS Joylashuvli Ob-Havo, Jonli Atmosfera Radari va ObhavoGO AI Platformasi",
+        en: "Bilingual Editorial Portfolio with Scroll Choreography & Telegram Contact API",
+        uz: "Ikki Tilli Minimalistik Portfolio, Skroll Animatsiyalar va Telegram Integratsiya",
       },
       category: {
-        en: "Weather, Radar & AI Web Application",
-        uz: "Ob-Havo, Radar va AI Web-Ilova",
+        en: "Personal Website · Frontend Craft",
+        uz: "Shaxsiy Veb-Sayt · Frontend",
       },
       year: "2026",
       status: {
-        en: "Live Demo",
-        uz: "Jonli Demo",
+        en: "Production Live",
+        uz: "Production’da",
       },
       summary: {
-        en: "ObhavoGo is a modern global weather and climate intelligence web platform covering cities, districts, and villages worldwide. It provides GPS geolocation, hourly, 1-day, 3-day, 7-day, and monthly forecasts alongside Air Quality Index (AQI), multi-layer weather radar, ambient weather audio, an AI climate assistant, PWA offline support, and Telegram Mini App integration.",
-        uz: "ObhavoGo — yer yuzidagi barcha qishloq, tuman va shaharlar uchun mo‘ljallangan zamonaviy ob-havo va iqlim platformasi. GPS joylashuv aniqlash, soatlik, 1 kunlik, 3 kunlik, 7 kunlik va 1 oylik prognozlar, Havo Sifati Indeksi (AQI), ko‘p qatlamli jonli radar, ObhavoGO AI maslahatchisi, PWA va Telegram Mini App integratsiyasini o‘z ichiga oladi.",
+        en: "A bilingual personal portfolio showcasing technical skills, internship experience, and production products. Designed with dark editorial minimalism, scroll-driven animations, responsive layouts, self-hosted fonts, PDF CV viewing/downloading, and direct Telegram Bot message dispatch.",
+        uz: "Texnik ko‘nikmalarim va amaliy loyihalarimni namoyish etuvchi ikki tilli shaxsiy portfolio platformasi. Premium minimalistik dizayn, responsive interfeys, interaktiv animatsiyalar, CV yuklash va Telegram orqali bog‘lanish imkoniyatlari mavjud.",
       },
       extendedOverview: {
         en: [
-          "Built with React 19, TypeScript, Vite, Tailwind CSS v4, and Motion, ObhavoGo delivers responsive dark and light glassmorphic views across Today, Hourly, Daily, Monthly, Radar, and AI pages.",
-          "Powered by Gemini AI and live weather/radar APIs, users can ask ObhavoGO AI for personalized outfit and travel guidance, switch between °C/°F and 3 languages (Uzbek, Russian, English), listen to ambient atmospheric audio, and link their Telegram account.",
+          "Crafted around the Atelier Noir 2027 visual direction with restrained champagne-gold accents, accessible contrast, and smooth reduced-motion-aware animations.",
         ],
         uz: [
-          "React 19, TypeScript, Vite, Tailwind CSS v4 va Motion yordamida yaratilgan ObhavoGo — Bugun, Soatlik, Kunlik, Oylik, Radar va AI sahifalari orqali tungi hamda kunduzgi zamonaviy interfeysni taqdim etadi.",
-          "Gemini AI va ob-havo/radar API’lari orqali ishlaydigan tizimda ObhavoGO AI suhbatdoshi, °C/°F hamda 3 til (O‘zbekcha, Ruscha, Inglizcha) almashtirish, atmosfera audiosi, PWA oflayn rejimi va Telegram akkaunt ulash imkoniyatlari mavjud.",
+          "Atelier Noir 2027 dizayn konsepsiyasi, shampan oltini aksentlari, qulay kontrast va reduced-motion qo‘llab-quvvatlovi bilan ishlab chiqilgan.",
         ],
       },
-      liveUrl: "https://obhavogo.vercel.app/",
-      githubUrl: "https://github.com/qahhorovjamshid10-svg/obhavogo",
-      accentHex: "#38BDF8",
-      primaryStack: [
-        "React 19",
-        "TypeScript",
-        "Vite",
-        "Tailwind CSS v4",
-        "Motion",
-        "Gemini AI",
-        "Weather APIs",
-        "PWA",
-      ],
-      fullStack: [
-        "React 19",
-        "TypeScript",
-        "Vite",
-        "Tailwind CSS v4",
-        "Motion",
-        "Express",
-        "Gemini AI",
-        "Weather & Radar APIs",
-        "PWA (Offline Support)",
-        "Telegram WebApp",
-        "AI Development",
-      ],
+      liveUrl: "https://jamshid-qahhorov-dev.vercel.app",
+      githubUrl: "https://github.com/qahhorovjamshid10-svg/portfolio",
+      accentHex: "#DEC08A",
+      primaryStack: ["Next.js", "React", "TypeScript", "GSAP", "Tailwind CSS"],
+      fullStack: ["Next.js", "React", "TypeScript", "GSAP", "Tailwind CSS"],
       highlights: [
         {
-          icon: "cloud",
+          icon: "globe",
           title: {
-            en: "Multi-Horizon Forecasts & AQI",
-            uz: "Ko‘p Bosqichli Prognoz va AQI",
+            en: "Bilingual EN / UZ Interface",
+            uz: "Ikki Tilli EN / UZ Interfeys",
           },
           detail: {
-            en: "Hourly, 1-day, 3-day, 7-day, and 1-month forecasts with dayparts, wind, pressure, humidity, and Air Quality Index.",
-            uz: "Soatlik, 1, 3, 7 kunlik va oylik prognozlar, kun bo‘laklari, shamol, namlik, bosim hamda Havo Sifati (AQI).",
-          },
-        },
-        {
-          icon: "radar",
-          title: {
-            en: "Live Radar & GPS Geolocation",
-            uz: "Jonli Radar va GPS Joylashuv",
-          },
-          detail: {
-            en: "Global search for cities, districts, and villages paired with instant GPS detection and multi-layer atmospheric radar.",
-            uz: "Shahar, tuman va qishloqlarni tezkor qidirish, GPS joylashuv hamda ko‘p qatlamli atmosfera radari.",
+            en: "Instant client-side language switching synchronized with document lang.",
+            uz: "Sayt bo‘ylab bir zumda Ingliz va O‘zbek tillariga o‘tish.",
           },
         },
         {
           icon: "sparkles",
           title: {
-            en: "ObhavoGO AI Assistant",
-            uz: "ObhavoGO AI Yordamchisi",
+            en: "Premium Minimalist Motion",
+            uz: "Minimalistik Animatsiyalar",
           },
           detail: {
-            en: "Integrated Gemini AI climate chat providing practical weather insights and daily outfit recommendations.",
-            uz: "Gemini AI asosida ob-havo tahlili va kunlik kiyinish bo‘yicha shaxsiy tavsiyalar beruvchi suhbat tizimi.",
+            en: "Native CSS scroll-driven progress, GSAP parallax, and Motion reveals.",
+            uz: "Skroll progress, GSAP parallax va silliq kirish animatsiyalari.",
           },
         },
         {
-          icon: "globe",
+          icon: "send",
           title: {
-            en: "3 Languages, PWA & Telegram WebApp",
-            uz: "3 Til, PWA va Telegram Mini App",
+            en: "CV & Telegram Integration",
+            uz: "CV va Telegram Integratsiyasi",
           },
           detail: {
-            en: "Uzbek, Russian, and English localization, dark/light themes, ambient weather audio, and offline PWA support.",
-            uz: "O‘zbek, Rus va Ingliz tillari, tungi/kunduzgi mavzular, ob-havo audiosi hamda oflayn PWA rejimi.",
+            en: "Direct PDF resume download/viewer and serverless Telegram contact endpoint.",
+            uz: "PDF CV ko‘rish/yuklab olish va Telegram bot orqali xabar yuborish.",
           },
         },
       ],
-      previewScreens: [
-        {
-          id: "obhavogo-today",
-          label: { en: "01 / Today & AQI Dashboard", uz: "01 / Bugungi Ob-Havo" },
-          route: "obhavogo.vercel.app/",
-          imagePath: "/images/projects/obhavogo-today.svg",
-          caption: {
-            en: "Dark glassmorphic weather dashboard with GPS geolocation, AQI telemetry, daypart cards, and multi-period forecasts.",
-            uz: "GPS joylashuv, Havo Sifati (AQI), kun bo‘laklari va ko‘p kunlik prognozlarni jamlagan tungi shaffof interfeys.",
-          },
-        },
-        {
-          id: "obhavogo-radar",
-          label: { en: "02 / Live Radar & ObhavoGO AI", uz: "02 / Jonli Radar va AI" },
-          route: "obhavogo.vercel.app/radar",
-          imagePath: "/images/projects/obhavogo-radar.svg",
-          caption: {
-            en: "Interactive precipitation/wind atmospheric radar paired with ObhavoGO AI chat, PWA offline support, and Telegram integration.",
-            uz: "Yog‘ingarchilik va shamol radari, ObhavoGO AI tahlilchisi, PWA oflayn rejimi va Telegram WebApp tizimi.",
-          },
-        },
-      ],
-    },
-    {
-      id: "mypcstore",
-      slug: "mypcstore",
-      index: "03",
-      featured: true,
-      accentTheme: "coral",
-      title: "MyPCstore — Next-Gen Gaming PC, Hardware Store & 3D PC Builder",
-      shortTitle: "MyPCstore",
-      subtitle: {
-        en: "3D Interactive Hardware Showcase, FPS Benchmark Studio & Full E-Commerce Storefront",
-        uz: "3D Kompyuter Yig‘ish Studiyasi, FPS Sinovlari va Zamonaviy Texnika Do‘koni",
-      },
-      category: {
-        en: "3D E-Commerce & PC Configurator",
-        uz: "3D E-Commerce va PC Konfigurator",
-      },
-      year: "2026",
-      status: {
-        en: "Live Demo",
-        uz: "Jonli Demo",
-      },
-      summary: {
-        en: "MyPCstore is a next-generation computer and gaming hardware e-commerce platform built with React 19, TypeScript, Vite, Tailwind CSS v4, Three.js (React Three Fiber), GSAP, and Lenis. It pairs an interactive 3D PC Builder studio and real-game FPS benchmark comparisons with a full catalog, color variants, cart, wishlist, user cabinet, and UZ/RU localization.",
-        uz: "MyPCstore — React 19, TypeScript, Vite, Tailwind CSS v4, Three.js (React Three Fiber), GSAP va Lenis texnologiyalari asosida yaratilgan zamonaviy kompyuter va geyming texnikasi onlayn do‘koni. Loyiha interaktiv 3D kompyuter yig‘ish studiyasi, o‘yinlardagi FPS taqqoslash bo‘limi, to‘liq katalog, savatcha, sevimlilar va UZ/RU tillarini birlashtiradi.",
-      },
-      extendedOverview: {
-        en: [
-          "Engineered for high-impact visual storytelling, MyPCstore blends a crisp light hero featuring floating 3D hardware scenes (Three.js + postprocessing) with deep dark product showcases and smooth GSAP + Lenis scroll choreography.",
-          "Shoppers can explore 6 hardware categories, inspect real RTX 5080 and RTX 5090 FPS benchmarks across Counter-Strike 2, VALORANT, Cyberpunk 2077, and Blender Cycles 3D, switch product color finishes, view Uzum Nasiya installment breakdowns, and customize builds in 3D.",
-        ],
-        uz: [
-          "MyPCstore yorug‘ va zamonaviy bosh sahifa hamda qorong‘i mahsulot vitrinalarini uyg‘unlashtirib, Three.js 3D sahnalari, GSAP va Lenis silliq skroll animatsiyalari bilan boyitilgan.",
-          "Foydalanuvchilar 6 ta texnika bo‘limini ko‘zdan kechirish, CS2, VALORANT, Cyberpunk 2077 va Blender Cycles 3D’da RTX 5080/5090 FPS natijalarini solishtirish, mahsulot ranglarini tanlash, Uzum Nasiya to‘lov rejasini ko‘rish hamda 3D kompyuter yig‘ish studiyasidan foydalanishlari mumkin.",
-        ],
-      },
-      liveUrl: "https://pc-e-store-three.vercel.app/",
-      githubUrl: "https://github.com/qahhorovjamshid10-svg/pc-e-store",
-      accentHex: "#F06464",
-      primaryStack: [
-        "React 19",
-        "TypeScript",
-        "Vite",
-        "Three.js (R3F)",
-        "GSAP",
-        "Lenis",
-        "Tailwind CSS v4",
-        "Firebase",
-      ],
-      fullStack: [
-        "React 19",
-        "TypeScript",
-        "Vite",
-        "Tailwind CSS v4",
-        "Three.js / React Three Fiber",
-        "GSAP",
-        "Lenis Smooth Scroll",
-        "Motion",
-        "Firebase",
-        "Gemini AI",
-        "AI Development",
-      ],
-      highlights: [
-        {
-          icon: "box",
-          title: {
-            en: "3D Hardware Showcase & PC Builder",
-            uz: "3D Texnika Vitrinalari va PC Yig‘ish",
-          },
-          detail: {
-            en: "Interactive 3D scene rendering powered by Three.js, React Three Fiber, Drei, and postprocessing effects.",
-            uz: "Three.js, React Three Fiber va postprocessing yordamida yaratilgan interaktiv 3D kompyuter yig‘ish studiyasi.",
-          },
-        },
-        {
-          icon: "gauge",
-          title: {
-            en: "Interactive Game FPS Benchmarks",
-            uz: "O‘yinlarda FPS Taqqoslash Tizimi",
-          },
-          detail: {
-            en: "Live comparison across CS2, VALORANT, Cyberpunk 2077, and Blender Cycles 3D for RTX 5080 and RTX 5090 builds.",
-            uz: "CS2, VALORANT, Cyberpunk 2077 va Blender Cycles 3D’da RTX 5080 hamda RTX 5090 tizimlari samaradorligi.",
-          },
-        },
-        {
-          icon: "cart",
-          title: {
-            en: "Complete E-Commerce Flow",
-            uz: "To‘liq Onlayn Do‘kon Funksionali",
-          },
-          detail: {
-            en: "6 hardware categories, 27+ catalog items, color variant swatches, wishlist, shopping cart, cabinet, and installment pricing.",
-            uz: "6 ta bo‘lim, 27+ mahsulot katalogi, rang variantlari, sevimlilar, savatcha, shaxsiy kabinet va bo‘lib to‘lash hisobi.",
-          },
-        },
-        {
-          icon: "globe",
-          title: {
-            en: "Bilingual UZ/RU & Motion Craft",
-            uz: "UZ/RU Tillari va Silliq Animatsiya",
-          },
-          detail: {
-            en: "Instant Uzbek/Russian language switching, sound toggle, GSAP scroll triggers, and Lenis scrolling.",
-            uz: "O‘zbek/Rus tillarini bir zumda almashtirish, ovoz boshqaruvi hamda GSAP + Lenis skroll tizimi.",
-          },
-        },
-      ],
-      previewScreens: [
-        {
-          id: "mypcstore-hero",
-          label: { en: "01 / Storefront & 3D Showcase", uz: "01 / Bosh Sahifa va 3D" },
-          route: "pc-e-store-three.vercel.app/",
-          imagePath: "/images/projects/mypcstore-hero.svg",
-          caption: {
-            en: "Hybrid light-to-dark e-commerce hero with floating pill header, Three.js hardware centerpiece, and direct catalog/builder CTAs.",
-            uz: "Yorug‘ va qorong‘i qatlamli bosh sahifa, suzuvchi menyu, Three.js 3D sahna hamda katalog/yig‘ish tugmalari.",
-          },
-        },
-        {
-          id: "mypcstore-benchmarks",
-          label: { en: "02 / Benchmarks & Categories", uz: "02 / FPS Sinov va Katalog" },
-          route: "pc-e-store-three.vercel.app/katalog",
-          imagePath: "/images/projects/mypcstore-benchmarks.svg",
-          caption: {
-            en: "Interactive FPS benchmark comparison tabs (CS2, VALORANT, Cyberpunk 2077, Blender) alongside 6 hardware product categories.",
-            uz: "CS2, VALORANT, Cyberpunk 2077 va Blender bo‘yicha FPS taqqoslash jadvali hamda 6 ta mahsulot bo‘limi.",
-          },
-        },
-      ],
+      previewScreens: [],
     },
   ] satisfies ProjectData[],
 
   skills: [
     {
-      id: "frontend-core",
+      id: "frontend",
       index: "01",
       title: {
-        en: "Frontend Development",
-        uz: "Frontend Dasturlash",
+        en: "Frontend",
+        uz: "Frontend",
       },
       subtitle: {
-        en: "Core frontend technologies for building modern, responsive, and maintainable web interfaces.",
-        uz: "Zamonaviy, tezkor va responsiv foydalanuvchi interfeyslarini yaratish texnologiyalari.",
+        en: "Core technologies for building clean, accessible, and responsive web interfaces.",
+        uz: "Toza, qulay va barcha qurilmalarga moslashuvchan web-interfeyslar yaratish texnologiyalari.",
       },
       skills: [
-        {
-          name: "React.js",
-          isCore: true,
-          context: {
-            en: "Component architecture, hooks, state management, and interactive UI development",
-            uz: "Komponentlar arxitekturasi, hooks, state boshqaruvi va zamonaviy UI tizimlar",
-          },
-        },
-        {
-          name: "JavaScript (ES6+)",
-          isCore: true,
-          context: {
-            en: "Asynchronous programming, DOM manipulation, and core web logic",
-            uz: "Asinxron dasturlash, DOM bilan ishlash va brauzer muhiti asoslari",
-          },
-        },
-        {
-          name: "TypeScript",
-          isCore: true,
-          context: {
-            en: "Static typing, interfaces, and reliable frontend code architecture",
-            uz: "Statik tiplashtirish va ishonchli kod bazasi arxitekturasi",
-          },
-        },
-        {
-          name: "Tailwind CSS",
-          isCore: true,
-          context: {
-            en: "Responsive utility-first styling and custom design systems",
-            uz: "Maxsus dizayn tizimlari va responsiv interfeyslar yaratish",
-          },
-        },
-        {
-          name: "HTML5 & CSS3",
-          isCore: true,
-          context: {
-            en: "Semantic markup, accessibility, Flexbox, and CSS Grid layouts",
-            uz: "Semantik verstkalar, accessibility, Grid va Flexbox tizimlari",
-          },
-        },
-        {
-          name: "SASS / SCSS",
-          isCore: true,
-          context: {
-            en: "Modular stylesheets, variables, mixins, and structured CSS",
-            uz: "Modulli uslublar jadvali, o‘zgaruvchilar va miksinlar",
-          },
-        },
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "Responsive Web Design",
       ],
     },
     {
-      id: "api-and-ui",
+      id: "integration-backend",
       index: "02",
       title: {
-        en: "API Integration & Interactive UI",
-        uz: "REST API va Interaktiv Interfeyslar",
+        en: "Integration & Backend",
+        uz: "Integratsiya va Backend",
       },
       subtitle: {
-        en: "Connecting frontend interfaces with RESTful APIs and creating engaging user experiences.",
-        uz: "Frontend interfeyslarini REST Full API bilan bog‘lash va zamonaviy foydalanuvchi tajribasini yaratish.",
+        en: "Connecting frontend interfaces with APIs, cloud databases, and server workflows.",
+        uz: "Frontend interfeyslarni API, bulutli ma’lumotlar bazasi va server tizimlari bilan bog‘lash.",
       },
       skills: [
-        {
-          name: "REST Full API",
-          isCore: true,
-          context: {
-            en: "Integrating backend endpoints, async data fetching, and state synchronization",
-            uz: "REST API’larni integratsiya qilish, so‘rovlar bilan ishlash va ma’lumotlar almashinuvi",
-          },
-        },
-        {
-          name: "Responsive Web Design",
-          isCore: true,
-          context: {
-            en: "Adaptive layouts optimized for mobile, tablet, and desktop screens",
-            uz: "Barcha qurilmalar (mobil, planshet, kompyuter) uchun moslashuvchan interfeyslar",
-          },
-        },
-        {
-          name: "Framer Motion / UI Animations",
-          context: {
-            en: "Smooth component transitions and interactive interface animations",
-            uz: "Interfeys animatsiyalari va silliq o‘tishlar",
-          },
-        },
+        "REST API",
+        "Firebase",
+        "Firestore",
+        "PHP",
+        "Laravel",
+        "Telegram API",
       ],
     },
     {
-      id: "ai-development",
+      id: "engineering-tools",
       index: "03",
       title: {
-        en: "AI Development & Modern Workflows",
-        uz: "AI Development va Zamonaviy Ishlab Chiqish",
+        en: "Engineering & Tools",
+        uz: "Muhandislik va Vositalar",
       },
       subtitle: {
-        en: "Effectively utilizing AI tools in the development process to build complex interactive applications.",
-        uz: "Ishlab chiqish jarayonida AI vositalaridan unumli foydalanib, murakkab web-ilovalarni tezkor va sifatli yaratish.",
+        en: "Everyday tooling for version control, deployment, search visibility, and reliability.",
+        uz: "Versiya nazorati, deploy, qidiruv optimallashtirish va sifatni ta’minlash vositalari.",
       },
       skills: [
-        {
-          name: "AI-Assisted Web Development",
-          isCore: true,
-          context: {
-            en: "Building interactive web projects and accelerating prototyping with AI tools",
-            uz: "AI vositalari yordamida tezkor prototiplash va interaktiv funksiyalar yaratish",
-          },
-        },
-        {
-          name: "AI Code Refactoring & Debugging",
-          isCore: true,
-          context: {
-            en: "Improving React & TypeScript code quality and resolving issues faster",
-            uz: "React va TypeScript kod sifatini oshirish hamda xatoliklarni tezkor bartaraf etish",
-          },
-        },
-        {
-          name: "Prompt Engineering",
-          isCore: true,
-          context: {
-            en: "Structuring clear technical prompts for UI components and application features",
-            uz: "UI komponentlar va dastur funksiyalari uchun aniq texnik promptlar bilan ishlash",
-          },
-        },
+        "Git",
+        "GitHub",
+        "Vite",
+        "Vercel",
+        "PWA",
+        "Technical SEO",
+        "Web Performance",
+        "Debugging",
       ],
     },
     {
-      id: "devops-tools",
+      id: "ai-assisted",
       index: "04",
       title: {
-        en: "DevOps & Developer Tools",
-        uz: "DevOps va Ishchi Asboblar",
+        en: "AI-Assisted Development",
+        uz: "AI Yordamida Ishlab Chiqish",
       },
       subtitle: {
-        en: "Version control systems, collaborative code hosting, and frontend build tools.",
-        uz: "Versiyalarni boshqarish tizimlari, jamoaviy ishlash va tezkor yig‘ish (build) vositalari.",
+        en: "Used as a productivity multiplier alongside core programming fundamentals—never as a substitute for them.",
+        uz: "Asosiy dasturlash bilimlarining o‘rnini bosuvchi emas, balki ish samaradorligini oshiruvchi vosita sifatida qo‘llaniladi.",
       },
       skills: [
-        {
-          name: "Git",
-          isCore: true,
-          context: {
-            en: "Version control, branching workflows, and code history management",
-            uz: "Versiyalarni boshqarish va tarmoqlangan kod tarixi bilan ishlash",
-          },
-        },
-        {
-          name: "GitHub",
-          isCore: true,
-          context: {
-            en: "Repository management, code collaboration, and project deployment",
-            uz: "Repozitoriylar boshqaruvi va jamoaviy ishlash",
-          },
-        },
-        {
-          name: "GitLab",
-          isCore: true,
-          context: {
-            en: "Git repository hosting and collaborative development workflows",
-            uz: "Git repozitoriylar va loyiha boshqaruvi",
-          },
-        },
-        {
-          name: "Vite",
-          isCore: true,
-          context: {
-            en: "Fast modern frontend build tool and development server for React & TypeScript",
-            uz: "React va TypeScript loyihalari uchun tezkor yig‘uvchi (bundler) va ishlab chiqish muhiti",
-          },
-        },
+        "AI-assisted coding",
+        "Rapid prototyping",
+        "Code review",
+        "Debugging",
+        "Automated testing",
       ],
+      note: {
+        en: "Core code architecture, debugging decisions, and final quality verification are always owned and reviewed manually.",
+        uz: "Kod arxitekturasi, xatoliklarni bartaraf etish va yakuniy sifat nazorati doimo mustaqil ravishda amalga oshiriladi.",
+      },
     },
   ] satisfies SkillGroup[],
 
   experience: [
     {
-      id: "practical-frontend-experience",
+      id: "osg-internship",
       index: "01",
+      kind: "internship",
       period: {
-        en: "8 Months Practical Experience",
-        uz: "8 Oylik Amaliy Tajriba",
+        en: "November 2026 — December 2026",
+        uz: "Noyabr 2026 — Dekabr 2026",
       },
       role: {
-        en: "Front-End Developer",
-        uz: "Front-End Developer",
+        en: "Frontend Developer Intern",
+        uz: "Frontend Developer Intern",
       },
       organization: {
-        en: "Frontend Development & Web Applications",
-        uz: "Frontend Dasturlash va Web-Ilovalar",
+        en: "OSG",
+        uz: "OSG",
       },
       location: {
         en: "Tashkent, Uzbekistan",
         uz: "Toshkent, O‘zbekiston",
       },
       type: {
-        en: "Practical Experience",
-        uz: "Amaliy Faoliyat",
+        en: "Company Internship",
+        uz: "Kompaniyada Amaliyot",
       },
       summary: {
-        en: "8 months of practical experience building modern web applications with React and TypeScript, integrating RESTful APIs, and developing high-quality user interfaces.",
-        uz: "React va TypeScript yordamida zamonaviy web-ilovalar yaratish, REST API’larni integratsiya qilish va sifatli foydalanuvchi interfeyslarini ishlab chiqish bo‘yicha 8 oylik amaliy tajriba.",
+        en: "Gained hands-on experience as a Frontend Developer Intern at OSG, working with HTML, CSS, JavaScript, PHP, and Laravel. Focused on reading existing web project codebases, identifying software issues, and strengthening practical web development skills.",
+        uz: "OSG kompaniyasida Frontend Developer Intern sifatida amaliy tajriba orttirdim. HTML, CSS, JavaScript, PHP va Laravel texnologiyalari bilan ishladim. Mavjud web-loyihalar kodini o‘rganish, dasturiy muammolarni aniqlash va web-dasturlash bo‘yicha amaliy ko‘nikmalarimni rivojlantirish bilan shug‘ullandim.",
       },
       highlights: {
         en: [
-          "Developing modern, component-based user interfaces using React.js, JavaScript (ES6+), and TypeScript.",
-          "Integrating RESTful APIs and managing asynchronous client-server data flows.",
-          "Crafting responsive layouts with HTML5, CSS3, SASS, and Tailwind CSS, and utilizing AI tools to build interactive web projects such as CELLIX.",
+          "Worked directly with HTML, CSS, JavaScript, PHP, and Laravel inside real web projects.",
+          "Reviewed existing production codebases to trace bugs and identify practical fixes.",
+          "Strengthened day-to-day frontend engineering habits inside a collaborative environment.",
         ],
         uz: [
-          "React.js, JavaScript va TypeScript yordamida zamonaviy web-ilovalar va qulay foydalanuvchi interfeyslarini ishlab chiqish.",
-          "REST Full API’larni frontendga integratsiya qilish va ma’lumotlar almashinuvini tashkil etish.",
-          "HTML5, CSS3, SASS va Tailwind CSS orqali moslashuvchan (responsive) dizaynlar yaratish hamda AI vositalari yordamida CELLIX interaktiv loyihasini ishlab chiqish.",
+          "Real web-loyihalarda HTML, CSS, JavaScript, PHP va Laravel texnologiyalari bilan ishladim.",
+          "Mavjud kod bazasini o‘rganish, xatoliklarni aniqlash va tuzatish jarayonlarida qatnashdim.",
+          "Jamoaviy muhitda frontend dasturlash bo‘yicha amaliy ko‘nikmalarimni oshirdim.",
         ],
       },
-      technologies: [
-        "React.js",
-        "TypeScript",
-        "JavaScript",
-        "REST Full API",
-        "Tailwind CSS",
-        "HTML5",
-        "CSS3",
-        "SASS",
-        "Git / GitHub",
-        "Vite",
-        "AI Development",
-      ],
+      technologies: ["HTML", "CSS", "JavaScript", "PHP", "Laravel"],
     },
     {
-      id: "open-for-opportunities",
+      id: "obhavogo-founder",
       index: "02",
-      isPlaceholder: true,
+      kind: "product",
       period: {
-        en: "Open for Opportunities • 2026",
-        uz: "Yangi Imkoniyatlar Uchun Ochiq • 2026",
+        en: "December 2026 — Present",
+        uz: "Dekabr 2026 — Hozirgi kunga",
       },
       role: {
-        en: "Official Employment Experience — Open for Opportunities",
-        uz: "Rasmiy Ish Tajribasi — Yangi Imkoniyatlar Uchun Ochiq",
+        en: "Founder & Developer — ObhavoGo",
+        uz: "Asoschi va Dasturchi — ObhavoGo",
       },
       organization: {
-        en: "Transparent Experience Representation",
-        uz: "Haqqoniy Tajriba Ma’lumoti",
+        en: "ObhavoGo (obhavogo.uz) — Independent Product",
+        uz: "ObhavoGo (obhavogo.uz) — Mustaqil Mahsulot",
       },
       location: {
-        en: "Tashkent / Remote",
-        uz: "Toshkent / Masofaviy",
+        en: "Tashkent, Uzbekistan",
+        uz: "Toshkent, O‘zbekiston",
       },
       type: {
-        en: "Transparent Profile",
-        uz: "Ochiq Ma’lumot",
+        en: "Independent Product / Startup",
+        uz: "Mustaqil Loyiha / Startup",
       },
       summary: {
-        en: "In accordance with strict factual accuracy to my CV, no fabricated or fake company names are listed here. I am actively seeking a Front-End Developer role where I can contribute my React.js and TypeScript skills to real team projects.",
-        uz: "Taqdim etilgan CV ma’lumotlariga to‘liq sodiq qolgan holda, bu yerda uydirma (soxta) ishxona va korxona nomlari keltirilmagan. Hozirda React.js, TypeScript va zamonaviy frontend bo‘yicha bilimlarimni real jamoaviy loyihalarda qo‘llash uchun Front-End Developer lavozimiga ochiqman.",
+        en: "Separately from commercial company employment, I independently founded and continue developing ObhavoGo.uz—a weather intelligence platform for 310 Uzbekistan locations featuring radar, AQI, AI assistant, PWA, Telegram Mini App, Admin 2.0, and Technical SEO.",
+        uz: "Kompaniyadagi ish tajribasidan alohida ravishda, O‘zbekistonning 310 ta hududi uchun mo‘ljallangan ObhavoGo.uz mustaqil platformasiga asos soldim va uni rivojlantirib kelmoqdaman (radar, AQI, AI yordamchi, PWA, Telegram Mini App, Admin 2.0 va Texnik SEO).",
       },
       highlights: {
         en: [
-          "Ready to contribute to production React.js and TypeScript projects.",
-          "Strong focus on responsive UI development, REST API integration, and clean code.",
+          "End-to-end ownership: UI/UX, React/TypeScript frontend, Firebase/Firestore integration, and Vercel deployment.",
+          "Engineered trilingual SEO prerendering (897 live sitemap URLs), automated tests, and monitoring tools.",
         ],
         uz: [
-          "Production darajasidagi React.js va TypeScript loyihalarida ishlashga tayyor.",
-          "Responsiv interfeyslar, REST Full API integratsiyasi va toza kod yozishga qat’iy e’tibor.",
+          "UI/UX, React/TypeScript frontend, Firebase/Firestore integratsiyasi va Vercel deploy’ni to‘liq boshqardim.",
+          "Uch tilli texnik SEO (897 ta jonli sitemap URL), avtomatlashtirilgan testlar va monitoring tizimini yaratdim.",
         ],
       },
       technologies: [
-        "React.js",
+        "React",
         "TypeScript",
-        "JavaScript",
+        "Vite",
         "Tailwind CSS",
-        "REST Full API",
-        "Git / GitHub",
+        "Firebase",
+        "Firestore",
+        "Open-Meteo API",
+        "PWA",
+        "Telegram API",
       ],
     },
   ] satisfies ExperienceItem[],
@@ -1359,21 +1325,20 @@ export const portfolioData = {
       index: "01",
       institution: "Vatan University",
       program: {
-        en: "Software Engineering — 2nd Year (Dasturiy Injinering 2-kurs)",
-        uz: "Dasturiy Injinering 2-kurs",
+        en: "Bachelor's Degree — Software Engineering",
+        uz: "Bakalavr — Dasturiy Injinering",
       },
       period: {
-        en: "2025 – Present",
-        uz: "2025 – Hozirgi vaqt",
+        en: "September 2025 — Present",
+        uz: "Sentyabr 2025 — Hozirgi kunga",
       },
-      gpa: "3.8 / 5.0",
       status: {
-        en: "2nd Year Undergraduate • Active",
-        uz: "2-kurs Talabasi • Faol",
+        en: "2nd Year Student",
+        uz: "2-kurs Talabasi",
       },
       description: {
-        en: "2nd-year university student in Software Engineering with a strong academic standing (GPA: 3.8 / 5.0).",
-        uz: "Dasturiy injinering yo‘nalishi 2-kurs talabasi (GPA ko‘rsatkichi: 3.8 / 5.0).",
+        en: "Studying programming, algorithms, databases, and software development, applying foundational theory to independent web projects.",
+        uz: "Dasturlash, algoritmlar, ma’lumotlar bazasi va dasturiy ta’minot ishlab chiqish bo‘yicha ta’lim olmoqdaman hamda bilimlarni amaliy web-loyihalarda qo‘llayman.",
       },
     },
     {
@@ -1381,41 +1346,41 @@ export const portfolioData = {
       index: "02",
       institution: "Najot Ta'lim",
       program: {
-        en: "React Frontend Development",
-        uz: "React Frontend",
+        en: "Frontend Development — React.js",
+        uz: "Frontend Development — React.js",
       },
       period: {
-        en: "03.2025 – 10.2025",
-        uz: "03.2025 – 10.2025",
+        en: "March 2026 — October 2026",
+        uz: "Mart 2026 — Oktyabr 2026",
       },
       status: {
-        en: "Completed Intensive Program",
+        en: "Completed Program",
         uz: "Tamomlangan",
       },
       description: {
-        en: "Intensive specialization in modern frontend development with React.js, JavaScript, TypeScript, RESTful API integration, and component-driven UI engineering.",
-        uz: "React.js, JavaScript, TypeScript, REST API integratsiyasi va zamonaviy frontend dasturlash bo‘yicha intensiv amaliy kurs.",
+        en: "Practical training covering HTML, CSS, JavaScript, React, responsive design, API integration, and Git/GitHub workflows.",
+        uz: "HTML, CSS, JavaScript, React, responsive dizayn, API integratsiyasi va Git/GitHub bilan ishlash bo‘yicha amaliy ta’lim.",
       },
     },
     {
       id: "it-park",
       index: "03",
-      institution: "IT - PARK (CENTER)",
+      institution: "IT Park — IT Center",
       program: {
-        en: "Frontend Development",
-        uz: "Frontend",
+        en: "Frontend Development Fundamentals",
+        uz: "Frontend Development Fundamentals",
       },
       period: {
-        en: "2022",
-        uz: "2022 – 2022",
+        en: "March 2022 — August 2022",
+        uz: "Mart 2022 — Avgust 2022",
       },
       status: {
         en: "Foundational Program",
         uz: "Tamomlangan",
       },
       description: {
-        en: "Foundational training in web development fundamentals, HTML5, CSS3, responsive layout structures, and JavaScript basics.",
-        uz: "Web dasturlash asoslari, HTML5, CSS3, responsiv sahifalash va JavaScript bo‘yicha bazaviy ta’lim.",
+        en: "Foundations of HTML, CSS, and building web pages—establishing the base for modern frontend engineering.",
+        uz: "HTML, CSS va web-dasturlash asoslari bo‘yicha boshlang‘ich ta’lim.",
       },
     },
   ] satisfies EducationItem[],
@@ -1424,12 +1389,11 @@ export const portfolioData = {
     {
       id: "uzbek",
       language: { en: "Uzbek", uz: "O‘zbek tili" },
-      nativeName: "O'zbek tili",
+      nativeName: "O‘zbek tili",
       levelCode: "NATIVE",
-      levelLabel: { en: "Native Speaker (Ona tili)", uz: "Ona tili" },
-      proficiencyPercent: 100,
+      levelLabel: { en: "Native", uz: "Ona tili" },
       note: {
-        en: "Primary native language for professional and technical communication.",
+        en: "Primary native language for everyday and technical team communication.",
         uz: "Kundalik va kasbiy muloqotda ona tili.",
       },
     },
@@ -1437,15 +1401,11 @@ export const portfolioData = {
       id: "english",
       language: { en: "English", uz: "Ingliz tili" },
       nativeName: "English",
-      levelCode: "B1",
-      levelLabel: {
-        en: "B1 — Intermediate",
-        uz: "B1 — O‘rta (Intermediate)",
-      },
-      proficiencyPercent: 68,
+      levelCode: "A2",
+      levelLabel: { en: "A2 — Elementary", uz: "A2 — Boshlang‘ich" },
       note: {
-        en: "Technical documentation reading, code authoring, and professional communication.",
-        uz: "Texnik hujjatlar bilan ishlash, kod yozish va kasbiy muloqot.",
+        en: "Reading technical documentation, UI terminology, and basic written communication.",
+        uz: "Texnik hujjatlar va UI atamalarini o‘qish hamda bazaviy muloqot.",
       },
     },
     {
@@ -1453,13 +1413,9 @@ export const portfolioData = {
       language: { en: "Russian", uz: "Rus tili" },
       nativeName: "Русский язык",
       levelCode: "A2",
-      levelLabel: {
-        en: "A2 — Elementary",
-        uz: "A2 — Boshlang‘ich (Elementary)",
-      },
-      proficiencyPercent: 42,
+      levelLabel: { en: "A2 — Elementary", uz: "A2 — Boshlang‘ich" },
       note: {
-        en: "Foundational conversational comprehension and basic communication.",
+        en: "Basic comprehension and everyday conversational communication.",
         uz: "Kundalik muloqot va asosiy tushunish darajasi.",
       },
     },
